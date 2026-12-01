@@ -1,16 +1,31 @@
 // app/layout.tsx
+// Shared by every page: the redesigned site (app/(site)), the blog and the admin.
+// Only site-wide pieces live here (header, footer, organization schema, lead attribution);
+// the redesign's animations, cursor and form/button styling are added in app/(site)/layout.tsx
+// so the blog and admin keep their own look.
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import ThanksgivingPopup from "@/components/thanksgiving-popup";
+import ButtonHoverEffect from "@/components/ButtonHoverEffect";
+import LeadAttribution from "@/components/LeadAttribution";
+import MotionProvider from "@/components/motion/MotionProvider";
+import { JsonLd, SITE, organizationSchema, websiteSchema } from "@/libs/seo";
 
 const inter = Inter({ subsets: ["latin"] });
 
+// Site-wide defaults; every redesigned page sets its own title, description and canonical URL (libs/seo.tsx)
 export const metadata: Metadata = {
-  title: "Prime Therapy Billing",
-  description: "Professional therapy billing services",
+  metadataBase: new URL(SITE.url),
+  title: SITE.name,
+  description: SITE.description,
+  applicationName: SITE.name,
+  publisher: SITE.name,
+  formatDetection: { telephone: false, email: false, address: false },
+  openGraph: { type: "website", siteName: SITE.name, locale: "en_US", url: SITE.url, title: SITE.name, description: SITE.description },
+  twitter: { card: "summary_large_image", title: SITE.name, description: SITE.description },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   icons: {
     icon: "/prime nav.png",
   },
@@ -25,12 +40,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      </head>
       <body className={inter.className}>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <ThanksgivingPopup />
+        {/* The organization and website, referenced by every page's own structured data */}
+        <JsonLd data={{ "@context": "https://schema.org", "@graph": [organizationSchema(), websiteSchema()] }} />
+        <MotionProvider>
+          {/* .site-fx turns on the redesign's button and field styling (globals.css); display: contents keeps the fixed header and footer laid out as before */}
+          <div className="site-fx contents">
+            <Header />
+          </div>
+          <main>{children}</main>
+          <div className="site-fx contents">
+            <Footer />
+          </div>
+          <ButtonHoverEffect />
+          <LeadAttribution />
+        </MotionProvider>
       </body>
     </html>
   );

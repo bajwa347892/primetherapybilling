@@ -1,4 +1,9 @@
 @import "tailwindcss";
+
+/* `mouse:` = a screen from 768px wide that has a real hover pointer (desktop / laptop). Use it instead of `md:`
+   for anything that hides content until hover, so tablets and touch laptops still see that content. */
+@custom-variant mouse (@media (min-width: 48rem) and (hover: hover) and (pointer: fine));
+
 /* Custom theme */
 :root {
   --background: #ffffff;
@@ -23,21 +28,6 @@ body {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.6s ease-in-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
     transform: translateY(-8px);
   }
   to {
@@ -47,4 +37,484 @@ body {
 }
 .animate-fadeIn {
   animation: fadeIn 0.2s ease-out;
+}
+
+/* ===========================================================================
+   Redesign styles
+   Rules that would restyle every button, field or heading are limited to :where(.site-fx): the
+   redesigned pages (app/(site)/layout.tsx) plus the header and footer (app/layout.tsx). The blog
+   and admin keep their own look. :where() adds no specificity, so these rules behave exactly as in
+   the redesign project. Everything else below matches only the redesign's own class names.
+   =========================================================================== */
+
+/* Sideways swipe rows on phones: no visible scrollbar, the row still scrolls by touch */
+.swipe-row {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.swipe-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scroll-in animations (components/motion/AutoReveal.tsx). On the first load of a redesigned page the
+   content is held invisible for the moment until the animations take over, so nothing blinks; if
+   scripts are slow or off, the hold lifts by itself after 1.6s. Only app/(site)/layout.tsx sets
+   anim-boot, so the blog and admin are never held. Sideways slide-ins never widen the page. */
+html.anim-boot body > main {
+  opacity: 0;
+  animation: anim-boot-release 0s linear 1.6s forwards;
+}
+@keyframes anim-boot-release {
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.anim-boot body > main {
+    opacity: 1;
+    animation: none;
+  }
+}
+main:has(> .site-page) {
+  overflow-x: clip;
+}
+
+/* Coral ring that pulses outward, as on the Specialties hero badge; used site-wide by the header's
+   Contact Us button (app/specialties/page.tsx keeps its own identical copy for the badge). */
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(217, 89, 89, 0.45); }
+  70%  { box-shadow: 0 0 0 12px rgba(217, 89, 89, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 89, 89, 0); }
+}
+.animate-pulse-ring {
+  animation: pulseRing 2s ease-in-out infinite;
+}
+
+/* Button hover: a circle of colour grows from the point where the pointer enters the
+   button and shrinks back to the point where it leaves. components/ButtonHoverEffect.tsx
+   records that point (--btn-x, --btn-y) and how far the circle has to grow to cover the
+   whole button (--btn-reach).
+   The fill is the opposite of the button's own colour: a light or transparent button
+   fills with purple and its text turns white; a dark button fills with white and its
+   text takes the button's colour, with a thin ring so it keeps its shape on a white
+   background. */
+
+/* Menu toggles in the header are buttons, but they should behave like the menu links
+   beside them: no fill, the text just turns orange. */
+:where(.site-fx) button.btn-plain {
+  --btn-hover-fill: transparent;
+  --btn-hover-ink: #d95959;
+}
+
+/* FAQ question toggles sit inside cards that change colour on hover themselves, and
+   .no-btn-effect buttons bring their own hover (e.g. the header dropdown's "Talk to a billing
+   specialist"), so both skip the fill and text colour entirely (see the button:not(...) selectors below). */
+
+/* Registered so the circle's radius can be animated. */
+@property --btn-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Light strip on hover (step cards, components/services/ChevronSteps.tsx): the card's thin border stays white, and a
+   solid coral strip glides round it, its ends fading softly, while a faint coral light spills from it into the card.
+   Both only move while the card is hovered; on leave they pause where they are and fade out. */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes glow-border-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+.glow-border-card {
+  position: relative;
+}
+
+.glow-border-card::before,
+.glow-border-card::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  animation: glow-border-spin 3.6s linear infinite;
+  animation-play-state: paused;
+  transition: opacity 0.45s ease;
+}
+
+/* The strip: a 3px coral line on the border, solid in the middle with soft ends. The ring is cut out of the
+   layer with a mask, so the card itself is untouched. */
+.glow-border-card::after {
+  inset: -1px;
+  padding: 3px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    transparent 296deg,
+    rgba(217, 89, 89, 0.4) 306deg,
+    #d95959 318deg,
+    #d95959 346deg,
+    rgba(217, 89, 89, 0.4) 354deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* The light it casts into the card: the same wedge in a faint coral, fading out towards the card's centre and
+   blurred, so it reads as a soft pink glow beside the strip. */
+.glow-border-card::before {
+  inset: 0;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0deg,
+    transparent 292deg,
+    rgba(217, 89, 89, 0.16) 318deg,
+    rgba(217, 89, 89, 0.16) 346deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent 35%, #000 100%);
+  mask: radial-gradient(farthest-side, transparent 35%, #000 100%);
+  filter: blur(14px);
+}
+
+.glow-border-card:hover::before,
+.glow-border-card:hover::after {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-border-card::before,
+  .glow-border-card::after {
+    animation: none;
+  }
+}
+
+:where(.site-fx) :is(button, .hero-call-button, .btn-hover) {
+  position: relative;
+  isolation: isolate;
+  --btn-hover-fill: #591e60;
+  --btn-hover-ink: #ffffff;
+  --btn-hover-ring: transparent;
+  --btn-x: 50%;
+  --btn-y: 50%;
+  --btn-reach: 600px;
+}
+
+/* Dark buttons: white text, or a coloured background of their own
+   (a leading space or the start of the class list keeps hover:bg-[#…] from matching). */
+:where(.site-fx) :is(button, .btn-hover):is(
+    [class~="text-white"],
+    [class*=" bg-[#"],
+    [class^="bg-[#"],
+    [class~="bg-gradient-to-r"],
+    [class~="bg-blue-600"],
+    [class~="bg-green-600"]
+  ) {
+  --btn-hover-fill: #ffffff;
+  --btn-hover-ink: #591e60;
+  --btn-hover-ring: #591e60;
+}
+
+/* Coral buttons keep coral as their text colour on hover. */
+:where(.site-fx) :is(button, .btn-hover):is([class*=" bg-[#d9"], [class^="bg-[#d9"], [class*=" bg-[#d2"], [class^="bg-[#d2"]) {
+  --btn-hover-ink: #d95959;
+  --btn-hover-ring: #d95959;
+}
+
+/* Buttons with a border of their own: the border already keeps the shape, so no ring is drawn
+   inside it (ring + border showed as a double border on hover). */
+:where(.site-fx) :is(button, .btn-hover):is(
+    [class~="border"],
+    [class~="border-2"],
+    [class*=" border-["],
+    [class^="border-["]
+  ):not([class~="border-0"], [class~="border-transparent"]) {
+  --btn-hover-ring: transparent;
+}
+
+/* Header and footer social icons fill with the brand orange and the icon turns white. */
+.btn-hover.btn-social {
+  --btn-hover-fill: #d95959;
+  --btn-hover-ink: #ffffff;
+  --btn-hover-ring: transparent;
+}
+
+/* The circle is drawn as a gradient on a layer the size of the button, so it is
+   clipped to the button's shape without the button needing overflow: hidden. */
+:where(.site-fx) :is(button, .hero-call-button, .btn-hover)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  --btn-radius: 0px;
+  background: radial-gradient(
+    circle at var(--btn-x) var(--btn-y),
+    var(--btn-hover-fill) calc(var(--btn-radius) - 1px),
+    transparent var(--btn-radius)
+  );
+  transition: --btn-radius 550ms ease-out, box-shadow 300ms ease;
+}
+
+:where(.site-fx) button:not(.faq-toggle, .no-btn-effect):hover::before,
+:where(.site-fx) .btn-hover:hover::before,
+:where(.site-fx) .hero-call-button:hover::before,
+:where(.site-fx) .hero-call-button:focus-visible::before {
+  --btn-radius: var(--btn-reach);
+  box-shadow: inset 0 0 0 2px var(--btn-hover-ring);
+}
+
+:where(.site-fx) button:not(.faq-toggle, .no-btn-effect):hover,
+:where(.site-fx) button:not(.faq-toggle, .no-btn-effect):hover *,
+:where(.site-fx) .btn-hover:hover,
+:where(.site-fx) .btn-hover:hover *,
+:where(.site-fx) .hero-call-button:hover,
+:where(.site-fx) .hero-call-button:hover *,
+:where(.site-fx) .hero-call-button:focus-visible,
+:where(.site-fx) .hero-call-button:focus-visible * {
+  color: var(--btn-hover-ink);
+}
+
+:where(.site-fx) :where(
+    a,
+    button,
+    input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"])
+  ):focus-visible {
+  outline: 2px solid #183153;
+  outline-offset: 3px;
+}
+
+/* Form fields: one border only, never an outline or ring on top of it.
+   The border turns brand purple on hover and focus, stays purple while the field
+   holds a value, and returns to its own colour when the field is empty. */
+:where(.site-fx) :is(input, select, textarea):not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="file"],
+    [type="submit"],
+    [type="button"],
+    [type="reset"],
+    [type="hidden"],
+    [type="color"]
+  ) {
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    --tw-ring-shadow: 0 0 #0000;
+    --tw-ring-offset-shadow: 0 0 #0000;
+  }
+
+  &:enabled:hover,
+  &:enabled:focus,
+  &[placeholder]:not(:placeholder-shown),
+  &[data-filled] {
+    border-color: #591e60;
+  }
+}
+
+/* Kept as its own rule so a browser without :has() still applies the rules above. */
+:where(.site-fx) select:has(option:checked:not([value=""])) {
+  border-color: #591e60;
+}
+
+.hero-button-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+}
+
+.hero-button-group > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 2px solid #591e60;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+}
+
+.hero-button-group > :not(.hero-call-button) {
+  background: #591e60;
+  color: white;
+}
+
+/* Both hero buttons already have a 2px purple border, so the hover ring is switched
+   off; with it the main button showed two borders on hover. The class is repeated so
+   this outranks the dark-button rule that turns the ring on. The hover fill sits inside
+   the border, so its corners use the border's inner radius (8px - 2px).
+   The main button fills white with purple text; the call button, its mirror, fills
+   purple with white text. The main button can be a <button> or a link, so these rules
+   match "anything but the call button". */
+.hero-button-group.hero-button-group > :not(.hero-call-button) {
+  --btn-hover-ring: transparent;
+}
+
+.hero-button-group > :not(.hero-call-button)::before,
+.hero-button-group > .hero-call-button::before {
+  border-radius: 6px;
+}
+
+.hero-button-group > :not(.hero-call-button):hover {
+  background: #591e60;
+  color: var(--btn-hover-ink);
+  opacity: 1;
+}
+
+.hero-call-button {
+  background: white;
+  color: #591e60;
+}
+
+.hero-call-button svg {
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-button-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Form copy stays centered, while field text stays left aligned. */
+.hero-section form :where(label, input, select, textarea, [role="alert"]) {
+  text-align: left;
+}
+
+.hero-form-heading {
+  text-align: center;
+}
+
+/* Keep hero content and forms centered on tablets and phones. */
+@media (max-width: 1024px) {
+  .hero-button-group {
+    justify-content: center;
+  }
+
+  .hero-section,
+  .hero-section :where(h1, h2, h3, p),
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-layout > * {
+    grid-column: auto;
+    width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-content,
+  .hero-actions {
+    align-items: center;
+  }
+
+  .hero-section img,
+  .hero-section picture,
+  .hero-media {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.site-fx) *,
+  :where(.site-fx) *::before,
+  :where(.site-fx) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes software-ecosystem-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.software-ecosystem-track {
+  animation: software-ecosystem-scroll 40s linear infinite;
+}
+
+.software-ecosystem-card {
+  /* Fixed at the desktop card width, so the cards stay the same size on every screen; narrower screens simply show fewer of them. */
+  flex-basis: 207px;
+}
+
+.software-ecosystem-scroller:hover .software-ecosystem-track {
+  animation-play-state: paused;
+}
+
+/* Section headings and intros on laptops and desktops (1024px and up).
+   An H2 that wraps is split into lines of about equal width, so one to three words never
+   sit alone on the second row. The intro paragraph under an H2 is evened out the same way,
+   which pulls stray last-row words back up into full lines. Phones and tablets are unaffected. */
+@media (min-width: 1024px) {
+  :where(.site-fx) h2 {
+    text-wrap: balance;
+  }
+
+  :where(.site-fx) :is(h2 + p, h2 + div > p, div:has(> h2:only-child) + p) {
+    text-wrap: balance;
+  }
+}
+
+/* Chevron step cards, "rotate" option (desktop row only): the open card's details rise in just after the
+   card has finished turning anticlockwise into its upward-pointing shape. */
+@keyframes chevron-details-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chevron-details-in {
+  animation: chevron-details-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+/* Psychology Payers cards: the rings behind each icon ripple outward like slow waves (grow, fade in, fade out),
+   staggered so one is always moving. Reduced motion keeps them still at their resting sizes (--ring-scale). */
+@keyframes ring-ripple {
+  0% { transform: scale(0.45); opacity: 0; }
+  30% { opacity: 1; }
+  75% { opacity: 0.6; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+.ring-ripple {
+  transform: scale(var(--ring-scale, 1));
+  animation: ring-ripple 6s cubic-bezier(0.25, 0.6, 0.35, 1) infinite;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-ripple { animation: none; }
 }

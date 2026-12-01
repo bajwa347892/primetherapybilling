@@ -1,3 +1,4 @@
+import { BUSINESS_PHONE } from "@/config/contact";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -45,21 +46,9 @@ function FooterLink({ href, label }: { href: string; label: string }) {
     <li>
       <Link
         href={href}
-        className="flex items-center gap-2 text-gray-400 hover:text-white text-sm transition-colors duration-200 group"
+        className="flex items-start gap-2 text-white/85 hover:text-white text-[15px] leading-snug transition-colors duration-200"
       >
-        <svg
-          className="w-3 h-3 text-[#4a7fb5] group-hover:text-blue-300 flex-shrink-0 transition-colors"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M9 5l7 7-7 7"
-          />
-        </svg>
+        <span aria-hidden="true" className="text-white/70">&gt;</span>
         {label}
       </Link>
     </li>
@@ -67,30 +56,39 @@ function FooterLink({ href, label }: { href: string; label: string }) {
 }
 
 
+// Small light circle for the social icons under the brand text
+const socialClass =
+  "w-6 h-6 btn-hover btn-social rounded-full bg-white/75 text-[#43174a] flex items-center justify-center transition-colors duration-200 [&_svg]:w-3 [&_svg]:h-3";
+
+
 // ─── Footer Component ─────────────────────────────────────
+// Dark plum body with the logo on its own row, brand text on the left and three link columns on the right;
+// a brand-purple strip underneath holds the copyright and legal links.
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
 
   return (
-    <footer className="bg-[#0a1f38] text-gray-300">
+    <footer className="bg-[#43174a] text-white/85">
       {/* ── Main Footer Body ─────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6 py-14 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+      <div className="w-[92%] max-w-[1320px] mx-auto pt-8 pb-14 md:pb-16">
+        {/* Logo row */}
+        <Link href="/" className="inline-flex items-center mb-6">
+          <Image
+            src="/primenewlogo.svg"
+            alt="Prime Therapy Billing Logo"
+            width={252}
+            height={80}
+            className="w-[202px] md:w-[252px] max-w-full h-auto"
+          />
+        </Link>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
 
 
           {/* Col 1 — Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="inline-flex items-center mb-4">
-            <Image
-            src="/primenewlogo.svg"
-            alt="Prime Therapy Billing Logo"
-            width={260}
-            height={80}
-            className="h-16 md:h-20 w-auto"
-            />
-            </Link>
-            <p className="text-gray-400 text-sm leading-relaxed mb-5">
+          <div className="sm:col-span-2 lg:col-span-5">
+            <p className="text-white/85 text-[15px] leading-[1.9] max-w-[280px] mb-3">
               Specialized medical billing services for therapists and behavioral
               health providers across the USA. Let us handle the billing so you
               can focus on care.
@@ -98,13 +96,13 @@ export default function Footer() {
 
 
             {/* Social */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/prime-therapy-billing"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#113356] flex items-center justify-center transition-all duration-200 hover:scale-110"
+                className={socialClass}
               >
                 <LinkedInIcon />
               </a>
@@ -113,25 +111,25 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter / X"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#113356] flex items-center justify-center transition-all duration-200 hover:scale-110"
+                className={socialClass}
               >
                 <TwitterIcon />
               </a>
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/primetherapybilling"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#113356] flex items-center justify-center transition-all duration-200 hover:scale-110"
+                className={socialClass}
               >
                 <FacebookIcon />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/primetherapybilling/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#113356] flex items-center justify-center transition-all duration-200 hover:scale-110"
+                className={socialClass}
               >
                 <InstagramIcon />
               </a>
@@ -140,55 +138,54 @@ export default function Footer() {
 
 
           {/* Col 2 — Quick Links */}
-          <div>
-            <h3 className="text-white font-bold text-sm uppercase tracking-widest mb-5">
+          <div className="lg:col-span-2">
+            <h3 className="text-white font-bold text-base uppercase mb-3">
               Quick Links
             </h3>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-1.5">
               <FooterLink href="/" label="Home" />
-              <FooterLink href="/about" label="About Us" />
-              <FooterLink href="/services" label="All Services" />
+              <FooterLink href="/about-us" label="About Us" />
+              <FooterLink href="/services/medical-billing-therapists" label="All Services" />
               <FooterLink href="/blog" label="Blog" />
-              <FooterLink href="/contact" label="Contact Us" />
+              <FooterLink href="/contact-us" label="Contact Us" />
             </ul>
           </div>
 
 
           {/* Col 3 — Services */}
-          <div>
-            <h3 className="text-white font-bold text-sm uppercase tracking-widest mb-5">
+          <div className="lg:col-span-2">
+            <h3 className="text-white font-bold text-base uppercase mb-3">
               Services
             </h3>
-            <ul className="flex flex-col gap-3">
-              <FooterLink href="/services/credentialing" label="Credentialing & Contracting" />
-              <FooterLink href="/services/ar-follow-up" label="AR Follow-Up" />
-              <FooterLink href="/services/denial-management" label="Denial Management" />
-              <FooterLink href="/services/medical-billing" label="Medical Billing" />
-              <FooterLink href="/services/medical-coding" label="Medical Coding" />
-              <FooterLink href="/services/payment-posting" label="Payment Posting" />
+            <ul className="flex flex-col gap-1.5">
+              {/* The site's service pages (same as the header's Services menu) */}
+              <FooterLink href="/services/medical-billing-therapists" label="Medical Billing for Therapists" />
+              <FooterLink href="/insurance-credentialing-for-therapists" label="Insurance Credentialing" />
+              <FooterLink href="/aba-therapy-billing" label="ABA Therapy Billing" />
+              <FooterLink href="/mental-health-billing-services" label="Mental Health Billing" />
+              <FooterLink href="/physical-therapy-billing" label="Physical Therapy Billing" />
+              <FooterLink href="/services/claim-submission" label="Claim Submission" />
             </ul>
           </div>
 
 
           {/* Col 4 — Contact */}
-          <div>
-            <h3 className="text-white font-bold text-sm uppercase tracking-widest mb-5">
+          <div className="lg:col-span-3">
+            <h3 className="text-white font-bold text-base uppercase mb-3">
               Contact Us
             </h3>
-            <ul className="flex flex-col gap-4">
+            <ul className="flex flex-col gap-3">
               <li>
                 <a
-                  href="tel:+13464604441"
-                  className="flex items-start gap-3 text-gray-400 hover:text-white transition-colors group"
+                  href={BUSINESS_PHONE.href}
+                  className="flex items-center gap-2.5 text-white/85 hover:text-white transition-colors"
                 >
-                  <span className="mt-0.5 w-8 h-8 rounded-lg bg-[#113356] flex items-center justify-center flex-shrink-0 group-hover:bg-[#1a4a7a] transition-colors">
-                    <svg className="w-3.5 h-3.5 text-blue-300" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" />
-                    </svg>
-                  </span>
+                  <svg className="w-4 h-4 shrink-0 text-white/80" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" />
+                  </svg>
                   <div>
-                    <p className="text-xs text-gray-500 font-medium mb-0.5">Phone</p>
-                    <p className="text-sm font-semibold text-gray-300">+1 (346) 460-4441</p>
+                    <p className="text-[12px] text-white/80 leading-tight">Phone</p>
+                    <p className="text-[15px] text-white">+1 {BUSINESS_PHONE.display}</p>
                   </div>
                 </a>
               </li>
@@ -197,16 +194,14 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:info@primetherapybilling.com"
-                  className="flex items-start gap-3 text-gray-400 hover:text-white transition-colors group"
+                  className="flex items-center gap-2.5 text-white/85 hover:text-white transition-colors"
                 >
-                  <span className="mt-0.5 w-8 h-8 rounded-lg bg-[#113356] flex items-center justify-center flex-shrink-0 group-hover:bg-[#1a4a7a] transition-colors">
-                    <svg className="w-3.5 h-3.5 text-blue-300" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                    </svg>
-                  </span>
+                  <svg className="w-4 h-4 shrink-0 text-white/80" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                  </svg>
                   <div>
-                    <p className="text-xs text-gray-500 font-medium mb-0.5">Email</p>
-                    <p className="text-sm font-semibold text-gray-300 break-all">
+                    <p className="text-[12px] text-white/80 leading-tight">Email</p>
+                    <p className="text-[15px] text-white break-all">
                       info@primetherapybilling.com
                     </p>
                   </div>
@@ -214,15 +209,13 @@ export default function Footer() {
               </li>
 
 
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 w-8 h-8 rounded-lg bg-[#113356] flex items-center justify-center flex-shrink-0">
-                  <svg className="w-3.5 h-3.5 text-blue-300" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                  </svg>
-                </span>
+              <li className="flex items-center gap-2.5">
+                <svg className="w-4 h-4 shrink-0 text-white/80" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                </svg>
                 <div>
-                  <p className="text-xs text-gray-500 font-medium mb-0.5">Location</p>
-                  <p className="text-sm font-semibold text-gray-300">
+                  <p className="text-[12px] text-white/80 leading-tight">Location</p>
+                  <p className="text-[15px] text-white leading-snug">
                     27120 Fulshear Bend Dr ste 900 116, Fulshear, TX 77441, United States
                   </p>
                 </div>
@@ -233,35 +226,27 @@ export default function Footer() {
       </div>
 
 
-      {/* ── Divider ──────────────────────────────────── */}
-      <div className="border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-gray-500 text-xs text-center sm:text-left">
+      {/* ── Bottom Bar ───────────────────────────────── */}
+      <div className="bg-[#591e60]">
+        <div className="w-[92%] max-w-[1320px] mx-auto py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-white/75 text-sm text-center sm:text-left">
             © {currentYear} Prime Therapy Billing. All rights reserved.
           </p>
-          <div className="flex items-center gap-5">
-            <Link
-              href="/privacy-policy"
-              className="text-gray-500 hover:text-gray-300 text-xs transition-colors"
-            >
+          <div className="flex items-center gap-1 text-sm text-white/75">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link
-              href="/terms-of-service"
-              className="text-gray-500 hover:text-gray-300 text-xs transition-colors"
-            >
+            <span aria-hidden="true">|</span>
+            <Link href="/terms-of-service" className="hover:text-white transition-colors">
               Terms of Service
             </Link>
-            <Link
-              href="/sitemap"
-              className="text-gray-500 hover:text-gray-300 text-xs transition-colors"
-            >
+            <span aria-hidden="true">|</span>
+            <a href="/sitemap.xml" className="hover:text-white transition-colors">
               Sitemap
-            </Link>
+            </a>
           </div>
         </div>
       </div>
     </footer>
   );
 }
-
