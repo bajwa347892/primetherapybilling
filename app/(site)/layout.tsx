@@ -9,9 +9,8 @@ import AutoReveal from "@/components/motion/AutoReveal";
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {/* Holds the page content until the scroll-in animations are ready (see AutoReveal and globals.css).
-          Runs only when a redesigned page is the first page loaded; the blog and admin never set it. */}
-      <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('anim-boot')" }} />
+      {/* The first screen shows straight away (no hold, for a fast first paint); blocks further down
+          still play their scroll-in animations (see AutoReveal) */}
       {/* display: contents, so the page's sections still sit directly in <main> for layout and AutoReveal */}
       <div className="site-fx site-page contents">{children}</div>
       <FieldFillState />

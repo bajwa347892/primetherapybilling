@@ -12,8 +12,8 @@ import { animate } from "motion/react";
 //   stacked rows, text, lists, buttons     → fade up
 //   images                                 → glide in from their side of the page
 //   panels, banners and forms              → zoom in softly
-// Blocks in view when the page opens play straight away (the page is held invisible until then by
-// the `anim-boot` class, see globals.css); the rest play as they scroll into view.
+// Blocks in view when the page first opens show straight away, so the first screen paints fast;
+// the rest play as they scroll into view.
 // Each block's own inline styles are put back when its animation ends, so the design and every
 // hover effect stay exactly as they were. Elements already animated by components (they carry
 // inline opacity/transform styles, e.g. the home page) are left alone, as are the header, dialogs,

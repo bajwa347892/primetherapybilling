@@ -3,12 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import ChristmasOfferForm from "@/components/christmas-offer-form";
+import dynamic from "next/dynamic";
 import { hasSubmittedLead } from "@/utils/leadSubmitted";
 
+// The offer form's code downloads only when a visitor clicks the button
+const ChristmasOfferForm = dynamic(() => import("@/components/christmas-offer-form"));
+
 // Christmas offer popup. Schedule, restarted on every full load or refresh:
-// it opens as soon as the site opens; once closed it comes back after 15 seconds,
+// it opens 3 seconds after the site opens (so the page itself shows first); once closed it comes back after 15 seconds,
 // and after that every 30 seconds after each close. It stops for good once the visitor sends a form.
+const FIRST_OPEN_MS = 3000;
+// The banner image is fetched quietly before the popup opens, so it shows at once
+const PREFETCH_MS = 1500;
+const POPUP_IMAGE = "/imgs/prime%20ad%20(1).webp";
 const FIRST_REOPEN_MS = 15000;
 const LATER_REOPEN_MS = 30000;
 
@@ -40,9 +47,15 @@ export default function ChristmasPopup() {
   const hidden = pathname?.startsWith("/admin");
 
   useEffect(() => {
-    if (hidden) return;
-    show();
-    return clearTimer;
+    if (hidden || hasSubmittedLead()) return;
+    const prefetch = setTimeout(() => {
+      new window.Image().src = POPUP_IMAGE;
+    }, PREFETCH_MS);
+    timer.current = setTimeout(show, FIRST_OPEN_MS);
+    return () => {
+      clearTimeout(prefetch);
+      clearTimer();
+    };
   }, [hidden, show]);
 
   const close = useCallback(() => {
@@ -91,11 +104,11 @@ export default function ChristmasPopup() {
         onClick={(e) => e.stopPropagation()}
       >
         <Image
-          src="/imgs/prime%20ad%20(1).webp"
+          src={POPUP_IMAGE}
           alt="Prime Therapy Billing - Merry Christmas. Get complete therapy billing services at just 1.99% (was 3.99%). Limited time offer. Free Billing Audit. Free Practice Audit. Benefits Verification, Authorization & Follow-Up, Claims & Posting, EFT & Contracts. Terms and Conditions Applied."
           width={1116}
           height={628}
-          priority
+          loading="eager"
           unoptimized
           sizes="(max-width: 752px) 100vw, 720px"
           className="block h-auto w-full select-none"

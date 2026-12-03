@@ -4,7 +4,8 @@
 // the redesign's animations, cursor and form/button styling are added in app/(site)/layout.tsx
 // so the blog and admin keep their own look.
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import Script from "next/script";
+import { Google_Sans, Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -18,6 +19,10 @@ import MotionProvider from "@/components/motion/MotionProvider";
 import { JsonLd, SITE, organizationSchema, websiteSchema } from "@/libs/seo";
 
 const inter = Inter({ subsets: ["latin"] });
+// The redesign's fonts, served by the site itself instead of a render-blocking Google Fonts stylesheet.
+// Pages use them through these CSS variables: Montserrat for headings, Google Sans for body text.
+const montserrat = Montserrat({ subsets: ["latin"], style: ["normal", "italic"], display: "swap", variable: "--font-montserrat" });
+const googleSans = Google_Sans({ subsets: ["latin"], style: ["normal", "italic"], display: "swap", variable: "--font-google-sans" });
 
 // Site-wide defaults; every redesigned page sets its own title, description and canonical URL (libs/seo.tsx)
 export const metadata: Metadata = {
@@ -44,11 +49,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${montserrat.variable} ${googleSans.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MSCWW9N4"></script>
+        {/* Google Tag Manager data layer: set up straight away so nothing pushed before the tag loads is lost */}
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
@@ -56,20 +59,20 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`,
           }}
         />
-        {/* Clarity tracking code for https://primetherapybilling.com/ */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(c,l,a,r,i,t,y){
-    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "znc1w5s1m2");`,
-          }}
-        />
       </head>
       <body className={inter.className}>
         {/* The organization and website, referenced by every page's own structured data */}
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [organizationSchema(), websiteSchema()] }} />
+        {/* Tracking loads once the page has finished loading, so it never delays what visitors see */}
+        <Script id="gtm" src="https://www.googletagmanager.com/gtm.js?id=GTM-MSCWW9N4" strategy="lazyOnload" />
+        {/* Clarity tracking code for https://primetherapybilling.com/ */}
+        <Script id="clarity" strategy="lazyOnload">
+          {`(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znc1w5s1m2");`}
+        </Script>
         <MotionProvider>
           {/* .site-fx turns on the redesign's button and field styling (globals.css); display: contents keeps the fixed header and footer laid out as before */}
           <div className="site-fx contents">

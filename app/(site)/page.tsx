@@ -38,20 +38,19 @@ export default function TherapyHero() {
     <div
       className="w-full overflow-x-hidden bg-white text-gray-800"
       style={{
-        fontFamily: "'Google Sans', 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        fontFamily: "var(--font-google-sans), 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
       }}
       suppressHydrationWarning
     >
       <PageSchema {...PAGE} />
 
-      {/* Import Montserrat for Headings */}
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" precedence="default" />
+      {/* Montserrat for headings (loaded in app/layout.tsx) */}
       <style>{`
         .font-heading {
-          font-family: 'Montserrat', sans-serif !important;
+          font-family: var(--font-montserrat), sans-serif !important;
         }
         .font-body {
-          font-family: 'Google Sans', 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+          font-family: var(--font-google-sans), 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
         }
       `}</style>
 

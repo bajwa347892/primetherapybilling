@@ -169,15 +169,14 @@ export default function TermsOfServicePage() {
   return (
     <div className="therapy-fonts">
       <PageSchema {...PAGE} crumbs={[{ name: "Home", path: "/" }, { name: "Terms and Conditions", path: PAGE.path }]} />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" precedence="default" />
       <style>{`
         /* Same families as the home page: Google Sans for body text, Montserrat for headings */
         .therapy-fonts,
         .font-body {
-          font-family: 'Google Sans', 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+          font-family: var(--font-google-sans), 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
         .font-heading {
-          font-family: 'Montserrat', sans-serif;
+          font-family: var(--font-montserrat), sans-serif;
         }
         .policy-link {
           color: #d95959;
