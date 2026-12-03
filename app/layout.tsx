@@ -35,9 +35,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE.name, locale: "en_US", url: SITE.url, title: SITE.name, description: SITE.description },
   twitter: { card: "summary_large_image", title: SITE.name, description: SITE.description },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-  icons: {
-    icon: "/prime nav.png",
-  },
+  // Favicon: app/favicon.ico and app/icon.png (the Prime "P"), added to every page by Next.js
   verification: {
     google: "zHjdHSKtEvqSF2N1WK0PqpAkHvwc-qXkrNb8CGT5xS8",
   },
