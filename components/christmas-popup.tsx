@@ -91,10 +91,10 @@ export default function ChristmasPopup() {
         onClick={(e) => e.stopPropagation()}
       >
         <Image
-          src="/christmas-popup.png"
+          src="/imgs/image%20(8).png"
           alt="Prime Therapy Billing - Merry Christmas. Get complete therapy billing services at just 1.99% (was 3.99%). Limited time offer. Free Billing Audit. Free Practice Audit. Benefits Verification, Authorization & Follow-Up, Claims & Posting, EFT & Contracts. Terms and Conditions Applied."
-          width={400}
-          height={225}
+          width={1116}
+          height={628}
           priority
           unoptimized
           sizes="(max-width: 752px) 100vw, 720px"
@@ -118,8 +118,8 @@ export default function ChristmasPopup() {
         <button
           type="button"
           onClick={openOfferForm}
-          className="xm-popup-cta absolute flex cursor-pointer items-center justify-center gap-[0.8cqw] whitespace-nowrap rounded-full border border-[#ff8a8a]/50 bg-gradient-to-b from-[#e5323f] to-[#b3121e] font-bold text-white shadow-[0_4px_10px_rgba(150,10,20,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-          style={{ left: "4%", top: "76.5%", width: "53.5%", height: "10.5%", fontSize: "2.5cqw" }}
+          className="xm-popup-cta absolute flex overflow-hidden px-[2cqw] cursor-pointer items-center justify-center gap-[0.8cqw] whitespace-nowrap rounded-full border border-[#ff8a8a]/50 bg-gradient-to-b from-[#e5323f] to-[#b3121e] font-bold text-white shadow-[0_4px_10px_rgba(150,10,20,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          style={{ left: "4.4%", top: "77.9%", width: "51.8%", height: "8.9%", fontSize: "1.9cqw", borderRadius: "1.3cqw" }}
         >
           Partner with Prime Therapy Billing Today!
           <span aria-hidden="true">→</span>

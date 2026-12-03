@@ -6,22 +6,6 @@ import { markLeadSubmitted } from "@/utils/leadSubmitted";
 // Lead form opened from the Christmas popup's "Partner with Prime Therapy Billing Today!" button.
 // Colors: banner plum / gold / coral / cream + the site's navy (#0e3256) and blue (#3e8ad6).
 
-const SPECIALTIES = [
-  "Behavioral Health",
-  "Mental Health Counseling",
-  "Physical Therapy",
-  "Occupational Therapy",
-  "Speech Therapy",
-  "Applied Behavior Analysis",
-  "Psychiatry",
-  "Psychology",
-  "Marriage & Family Therapy",
-  "Social Work",
-  "Addiction Counseling",
-  "Neuropsychology",
-  "Other",
-];
-
 const PERKS = [
   "Free Billing Audit",
   "Free Practice Audit",
@@ -205,12 +189,7 @@ export default function ChristmasOfferForm({ onClose }: { onClose: () => void })
                   <input className="xm-field" type="tel" placeholder="(555) 123-4567" required autoComplete="tel" value={form.phone} onChange={set("phone")} aria-label="Phone number" />
                 </div>
                 <input className="xm-field" type="email" placeholder="Email Address" required autoComplete="email" value={form.email} onChange={set("email")} aria-label="Email address" />
-                <select className="xm-field" required value={form.practice} onChange={set("practice")} aria-label="Specialty" style={{ color: form.practice ? "#1f2937" : "#9ca3af" }}>
-                  <option value="">Select Your Specialty</option>
-                  {SPECIALTIES.map((s) => (
-                    <option key={s} value={s} style={{ color: "#1f2937" }}>{s}</option>
-                  ))}
-                </select>
+                <input className="xm-field" type="text" placeholder="Practice Name" required autoComplete="organization" value={form.practice} onChange={set("practice")} aria-label="Practice name" />
                 <textarea required className="xm-field resize-none" rows={2} placeholder="Anything we should know?" value={form.message} onChange={set("message")} aria-label="Message" />
 
                 {error && (
