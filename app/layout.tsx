@@ -12,6 +12,7 @@ import ButtonHoverEffect from "@/components/ButtonHoverEffect";
 import LeadAttribution from "@/components/LeadAttribution";
 import ClearFormsOnBack from "@/components/ClearFormsOnBack";
 import ChristmasPopup from "@/components/christmas-popup";
+import GooglePreferredSource from "@/components/GooglePreferredSource";
 import SelectMenu from "@/components/SelectMenu";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { JsonLd, SITE, organizationSchema, websiteSchema } from "@/libs/seo";
@@ -84,6 +85,8 @@ gtag('js', new Date());`,
           <ClearFormsOnBack />
           {/* Christmas offer popup: on load, 15s after closing, then every 30s, until a form is sent */}
           <ChristmasPopup />
+          {/* "Add as a preferred source on Google" badge on the right edge */}
+          <GooglePreferredSource />
           {/* Form dropdown lists in the site orange with 12px corners (see components/SelectMenu.tsx) */}
           <SelectMenu />
         </MotionProvider>

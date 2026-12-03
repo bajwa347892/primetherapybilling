@@ -73,7 +73,11 @@ export default function ChristmasOfferForm({ onClose }: { onClose: () => void })
 
   const set = (key: keyof typeof EMPTY) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => setForm({ ...form, [key]: key === "phone" ? formatPhone(e.target.value) : e.target.value });
+  ) => {
+    const value = key === "phone" ? formatPhone(e.target.value) : e.target.value;
+    // Functional update: browser autofill changes several fields at once, and each must keep the others' values
+    setForm((prev) => ({ ...prev, [key]: value }));
+  };
 
   return (
     <div
@@ -186,7 +190,7 @@ export default function ChristmasOfferForm({ onClose }: { onClose: () => void })
               <form className="space-y-3" onSubmit={submit}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input className="xm-field" type="text" placeholder="Full Name" required autoComplete="name" value={form.name} onChange={set("name")} aria-label="Full name" />
-                  <input className="xm-field" type="tel" placeholder="(555) 123-4567" required autoComplete="tel" value={form.phone} onChange={set("phone")} aria-label="Phone number" />
+                  <input className="xm-field" type="tel" placeholder="(555) 123-4567" required autoComplete="tel" value={form.phone} onChange={set("phone")} data-validation-key="phone" aria-label="Phone number" />
                 </div>
                 <input className="xm-field" type="email" placeholder="Email Address" required autoComplete="email" value={form.email} onChange={set("email")} aria-label="Email address" />
                 <input className="xm-field" type="text" placeholder="Practice Name" required autoComplete="organization" value={form.practice} onChange={set("practice")} aria-label="Practice name" />
