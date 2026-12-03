@@ -3,9 +3,13 @@
 import FaqAccordion from "@/components/FaqAccordion";
 import Link from "next/link";
 import { FaqSchema } from "@/libs/seo";
+import { BILLING_RATE_MIN, STANDALONE, formatPct, formatUsd } from "@/config/pricing";
+import { COMPANY_STATS } from "@/config/stats";
 
 const LINK_CLASS = "font-semibold underline underline-offset-2 hover:text-[#f2b1b1]";
 
+// Order matters: FaqAccordion shows four questions per page, so the four that decide a sale
+// (what's included, what it costs, whether it runs on its own, how fast) sit first.
 const faqItems = [
   {
     question: "What's included in your VOB service?",
@@ -19,12 +23,36 @@ const faqItems = [
     ),
   },
   {
+    question: "How much does outsourced insurance verification cost?",
+    answer: (
+      <>
+        A standalone eligibility check costs {formatUsd(STANDALONE.eligibilityCheck)} and a full verification of benefits costs{" "}
+        {formatUsd(STANDALONE.fullVob)}, with a {formatUsd(STANDALONE.monthlyMinimum)} monthly minimum on standalone accounts.
+        Practices on a Prime{" "}
+        <Link href="/pricing" className={LINK_CLASS}>
+          billing plan
+        </Link>{" "}
+        get both inside their percentage, which starts at {formatPct(BILLING_RATE_MIN)} of collections.
+      </>
+    ),
+  },
+  {
+    question: "Can we outsource insurance verification without moving our billing?",
+    answer: (
+      <>
+        Yes. Insurance verification runs as a standalone service, so your current biller or billing company keeps the claims. Our
+        team works inside your EHR and leaves a benefits summary before each visit. Billing is per check, with a{" "}
+        {formatUsd(STANDALONE.monthlyMinimum)} monthly minimum.
+      </>
+    ),
+  },
+  {
     question: "How fast do you verify benefits?",
     answer: (
       <>
-        Our standard target is 48 hours from scheduling. For patients booked sooner, we run the electronic check right away and
-        call the payer the same day. We also re-check coverage before every scheduled visit, so a change after intake still gets
-        caught.
+        Benefits get verified before the first visit, not after the claim comes back. Each new patient gets the electronic check
+        first, then a payer call for whatever the electronic reply leaves blank. Coverage also gets re-checked before every
+        scheduled visit.
       </>
     ),
   },
@@ -33,19 +61,8 @@ const faqItems = [
     answer: (
       <>
         Yes. We work inside the system you already use, including SimplePractice, TherapyNotes, WebPT, CentralReach, TheraNest,
-        Prompt, Tebra, and Fusion, plus more than 40 other platforms. Your team keeps scheduling where it does today, and your
-        front desk sees each benefits summary before the visit.
-      </>
-    ),
-  },
-  {
-    question: "Do you verify insurance for solo therapists and group practices?",
-    answer: (
-      <>
-        Yes. We verify benefits for solo therapists, group practices, multi-discipline clinics, and ABA agencies, across physical
-        therapy, occupational therapy, speech therapy, ABA, and mental health. That includes counselors, LCSWs, LMFTs, and
-        psychologists. Each discipline gets its own check, since one patient&apos;s PT and mental health benefits can sit with
-        different companies.
+        Prompt, Tebra, and Fusion, with {COMPANY_STATS.ehrSystems} systems covered in total. Your team keeps scheduling where it
+        does today, and your front desk sees each benefits summary before the visit.
       </>
     ),
   },
@@ -56,6 +73,19 @@ const faqItems = [
         Usually not. Real-time insurance eligibility verification confirms coverage and plan-level cost-share, but visit counts
         and auth rules often come back blank. We fill those gaps by portal or phone and log the call reference number, so your
         front desk knows the visits left before the session.
+      </>
+    ),
+  },
+  {
+    question: "What happens if a claim denies after you verified the patient?",
+    answer: (
+      <>
+        Every check gets logged with the payer&apos;s call reference number, so a denial that contradicts what the payer quoted
+        can be appealed with that record. Our{" "}
+        <Link href="/denial-management-for-therapists" className={LINK_CLASS}>
+          denial management team
+        </Link>{" "}
+        works those appeals and sends the reference back to the payer that gave it.
       </>
     ),
   },
@@ -73,6 +103,17 @@ const faqItems = [
     ),
   },
   {
+    question: "Do you verify insurance for solo therapists and group practices?",
+    answer: (
+      <>
+        Yes. We verify benefits for solo therapists, group practices, multi-discipline clinics, and ABA agencies, across physical
+        therapy, occupational therapy, speech therapy, ABA, and mental health. That includes counselors, LCSWs, LMFTs, and
+        psychologists. Each discipline gets its own check, since one patient&apos;s PT and mental health benefits can sit with
+        different companies.
+      </>
+    ),
+  },
+  {
     question: "Do you check out-of-network benefits for therapy clients?",
     answer: (
       <>
@@ -86,9 +127,9 @@ const faqItems = [
     question: "How do you protect patient data?",
     answer: (
       <>
-        We sign a business associate agreement (BAA) before we access any patient data, and our team works inside your EHR and
-        payer portals under your access controls. Our assessment form asks for practice details only, so no patient information
-        changes hands before the BAA is in place.
+        A business associate agreement (BAA) gets signed before our team touches any patient data, and the work happens inside
+        your EHR under your own access controls. Our assessment form asks for practice details only, so nothing patient-level
+        moves before the BAA is in place.
       </>
     ),
   },

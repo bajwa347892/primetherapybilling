@@ -4,10 +4,10 @@ import { ASSESSMENT_FORM_ID } from "@/components/services/occupational-therapy/u
 import { CTA_LABEL } from "./constants";
 
 // The page's boxed CTA banner (same design as BoxedCtaBanner) with a call link beside the form button,
-// for the banner after Section 8
+// for the banner after Section 8; its band is light to match that section
 export default function PhoneCtaBanner({ statement, accent, highlight }: { statement: string; accent?: string; highlight?: string }) {
   return (
-    <section className="font-body w-full bg-white pb-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+    <section className="font-body w-full bg-[#fbf6fa] pb-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
       <GroupCtaBanner
         highlight={highlight}
         button={

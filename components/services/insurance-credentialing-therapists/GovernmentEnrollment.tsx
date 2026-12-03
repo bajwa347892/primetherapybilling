@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SectionImage from "@/components/SectionImage";
 import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 // Paste the image link between the quotes; until then an empty dashed slot holds its place
 const MEDICARE_IMAGE = "/imgs/insurance-credentialing-page/medicare.webp";
@@ -9,7 +10,9 @@ const MEDICAID_IMAGE = "/imgs/insurance-credentialing-page/medicaid.webp";
 // SECTION 7: MEDICARE AND MEDICAID - GOVERNMENT ENROLLMENT
 export default function GovernmentEnrollment() {
   return (
-    <section className="w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative text-white">
+    <section className="w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative text-white isolate">
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <div className="max-w-[1320px] mx-auto">
         {/* Wider on desktop so the description sits in three rows; the extra bottom space keeps the scaled-up Medicare image clear of it */}
         <div className="flex flex-col items-center text-center max-w-4xl lg:max-w-[1140px] mx-auto mb-[30px] lg:mb-[64px]">
@@ -52,7 +55,8 @@ export default function GovernmentEnrollment() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-8 lg:gap-y-6 items-center">
+          {/* Extra space on desktop so the scaled-up images clear the card in the other row */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-8 lg:gap-y-6 items-center lg:mt-14">
             <div className="order-2 lg:order-1 lg:col-span-6 flex items-center justify-center lg:justify-start">
               <div className="w-full max-w-[340px] sm:max-w-[390px] aspect-[1.2/1]">
                 <SectionImage src={MEDICAID_IMAGE} dark fit="contain" className="lg:scale-[1.3] lg:origin-left" />

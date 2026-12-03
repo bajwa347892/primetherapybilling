@@ -6,11 +6,14 @@ import { formatUsPhoneNumber } from "@/utils/validation";
 import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { ASSESSMENT_FORM_ID, CTA_SOURCE_EVENT } from "./ui";
+import { BILLING_RATE_MIN, BILLING_TIERS, formatPct } from "@/config/pricing";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
-const COLLECTION_BANDS = ["Under $10k", "$10k to $50k", "$50k to $150k", "Over $150k"];
+// One option per billing tier in config/pricing.ts
+const COLLECTION_BANDS = BILLING_TIERS.map((tier) => tier.range.replace("/mo", ""));
 
 // Offer cards in the tab that sits on top of the stats bar
-const CHIPS = ["No setup fee", "Rates from 2.99%", "No long-term contract", "BAA signed before access"];
+const CHIPS = ["No setup fee", `Rates from ${formatPct(BILLING_RATE_MIN)}`, "No long-term contract", "BAA signed before access"];
 
 // Fill colour of the tab panel
 const TAB_BG = "#f1ecf2";
@@ -311,7 +314,7 @@ export default function Hero() {
                     </span>
                   )}
                   <p className="text-[13px] text-gray-600 text-center mt-3 leading-snug">
-                    No obligation. Please share no patient details until we sign a BAA.
+                    {FORM_PRIVACY_NOTE}
                   </p>
                 </div>
               </ValidatedForm>

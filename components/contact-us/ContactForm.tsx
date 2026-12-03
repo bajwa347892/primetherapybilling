@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ValidatedForm } from "@/components/ValidatedForm";
 import Link from "next/link";
 import { goToThankYou } from "@/utils/thankYou";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 // SECTION 2: PURPLE CONTAINER & FORM
 export default function ContactForm() {
@@ -87,7 +88,9 @@ export default function ContactForm() {
   const labelStyle = "block text-sm italic font-medium text-white mb-2";
 
   return (
-    <section className="bg-[#591e60] pt-[clamp(48px,7vw,60px)] pb-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+    <section className="bg-[#591e60] pt-[clamp(48px,7vw,60px)] pb-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative isolate overflow-hidden">
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <div className="w-full max-w-[1320px] mx-auto">
         {/* Form eyebrow */}
         <div className="flex justify-center mb-6">

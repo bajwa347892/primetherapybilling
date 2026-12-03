@@ -7,6 +7,7 @@ import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { ASSESSMENT_FORM_ID } from "@/components/services/occupational-therapy/ui";
 import { DISCIPLINE_CHECKS_ID, VOB_FORM_SOURCE } from "./constants";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 const DISCIPLINES = ["PT", "OT", "SLP", "ABA", "Mental health"];
 
@@ -74,15 +75,14 @@ export default function Hero() {
           </div>
 
           <h1 className="font-heading text-[clamp(36px,4vw,48px)] font-extrabold leading-[1.15] tracking-tight text-[#591e60]">
-            <span className="text-[#d95959]">Insurance Verification Services</span> for Therapists: PT, OT, SLP, ABA, and Mental Health
+            <span className="text-[#d95959]">Outsourced Insurance Verification</span> for Therapists: PT, OT, SLP, ABA, and Mental Health
           </h1>
 
           {/* Answer block */}
           <p className="text-[18px] leading-[1.6] max-w-[740px] mb-4 sm:mb-5 mt-[15px] font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
-            Prime Therapy Billing provides insurance verification services for therapists and therapy practices, checking every
-            patient&apos;s benefits before the session so claims go out against the right coverage. Our team confirms active
-            coverage, remaining visits, cost-share, authorization rules, and network status for each discipline you bill. You get
-            a written benefits summary for every patient, with any problem flagged before the patient arrives.
+            Prime Therapy Billing verifies benefits for therapists before the session, so every claim goes out against coverage
+            someone actually confirmed. Active coverage, remaining visits, cost-share, authorization rules, and network status get
+            checked for each discipline you bill.
           </p>
 
           <p className="text-[16px] md:text-[17px] leading-[1.6] max-w-[740px] mb-4 font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
@@ -92,22 +92,24 @@ export default function Hero() {
           </p>
 
           <p className="text-[16px] md:text-[17px] leading-[1.6] max-w-[740px] mb-8 sm:mb-10 font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
-            We check what that screen doesn&apos;t show. Our therapy billing team runs the electronic eligibility check, then calls
-            the payer or works its portal for visit counts, authorization triggers, Medicare KX balances, and carve-out routing. We
-            re-check whenever the plan or the authorization changes, so the claim matches the coverage on the date of service.
+            That screen is where most practices stop. Our therapy billing team runs the electronic eligibility check, then calls
+            the payer or works its portal for visit counts, authorization triggers, Medicare KX balances, and carve-out routing.
           </p>
 
-          <div className="w-full sm:[&>.hero-button-group]:w-auto sm:[&>.hero-button-group]:grid-cols-[auto_auto]! lg:max-xl:max-w-[540px] lg:max-xl:[&>.hero-button-group]:w-full lg:max-xl:[&>.hero-button-group]:grid-cols-1! [&_.hero-call-button]:whitespace-nowrap">
+          <div className="w-full sm:[&>.hero-button-group]:w-auto sm:[&>.hero-button-group]:grid-cols-[auto_auto]! sm:[&>.hero-button-group]:justify-start lg:max-xl:max-w-[540px] lg:max-xl:[&>.hero-button-group]:w-full lg:max-xl:[&>.hero-button-group]:grid-cols-1! [&_.hero-call-button]:whitespace-nowrap">
             <HeroActions>
               {/* Secondary link from the content: jumps to the discipline and payer checks table */}
               <a
                 href={`#${DISCIPLINE_CHECKS_ID}`}
-                className="btn-hover [--btn-hover-ring:transparent]! before:rounded-[8px] max-[359px]:text-[14px]! max-[359px]:px-2! sm:px-2! bg-[#591e60] text-white font-medium text-[13px] sm:text-[14px] md:text-[14.5px] py-2.5 sm:py-3 rounded-lg shadow-sm transition-all duration-200 cursor-pointer text-center text-balance sm:whitespace-nowrap"
+                className="btn-hover [--btn-hover-ring:transparent]! before:rounded-[8px] max-[359px]:text-[14px]! max-[359px]:px-2! sm:px-8! bg-[#591e60] text-white font-medium text-[13px] sm:text-[14px] md:text-[14.5px] py-2.5 sm:py-3 rounded-lg shadow-sm transition-all duration-200 cursor-pointer text-center text-balance sm:whitespace-nowrap"
               >
-                See What We Check for Each Discipline
+                Show Me the Checks That Stop Denials
               </a>
             </HeroActions>
           </div>
+          <p className="mt-3 font-body text-[12px] italic text-[#591e60] tracking-tight font-normal">
+            Turnaround is our standard service target. The EHR count covers the systems our team works in today.
+          </p>
         </div>
 
         {/* Right column: free therapy VOB assessment form */}
@@ -261,7 +263,7 @@ export default function Hero() {
                     id="vob-message"
                     name="message"
                     rows={3}
-                    placeholder="Tell us about your payers or what you'd like verified. Please leave out patient names and insurance details."
+                    placeholder="Which plans cause the most coverage surprises at your front desk?"
                     value={formData.message}
                     onChange={handleInputChange}
                     className={`${FIELD_CLASS} resize-none`}
@@ -283,8 +285,7 @@ export default function Hero() {
                     </span>
                   )}
                   <p className="text-[13px] text-gray-600 text-center mt-3 leading-snug">
-                    Practice details only, no patient information. A therapy billing specialist replies within one business day. No
-                    setup fee, no long-term contract.
+                    {FORM_PRIVACY_NOTE}
                   </p>
                 </div>
               </ValidatedForm>

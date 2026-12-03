@@ -4,9 +4,9 @@ import React, { useState } from "react";
 import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { formatUsPhoneNumber } from "@/utils/validation";
-import { BUSINESS_PHONE } from "@/config/contact";
 import OrangeSelect from "@/components/group-practices/OrangeSelect";
 import { CONSULT_ID } from "./shared";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 const DISCIPLINES = [
   "Physical therapy",
@@ -103,7 +103,7 @@ export default function ConsultForm() {
         </div>
 
         <ValidatedForm onSubmit={handleSubmit} className="px-[11%] sm:px-[12%] pt-5 sm:pt-7 pb-9 sm:pb-11 flex flex-col gap-3.5 sm:gap-4">
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3.5 sm:gap-4">
             <div className="flex min-w-0 flex-col">
               <label htmlFor="mkt-fullName" className={labelClass}>Your name</label>
               <input id="mkt-fullName" type="text" name="fullName" required placeholder="Jane Smith" value={formData.fullName} onChange={handleInputChange} className={fieldClass} />
@@ -114,7 +114,7 @@ export default function ConsultForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3.5 sm:gap-4">
             <div className="flex min-w-0 flex-col">
               <label htmlFor="mkt-phone" className={labelClass}>Phone</label>
               <input id="mkt-phone" type="tel" name="phone" maxLength={17} placeholder="(555) 123-4567" value={formData.phone} onChange={handleInputChange} className={fieldClass} />
@@ -178,11 +178,7 @@ export default function ConsultForm() {
               </span>
             )}
             <p className="text-[13px] sm:text-[14px] text-gray-700 leading-snug text-center">
-              Please don&apos;t include any patient information in this form. A therapy billing specialist replies within one business day. Prefer the phone? Call{" "}
-              <a href={BUSINESS_PHONE.href} className="font-semibold text-[#591e60] underline underline-offset-2 hover:text-[#d95959] whitespace-nowrap">
-                {BUSINESS_PHONE.display}
-              </a>
-              .
+              {FORM_PRIVACY_NOTE}
             </p>
           </div>
         </ValidatedForm>

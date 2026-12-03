@@ -60,7 +60,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page('/therapy-prior-authorization', 'monthly', 0.9),
     page('/denial-management-for-therapists', 'monthly', 0.9),
     page('/therapy-accounts-receivable-management', 'monthly', 0.9),
-    page('/services/claim-submission', 'monthly', 0.8),
 
     // SPECIALTIES
     page('/therapy-specialties', 'monthly', 0.8),

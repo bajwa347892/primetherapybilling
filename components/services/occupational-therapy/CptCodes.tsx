@@ -45,7 +45,7 @@ const GROUPS: { title: string; timed: boolean; color: string; codes: CodeRow[] }
 // One table lists every code, with each group's mistake cells tinted in that group's colour.
 export default function CptCodes() {
   return (
-    <section className={`font-body w-full bg-white ${SECTION_PADDING} overflow-hidden`}>
+    <section className={`font-body w-full bg-[#fbf6fa] ${SECTION_PADDING} overflow-hidden`}>
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
           eyebrow="OT CPT Codes"
@@ -54,7 +54,7 @@ export default function CptCodes() {
               Essential <Accent>Occupational Therapy CPT Codes</Accent> and How We Bill Them
             </>
           }
-          intro="Occupational therapy CPT codes fall into three groups: OT evaluation codes billed by complexity, timed treatment codes billed in 15-minute units, and untimed codes billed once per session. Here are the codes OT clinics bill most, and the mistake that trips each one up."
+          intro="The occupational therapy CPT codes on most claims come in three groups. Evaluation codes are billed by complexity, timed treatment codes in 15-minute units, and untimed codes once per session. Here are the codes OT clinics bill most, and the mistake that trips each one up."
         />
 
         {/* Code table: purple header row, bold code column, and the mistake column highlighted in coral.
@@ -64,10 +64,10 @@ export default function CptCodes() {
           <table className="block lg:table w-full border-collapse text-left">
             <thead className="hidden lg:table-header-group">
               <tr>
-                <th scope="col" className="font-heading bg-[#591e60] px-5 py-3 text-[17px] font-bold text-white w-[16%]">CPT Code</th>
-                <th scope="col" className="font-heading bg-[#591e60] px-5 py-3 text-[17px] font-bold text-white w-[38%]">What It Covers</th>
+                <th scope="col" className="font-heading bg-[#591e60] px-5 py-3 text-[17px] font-bold text-white w-[16%]">CPT / HCPCS Code</th>
+                <th scope="col" className="font-heading bg-[#591e60] px-5 py-3 text-[17px] font-bold text-white w-[38%]">Service Description</th>
                 <th scope="col" className="font-heading bg-[#591e60] px-5 py-3 text-[17px] font-bold text-white w-[14%]">Timed?</th>
-                <th scope="col" className="font-heading bg-[#d95959] px-5 py-3 text-[17px] font-bold text-white w-[32%]">Common Mistake</th>
+                <th scope="col" className="font-heading bg-[#d95959] px-5 py-3 text-[17px] font-bold text-white w-[32%]">Common Billing Mistake</th>
               </tr>
             </thead>
             {GROUPS.map((group) => (
@@ -91,7 +91,7 @@ export default function CptCodes() {
                     {/* On phone and tablet cards the mistake gets its own label and a box tinted with its group's bar colour;
                         in the table it sits on white like every other cell */}
                     <td
-                      className="col-span-2 row-start-3 mt-4 rounded-xl bg-(--mistake-tint) px-4 py-3 lg:mt-0 lg:rounded-none lg:bg-white lg:px-5 lg:py-4 align-top text-[15px] font-bold leading-[1.5] text-[#591e60] before:mb-1 before:block before:font-heading before:text-[12px] before:font-bold before:uppercase before:tracking-wider before:text-[#d95959] before:content-['Common_mistake'] lg:before:content-none"
+                      className="col-span-2 row-start-3 mt-4 rounded-xl bg-(--mistake-tint) px-4 py-3 lg:mt-0 lg:rounded-none lg:bg-white lg:px-5 lg:py-4 align-top text-[15px] font-bold leading-[1.5] text-[#591e60] before:mb-1 before:block before:font-heading before:text-[12px] before:font-bold before:uppercase before:tracking-wider before:text-[#d95959] before:content-['Common_billing_mistake'] lg:before:content-none"
                       style={{ "--mistake-tint": `${group.color}${group.timed ? "21" : group.color === "#591e60" ? "1a" : "1f"}` } as React.CSSProperties}
                     >
                       {row.mistake}

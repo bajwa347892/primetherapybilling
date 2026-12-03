@@ -25,7 +25,7 @@ const OG = {
 };
 
 // Update when the page content changes (WebPage dateModified)
-const DATE_MODIFIED = "2026-11-23";
+const DATE_MODIFIED = "2026-12-03";
 
 const baseMetadata = pageMetadata(PAGE);
 

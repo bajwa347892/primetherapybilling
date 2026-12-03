@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 // Facts: EVV under the 21st Century Cures Act; CMS-0057-F decision deadlines apply to Medicaid managed care plans;
 // every state has an autism insurance mandate; self-funded (ERISA) plans are exempt from state mandates.
@@ -51,7 +52,9 @@ export default function PayerRules() {
   ];
 
   return (
-    <section className="w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative">
+    <section className="w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative isolate">
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <div className="max-w-[1320px] mx-auto">
         {/* Header Area */}
         <div className="flex flex-col items-center text-center max-w-[1200px] mx-auto mb-[30px]">
@@ -99,8 +102,9 @@ export default function PayerRules() {
                   </div>
                 </div>
 
-                {/* Illustration: shown only where it sits beside the card, hidden once the row stacks */}
-                <div className={`hidden lg:block lg:col-span-5 w-full ${isBlobRight ? "" : "lg:order-1"}`}>
+                {/* Illustration: shown only where it sits beside the card, hidden once the row stacks. lg:-my-2.5 lets it reach
+                    10px past its row at top and bottom, so the space between rows is 20px less */}
+                <div className={`hidden lg:block lg:-my-2.5 lg:col-span-5 w-full ${isBlobRight ? "" : "lg:order-1"}`}>
                   <img
                     src={item.image}
                     alt={item.title}

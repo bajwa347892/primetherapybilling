@@ -1,4 +1,6 @@
 import Hero from "@/components/services/insurance-credentialing-therapists/Hero";
+import type { CtaStat } from "@/components/FinalCtaCard";
+import { STATS as CREDENTIALING_STATS } from "@/components/services/insurance-credentialing-therapists/Stats";
 import Stats from "@/components/services/insurance-credentialing-therapists/Stats";
 import Services from "@/components/services/insurance-credentialing-therapists/Services";
 import SwitchingOver from "@/components/services/insurance-credentialing-therapists/SwitchingOver";
@@ -29,6 +31,15 @@ export const metadata = pageMetadata(PAGE);
 // ============================================================================
 // MAIN COMPONENT
 // ============================================================================
+// Closing CTA stats (same text as the correct-content site)
+const CTA_ICONS = [
+  "/icons/insurance-credentialing-page/state%20lines/Practices%20Credentialing%2010%20or%20More%20States.webp",
+  "/icons/insurance-credentialing-page/why%20prime/5%20Approved%20First,%20Billed%20After.webp",
+  "/icons/medical-billing-therapist-page/why%20prime/A%20Named%20Account%20Manager.webp",
+  "/icons/insurance-credentialing-page/why%20prime/1%20Therapy-Only,%20Every%20License.webp",
+];
+const CTA_STATS: CtaStat[] = CREDENTIALING_STATS.map((item, i) => ({ value: item.stat, label: item.label, icon: CTA_ICONS[i] }));
+
 export default function PtHeroAndServices() {
   return (
     <div className="therapy-fonts">
@@ -130,7 +141,7 @@ export default function PtHeroAndServices() {
       {/* =====================================================================
           SECTION 13: FINAL CTA (the homepage's quote banner, with this page's copy)
           ===================================================================== */}
-      <FinalCTA
+      <FinalCTA stats={CTA_STATS} illustration="man"
         eyebrow="Next Step"
         heading={
           <>

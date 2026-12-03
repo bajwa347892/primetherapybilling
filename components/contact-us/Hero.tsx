@@ -1,7 +1,9 @@
+import { COMPANY_STATS } from "@/config/stats";
+
 // Stat counter data
 const statsData = [
   { value: "500+", label1: "Therapy Practices", label2: "Billed" },
-  { value: "98%", label1: "First-Pass Claim", label2: "Rate" },
+  { value: COMPANY_STATS.cleanClaimRate, label1: "Clean Claim", label2: "Rate" },
   { value: "1 Day", label1: "Response", label2: "Time" },
   { value: "$0", label1: "To Get", label2: "Started" },
 ];

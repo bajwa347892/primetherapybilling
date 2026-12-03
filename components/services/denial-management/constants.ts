@@ -11,5 +11,6 @@ export const DENIAL_FORM_SOURCE = "Denial Management Hero";
 export const CTA_LABEL = "Get My Free Denial Audit";
 
 // Paste the external source links here; until then the cited words show as plain text
-export const EXPERIAN_REPORT_URL = "";
-export const KFF_ANALYSIS_URL = "";
+export const EXPERIAN_REPORT_URL = "https://www.experian.com/blogs/healthcare/state-of-claims-2026-why-denials-remain-an-uphill-climb/";
+export const KFF_ANALYSIS_URL =
+  "https://www.kff.org/medicare/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/";

@@ -7,6 +7,7 @@ import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { ASSESSMENT_FORM_ID } from "@/components/services/occupational-therapy/ui";
 import { CTA_LABEL, DISCIPLINE_RULES_ID, PA_FORM_SOURCE } from "./constants";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 const DISCIPLINES = ["PT", "OT", "SLP", "ABA", "Mental health"];
 
@@ -69,32 +70,33 @@ export default function Hero() {
         <div className="hero-content flex flex-col items-start min-w-0 pt-2 md:pt-4">
           <div className="mb-4 sm:mb-5 flex flex-wrap items-center gap-3">
             <span className="font-heading bg-white text-[#591e60] border border-[#591e60] px-[14px] py-[5px] text-[13px] font-semibold tracking-wide rounded-full inline-block shadow-sm">
-              Therapy Authorizations
+              Visits and Deadlines
             </span>
           </div>
 
           <h1 className="font-heading text-[clamp(36px,4vw,48px)] font-extrabold leading-[1.15] tracking-tight text-[#591e60]">
-            Hands-On <span className="text-[#d95959]">Prior Authorization Services</span> for Therapists, From First Auth to Reauth
+            <span className="text-[#d95959]">Prior Authorization Services</span> for Therapists, From First Auth to Reauth
           </h1>
 
           {/* Answer block */}
           <p className="text-[18px] leading-[1.6] max-w-[740px] mb-4 sm:mb-5 mt-[15px] font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
-            An approval for eight visits on a 12-visit plan of care leaves four sessions that need a reauthorization. Without it,
-            those visits are likely to come back denied. Prime Therapy Billing&apos;s prior authorization services track each
-            approval&apos;s visits or units and end date for PT, OT, SLP, ABA, and mental health patients. The reauthorization goes
-            in before either runs out.
+            An approval for eight visits on a 12-visit plan of care leaves four sessions that need a reauthorization. Without one,
+            those four likely come back denied. Prime Therapy Billing tracks visits or units and end dates for PT, OT, SLP, ABA,
+            and mental health, then files the reauthorization before either runs out.
           </p>
 
           <p className="text-[16px] md:text-[17px] leading-[1.6] max-w-[740px] mb-8 sm:mb-10 font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
-            Medicare Advantage adds a second layer, because many plans hand therapy requests to an outside reviewer. In 2026,
-            UnitedHealthcare&apos;s Medicare Advantage plans review PT and OT requests through Optum, and most of Humana&apos;s use
-            Cohere Health. We file with the reviewer each plan names, then track the request against the plan&apos;s 7-day deadline
-            for a standard decision.
+            Medicare Advantage adds a layer, since many plans hand therapy requests to an outside reviewer. Which reviewer
+            applies depends on the plan and the discipline. We file with the one each plan names and track the 7-day standard
+            decision deadline.
           </p>
 
           {/* Buttons size to their labels (as on the Insurance Verification hero) so each label stays on one line
               (justify-start stops the two auto columns stretching to fill the row on desktop);
               between 1024px and 1279px, where the column is narrow, they stack instead, both as wide as the longer label */}
+          {/* Buttons and the byline under them share one width: the box fits the buttons, and the byline (w-0 min-w-full)
+              wraps to that width instead of widening it. Centred up to 1024px, like the rest of the hero */}
+          <div className="w-full sm:w-fit sm:max-[1024px]:mx-auto">
           <div className="w-full sm:[&>.hero-button-group]:w-auto sm:[&>.hero-button-group]:grid-cols-[auto_auto]! min-[1025px]:[&>.hero-button-group]:justify-start lg:max-xl:w-fit lg:max-xl:[&>.hero-button-group]:w-full lg:max-xl:[&>.hero-button-group]:grid-cols-1! [&_.hero-call-button]:whitespace-nowrap">
             <HeroActions>
               {/* Secondary link from the content: jumps to the authorization-rules-by-discipline table */}
@@ -105,6 +107,11 @@ export default function Hero() {
                 See Authorization Rules by Discipline
               </a>
             </HeroActions>
+          </div>
+          <p className="mt-3 w-0 min-w-full font-body text-[12px] italic text-[#591e60] tracking-tight font-normal">
+            Day counts are our service targets. The 7-day rule is the federal deadline for standard Medicare Advantage and Medicaid
+            decisions, not our turnaround.
+          </p>
           </div>
         </div>
 
@@ -260,7 +267,7 @@ export default function Hero() {
                     id="pa-message"
                     name="message"
                     rows={3}
-                    placeholder="Which payers or reviewers give you the most authorization trouble? Please leave out patient names and authorization numbers."
+                    placeholder="Which authorizations lapse or get denied most often at your practice?"
                     value={formData.message}
                     onChange={handleInputChange}
                     className={`${FIELD_CLASS} resize-none`}
@@ -282,8 +289,7 @@ export default function Hero() {
                     </span>
                   )}
                   <p className="text-[13px] text-gray-600 text-center mt-3 leading-snug">
-                    Practice details only, no patient information. Free review, no obligation. A therapy billing specialist replies
-                    within one business day. No setup fee, no long-term contract.
+                    {FORM_PRIVACY_NOTE}
                   </p>
                 </div>
               </ValidatedForm>

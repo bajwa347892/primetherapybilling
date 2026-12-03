@@ -86,7 +86,7 @@ const STAGES: Stage[] = [
 // On the light lilac band: a purple box with a tab per stage; the chosen stage's service cards show below the tabs (see StageTabs.tsx)
 export default function Services() {
   return (
-    <section className={`font-body w-full bg-[#fbf6fa] ${SECTION_PADDING} overflow-hidden`}>
+    <section className={`font-body w-full bg-white ${SECTION_PADDING} pt-[30px]! overflow-hidden`}>
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
           onWhite={false}

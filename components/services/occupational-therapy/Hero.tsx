@@ -6,6 +6,8 @@ import { HeroActions } from "@/components/HeroActions";
 import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { ASSESSMENT_FORM_ID } from "./ui";
+import { BILLING_RATE_MIN, formatPct } from "@/config/pricing";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 const PRACTICE_TYPES = [
   "Solo OT private practice",
@@ -73,23 +75,22 @@ export default function Hero() {
           </div>
 
           <h1 className="font-heading text-[clamp(36px,4vw,48px)] font-extrabold leading-[1.15] tracking-tight text-[#591e60]">
-            Accurate <span className="text-[#d95959]">Occupational Therapy Billing Services</span> for OT and OTA
-            Clinics, From Eligibility to Payment
+            Reliable <span className="text-[#d95959]">Occupational Therapy Billing Services</span> for OT and OTA&nbsp;Clinics
           </h1>
 
           <p className="text-[18px] leading-[1.6] text-gray-700 max-w-[740px] mb-4 sm:mb-5 mt-[15px] font-normal">
             Prime Therapy Billing&apos;s occupational therapy billing services take the full workload off your clinic, from
-            the first benefits check to the final payment. We handle billing for occupational therapists (OTs), occupational
+            benefits verification through the last payment posted. Billing covers occupational therapists (OTs), occupational
             therapy assistants (OTAs, often credentialed as COTAs), and the private practices, pediatric clinics, hand
-            therapy programs, and outpatient rehab teams they work in. You run the treatment floor. We run the claims behind
-            it.
+            therapy programs and outpatient rehab teams they work in.
           </p>
 
           <p className="text-[16px] md:text-[17px] leading-[1.6] text-gray-700 max-w-[740px] mb-8 sm:mb-10 font-normal">
-            OT revenue usually leaks through billing details, not clinical ones. On Medicare claims, it&apos;s a missing GO
-            modifier, OTA time over 10% of a service billed without CO, units counted from the schedule instead of the note,
-            or a patient past the KX threshold without the KX modifier. We check for all four before a claim goes out, then
-            work every denial and AR balance to resolution, all for one percentage-of-collections fee.
+            Most OT revenue leaks through billing details. On Medicare claims, that&apos;s a missing GO modifier or OTA time
+            over 10% of a service billed without CO. It&apos;s also units counted from the schedule instead of the note, or a
+            patient past the KX threshold without KX. All four get checked before a claim goes out, and denials and AR
+            balances are worked to resolution. Prime Therapy Billing offers all of this at affordable pricing, starting at{" "}
+            {formatPct(BILLING_RATE_MIN)} of what your clinic collects each month, with no setup&nbsp;charge.
           </p>
 
           <div className="w-full sm:max-w-[540px] sm:[&>.hero-button-group]:grid-cols-2! lg:max-xl:[&_.hero-call-button]:px-2! [&_.hero-call-button]:whitespace-nowrap">
@@ -144,13 +145,13 @@ export default function Hero() {
               </h2>
               {/* From 640px the line fits in the band at 14px; phones show it at the top of the form instead */}
               <p className="hidden sm:block text-[14px] text-gray-200 font-normal mt-1 whitespace-nowrap!">
-                We&apos;ll check your recent OT claims for GO, CO, unit, and KX errors.
+                Your recent OT claims get checked for GO, CO, unit and KX errors.
               </p>
             </div>
 
             <ValidatedForm onSubmit={handleSubmit} className="px-[11%] sm:px-[12%] pt-5 sm:pt-6 pb-9 sm:pb-11 flex flex-col gap-3 sm:gap-3.5">
               <p className="sm:hidden text-center text-[14px] leading-snug text-[#591e60]/80">
-                We&apos;ll check your recent OT claims for GO, CO, unit, and KX errors.
+                Your recent OT claims get checked for GO, CO, unit and KX errors.
               </p>
               <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3.5 sm:gap-4">
                 <div className="flex min-w-0 flex-col gap-1.5">
@@ -275,7 +276,7 @@ export default function Hero() {
                   </span>
                 )}
                 <p className="text-[13px] text-gray-600 text-center mt-3 leading-snug">
-                  No contract, no setup fee. A billing specialist replies within one business day.
+                  {FORM_PRIVACY_NOTE}
                 </p>
               </div>
             </ValidatedForm>

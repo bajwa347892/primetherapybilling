@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
 import { BILLING_TERMS, BILLING_TIERS, billingFee, formatPct, formatUsd } from "@/config/pricing";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 const { perBcbaPerMonth, overageEach } = BILLING_TERMS.abaPriorAuthFairUse;
 const [STARTER] = BILLING_TIERS;
@@ -32,7 +33,9 @@ export default function Pricing() {
   const filled = ((collections - MIN) / (MAX - MIN)) * 100;
 
   return (
-    <section className="w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative">
+    <section className="w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative isolate">
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <div className="max-w-[1320px] mx-auto">
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto mb-[30px]">
           <div className="mb-3 sm:mb-4">

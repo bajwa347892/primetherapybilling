@@ -1,4 +1,5 @@
 import Hero from "@/components/about-us/Hero";
+import type { CtaStat } from "@/components/FinalCtaCard";
 import Disciplines from "@/components/about-us/Disciplines";
 import Services from "@/components/about-us/Services";
 import Specialization from "@/components/about-us/Specialization";
@@ -20,6 +21,14 @@ const PAGE = {
 export const metadata = pageMetadata(PAGE);
 
 // The sections of this page live in components/about-us/, one file per section.
+// Closing CTA stats (same text as the correct-content site)
+const CLOSING_STATS: CtaStat[] = [
+  { value: "5 Days", label: "Longest gap between payer follow-ups", icon: "/icons/cta/days-to-first-claim.webp" },
+  { value: "Quote First", label: "Your rate in writing before any access", icon: "/icons/cta/first-pass-rate.webp" },
+  { value: "Same Contact", label: "Month after month, never a queue", icon: "/icons/cta/therapy-practices.webp" },
+  { value: "Monthly Call", label: "Your report explained, not just emailed", icon: "/icons/cta/hipaa-baa.webp" },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -50,7 +59,16 @@ export default function AboutPage() {
         <AccountStructure />
         <DataAccess />
         <AboutFAQ />
-        <AboutUsFinalCTA variant="about" />
+        <AboutUsFinalCTA stats={CLOSING_STATS}
+          variant="about"
+          padTop
+          eyebrow="Meet Your Team"
+          headingBefore="One Therapy-Only Team, "
+          headingAccent="One Named Contact"
+          headingAfter=" for Your Account"
+          description="Tell us the disciplines you bill and what your practice collects each month. A specialist shows how a therapy-only account would run for you, from your named contact to the monthly call, and sends your rate before anything starts."
+          leftCtaLabel="Plan My Therapy-Only Account"
+        />
       </main>
     </>
   );

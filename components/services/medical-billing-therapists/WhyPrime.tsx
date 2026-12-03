@@ -84,38 +84,32 @@ export default function WhyPrime() {
         {/* Three cards per row on desktop (two on tablets, one on phones); cards in a row share the tallest height */}
         <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {WHY_PRIME_CARDS.map((card) => {
-            // The coral top bar alternates sides from card to card
-            const barOnLeft = card.id % 2 === 0;
-
             return (
               <article
                 key={card.id}
-                className="relative h-full min-h-[148px] w-full overflow-hidden rounded-[12px] bg-[#f4edf4] px-5 py-5 shadow-[0_8px_10px_rgba(0,0,0,0.28)] transition-transform duration-300 hover:-translate-y-1 sm:min-h-[156px] sm:rounded-[12px] sm:px-8 sm:py-6 lg:px-7"
+                // White card with a soft shadow and a thick purple edge down the left side and along the bottom
+                className="relative h-full w-full rounded-[28px] border-b-[6px] border-l-[6px] border-[#591e60] bg-white px-6 pb-7 pt-7 shadow-[0_6px_16px_rgba(89,30,96,0.12)] transition-transform duration-300 hover:-translate-y-1 sm:px-8"
               >
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-0 h-2 w-[24%] rounded-b-md bg-[#d95959] sm:h-2 ${
-                    barOnLeft ? "left-5 sm:left-7" : "right-5 sm:right-7"
-                  }`}
-                />
-
-                <div className="relative z-10 flex h-full min-h-[108px] flex-col justify-center sm:min-h-[108px]">
-                  <div className="mb-1.5 flex items-center gap-2 sm:mb-2 sm:gap-3">
-                    <img loading="lazy" decoding="async"
-                      src={card.icon}
-                      // Decorative: the card title beside it says the same thing
-                      alt=""
-                      aria-hidden="true"
-                      className="h-10 w-12 shrink-0 origin-right scale-[1.35] object-contain drop-shadow-[0_4px_6px_rgba(89,30,96,0.38)] sm:h-12 sm:w-14"
-                    />
-                    <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">
-                      {card.title}
-                    </h3>
-                  </div>
-                  <p className="text-[13px] leading-[1.45] text-gray-800 sm:text-[15px] sm:leading-[1.5]">
-                    {card.description}
-                  </p>
+                {/* Title on the left, icon on the right */}
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">
+                    {card.title}
+                  </h3>
+                  <img loading="lazy" decoding="async"
+                    src={card.icon}
+                    // Decorative: the card title beside it says the same thing
+                    alt=""
+                    aria-hidden="true"
+                    className="h-14 w-14 shrink-0 object-contain drop-shadow-[0_4px_6px_rgba(89,30,96,0.38)] sm:h-16 sm:w-16"
+                  />
                 </div>
+
+                {/* Thin coral divider between the title and the text */}
+                <div aria-hidden="true" className="my-4 h-px w-full bg-[#d95959]/50" />
+
+                <p className="text-[13px] leading-[1.45] text-gray-800 sm:text-[15px] sm:leading-[1.5]">
+                  {card.description}
+                </p>
               </article>
             );
           })}

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BUSINESS_PHONE } from "@/config/contact";
+import { CREDENTIALING, formatUsd } from "@/config/pricing";
 import { SECTION_PADDING, Eyebrow, Accent } from "@/components/services/occupational-therapy/ui";
 import { PRACTICE_MARKETING_URL } from "./constants";
 
@@ -31,7 +32,7 @@ const BLOCKS: { title: string; text: ReactNode; link?: { label: string; href: st
   },
   {
     title: "Upfront Pricing, No Lock-In",
-    text: "Credentialing runs $99 per commercial application and $150 per government application, quoted before anything is filed. Billing has no setup fee and no long-term contract, so staying with Prime after launch is entirely your call.",
+    text: `Credentialing runs ${formatUsd(CREDENTIALING.commercial)} per commercial application and ${formatUsd(CREDENTIALING.government)} per government application, quoted before anything is filed. Billing has no setup fee and no long-term contract, so staying with Prime after launch is entirely your call.`,
   },
 ];
 
@@ -40,7 +41,7 @@ const BLOCKS: { title: string; text: ReactNode; link?: { label: string; href: st
 // (large 01 to 04 numerals) scroll on the right. Stacked on phones and tablets.
 export default function WhyPrime() {
   return (
-    <section className={`font-body w-full bg-white ${SECTION_PADDING}`}>
+    <section className={`font-body w-full bg-[#fbf6fa] ${SECTION_PADDING}`}>
       <div className="max-w-[1320px] mx-auto grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="flex flex-col items-center text-center lg:sticky lg:top-28 lg:items-start lg:self-start lg:text-left">
           <div className="mb-4 sm:mb-5">

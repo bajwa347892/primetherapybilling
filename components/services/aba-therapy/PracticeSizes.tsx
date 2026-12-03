@@ -2,15 +2,6 @@ import Link from "next/link";
 import CardIcon from "@/components/about-us/CardIcon";
 import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
 
-// Each white card sits on a coloured block that peeks out toward the middle of the 2x2 grid.
-// --ox / --oy (set on the grid) are how far the block shows past the card.
-const CARD_OFFSETS = [
-  { pad: "pr-[var(--ox)] pb-[var(--oy)]", block: "left-[var(--ox)] top-[var(--oy)] right-0 bottom-0 bg-[#d95959]" },
-  { pad: "pl-[var(--ox)] pb-[var(--oy)]", block: "left-0 top-[var(--oy)] right-[var(--ox)] bottom-0 bg-[#591e60]" },
-  { pad: "pr-[var(--ox)] pt-[var(--oy)]", block: "left-[var(--ox)] top-0 right-0 bottom-[var(--oy)] bg-[#591e60]" },
-  { pad: "pl-[var(--ox)] pt-[var(--oy)]", block: "left-0 top-0 right-[var(--ox)] bottom-[var(--oy)] bg-[#d95959]" },
-];
-
 // SECTION 5: EVERY PRACTICE SIZE
 export default function PracticeSizes() {
   // --- [DATA: SECTION 5 - PRACTICE SIZES] ---
@@ -70,7 +61,7 @@ export default function PracticeSizes() {
 
         {/* Subtitle */}
         <p
-          className="max-w-[900px] mx-auto text-center leading-relaxed font-normal px-4 text-[18px] mt-[15px] mb-[30px] text-balance"
+          className="max-w-[1140px] mx-auto text-center leading-relaxed font-normal px-4 text-[18px] mt-[15px] mb-[30px] text-balance"
           style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}
         >
           Where the session happens changes what the claim needs. Center, home, school, and community sessions each carry their
@@ -79,40 +70,62 @@ export default function PracticeSizes() {
           doesn&apos;t deny over a location detail. That holds for multi-site centers and solo BCBAs alike.
         </p>
 
-        {/* Main Content Area (Cards Grid on Left + Blob on Right) */}
+        {/* Main Content Area (illustration on the left, cards in one column on the right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center max-w-[1320px] mx-auto">
 
-          {/* Left Column: 2x2 grid. Cards are built in CSS so they grow with their text; equal rows keep all four the same size.
-              Pinned to the bottom of the row (the photo can be taller), so the caption below sits exactly 30px under the cards */}
-          <div className="lg:col-span-8 xl:col-span-8 lg:self-end">
-            <div className="grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-6 [--ox:clamp(10px,1.2vw,15px)] [--oy:clamp(11px,1.5vw,18px)]">
-              {practiceSizesData.map((item, idx) => {
-                const offset = CARD_OFFSETS[idx % CARD_OFFSETS.length];
+          {/* Left Column: the illustration (shown only where it sits beside the cards) with the button under it.
+              On phones and tablets the image is hidden and this column moves below the cards, so the button still ends the section */}
+          <div className="order-last lg:order-none lg:col-span-5 flex flex-col items-center relative">
+            <div className="hidden lg:flex w-full justify-center select-none">
+            <img
+              src="/imgs/aba-therapy-page/PT%20image.webp"
+              alt="ABA therapy practice specialist"
+              loading="lazy"
+              decoding="async"
+              className="w-[120%] max-w-[560px] h-auto drop-shadow-[0_8px_16px_rgba(89,30,96,0.22)] transition-transform duration-700 hover:scale-[1.01]"
+            />
+            </div>
 
+            <div className="font-body mt-0 lg:mt-6 w-full max-w-[320px]">
+              <Link href="/contact-us" className={CTA_BUTTON_CLASS}>
+                Get a Quote for My ABA Program
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column: all four cards in one column. Cards are built in CSS so they grow with their text */}
+          <div className="lg:col-span-7">
+            <div className="grid grid-cols-1 gap-6">
+              {practiceSizesData.map((item, idx) => {
                 return (
                   <div
                     key={idx}
-                    className={`relative w-full h-full drop-shadow-sm transition-transform duration-300 hover:-translate-y-1 ${offset.pad}`}
+                    className={`relative w-full h-full transition-transform duration-300 hover:-translate-y-1`}
                   >
-                    {/* Coloured block behind the card */}
-                    <div aria-hidden="true" className={`absolute rounded-[12px] ${offset.block}`} />
-
                     {/* Card Content */}
-                    <div className="relative h-full flex flex-col items-center rounded-[12px] border border-[#d95959] bg-white px-5 py-5 sm:px-6 sm:py-6">
-                      {/* Icon */}
-                      <div className="flex h-12 shrink-0 justify-center items-center overflow-visible sm:h-14">
-                        <div style={{ transform: `scale(${item.iconScale})` }}>
-                          <CardIcon src={item.icon} className="w-[76px] h-[76px] sm:w-[84px] sm:h-[84px] drop-shadow-[0_4px_6px_rgba(89,30,96,0.38)]" />
+                    <div className="relative h-full flex flex-col rounded-[12px] bg-white px-5 py-4 sm:px-6 sm:py-4">
+                      {/* Purple border on the top, left and bottom; it fades out towards the right so the right corners blur away */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-[12px] border-[3px] border-r-0 border-[#591e60]"
+                        style={{
+                          maskImage: "linear-gradient(to right, black 70%, transparent 100%)",
+                          WebkitMaskImage: "linear-gradient(to right, black 70%, transparent 100%)",
+                        }}
+                      />
+
+                      {/* Title on the left, icon on the right of it */}
+                      <div className="flex items-center justify-between gap-4">
+                        <h3 className="font-heading text-[22px] text-[#591e60] font-extrabold leading-[1.25] tracking-tight text-left">
+                          {item.title}
+                        </h3>
+                        <div className="-my-2 shrink-0" style={{ transform: `scale(${item.iconScale})` }}>
+                          <CardIcon src={item.icon} className="w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] drop-shadow-[0_4px_6px_rgba(89,30,96,0.38)]" />
                         </div>
                       </div>
 
-                      {/* Title: room for two lines from sm up so the dividers line up across a row */}
-                      <h3 className="font-heading text-[22px] text-[#591e60] font-extrabold leading-[1.25] tracking-tight text-center mt-3 sm:min-h-[2.5em] flex items-center justify-center">
-                        {item.title}
-                      </h3>
-
                       {/* Description */}
-                      <p className="mt-3 w-full text-[16px] leading-[1.6] text-gray-700 text-left">
+                      <p className="mt-2 w-full text-[16px] leading-[1.6] text-gray-700 text-left">
                         {item.desc}
                       </p>
                     </div>
@@ -122,23 +135,7 @@ export default function PracticeSizes() {
             </div>
           </div>
 
-          {/* Right Column: Organic Fluid Blob Graphic (shown only where it sits beside the cards) */}
-          <div className="lg:col-span-4 xl:col-span-4 hidden lg:flex justify-end items-center relative select-none">
-            <img
-              src="/imgs/aba-therapy-page/PT%20image.webp"
-              alt="ABA therapy practice specialist"
-              loading="lazy"
-              decoding="async"
-              className="w-[120%] max-w-[560px] h-auto lg:translate-x-8 drop-shadow-[0_8px_16px_rgba(89,30,96,0.22)] transition-transform duration-700 hover:scale-[1.01]"
-            />
-          </div>
 
-        </div>
-
-        <div className="font-body mx-auto mt-[40px] w-full max-w-[320px]">
-          <Link href="/contact-us" className={CTA_BUTTON_CLASS}>
-            Get a Quote for My ABA Program
-          </Link>
         </div>
       </div>
     </section>

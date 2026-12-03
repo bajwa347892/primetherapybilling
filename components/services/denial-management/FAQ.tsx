@@ -3,18 +3,77 @@
 import FaqAccordion from "@/components/FaqAccordion";
 import Link from "next/link";
 import { FaqSchema } from "@/libs/seo";
+import { BILLING_RATE_MAX, BILLING_RATE_MIN, STANDALONE, formatPct, formatUsd } from "@/config/pricing";
+import { COMPANY_STATS } from "@/config/stats";
 
 const LINK_CLASS = "font-semibold underline underline-offset-2 hover:text-[#f2b1b1]";
 
+// Prices come from config/pricing.ts, so these answers and the FAQPage schema follow any price change
+const PCT = `${STANDALONE.denialManagementPctOfRecovered}%`;
+const MINIMUM = formatUsd(STANDALONE.monthlyMinimum);
+// Recoveries below this bill at the monthly minimum, since the percentage fee would fall under it
+const MINIMUM_BREAKEVEN = formatUsd(Math.round((STANDALONE.monthlyMinimum * 100) / STANDALONE.denialManagementPctOfRecovered));
+
+// Order matters: FaqAccordion shows four questions before a click, so the four buying questions come first.
+// Each answer opens with the company name and the figure, so it reads correctly when quoted on its own.
 const faqItems = [
+  {
+    question: "How much do denial management services for therapists cost?",
+    answer: (
+      <>
+        Prime Therapy Billing charges {PCT} of recovered payments for standalone denial management, with a {MINIMUM} monthly
+        minimum and no setup fee. On a full billing plan at {formatPct(BILLING_RATE_MIN)} to {formatPct(BILLING_RATE_MAX)} of
+        collections, denial work costs nothing extra, including denials a previous biller left open.
+      </>
+    ),
+  },
   {
     question: "What do denial management services for therapists include?",
     answer: (
       <>
-        Denial management services for therapists cover everything after a claim comes back unpaid. At Prime Therapy Billing,
-        that means reading CARC and RARC codes, fixing coding errors, appealing authorization and medical necessity denials,
-        disputing late filing, and preparing external review requests. Each cause goes back to the team that can fix it, and you
-        get the results in a monthly report.
+        Prime Therapy Billing&apos;s denial management covers every therapy claim that comes back unpaid. That means reading CARC
+        and RARC codes, correcting coding errors, appealing authorization and medical necessity denials, and requesting external
+        review. Each cause gets fixed at its source, and a monthly report shows what was recovered.
+      </>
+    ),
+  },
+  {
+    question: "Can you work our denials if our billing stays in-house?",
+    answer: (
+      <>
+        Yes. Prime Therapy Billing&apos;s standalone denial management lets you keep submitting claims in-house and send us only
+        the denials, at {PCT} of what we recover. Our team works from your remittances and payer portals. If you later move full
+        billing to us, the same team takes it on.
+      </>
+    ),
+  },
+  {
+    question: "Is there a long-term contract or a termination fee?",
+    answer: (
+      <>
+        No. Prime Therapy Billing&apos;s denial management runs month to month, and you can cancel with 30 days&apos; notice and
+        no termination fee. Each month you get a report of dollars recovered and appeals pending, plus a call with your dedicated
+        specialist to review it.
+      </>
+    ),
+  },
+  {
+    question: "Do you charge to work denials our previous billing company left behind?",
+    answer: (
+      <>
+        Not on a full billing plan. Prime Therapy Billing works denials a previous biller left open at no extra fee, as long as
+        the payer&apos;s appeal or reopening window is still open. Practices that only outsource denials pay {PCT} of what we
+        recover.
+      </>
+    ),
+  },
+  {
+    question: "Do I pay if a denied claim is never recovered?",
+    answer: (
+      <>
+        No percentage fee applies to a denial that stays unpaid, because Prime Therapy Billing&apos;s {PCT} comes only from
+        money the payer pays. Standalone accounts still carry the {MINIMUM} monthly minimum, so a month that recovers less than{" "}
+        {MINIMUM_BREAKEVEN} bills at {MINIMUM}.
       </>
     ),
   },
@@ -23,8 +82,32 @@ const faqItems = [
     answer: (
       <>
         Prime Therapy Billing works only with therapy practices, so therapy denials are the whole job for our team. That covers
-        PT, OT, speech, ABA, and mental health, from Medicare KX threshold appeals to ABA authorization disputes and parity
-        criteria requests. Each practice also gets a dedicated specialist who knows its payers.
+        PT, OT, speech, ABA, and mental health, from Medicare KX threshold appeals to ABA authorization disputes. Each practice
+        also gets a dedicated specialist who knows its payers.
+      </>
+    ),
+  },
+  {
+    question: "Can you work our older denials?",
+    answer: (
+      <>
+        Yes. Prime Therapy Billing works older therapy denials while the payer&apos;s window is still open, starting with those
+        nearest their deadlines. Medicare allows a reopening within one year of the initial determination, and commercial windows
+        vary by contract. Unpaid claims with no denial go to our{" "}
+        <Link href="/therapy-accounts-receivable-management" className={LINK_CLASS}>
+          AR follow-up team
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    question: "Do you handle Medicare therapy denials?",
+    answer: (
+      <>
+        Yes. Prime Therapy Billing appeals Medicare and Medicare Advantage denials. The KX threshold is $2,480 in 2026
+        for PT and speech combined, with a separate $2,480 for OT. Redeterminations go in within 120 days, and upheld denials go
+        to reconsideration. Medicare Advantage plans must generally follow Original Medicare&apos;s coverage criteria.
       </>
     ),
   },
@@ -37,8 +120,7 @@ const faqItems = [
         <Link href="/physical-therapy-billing" className={LINK_CLASS}>
           physical therapy denial management
         </Link>
-        , a missing modifier gets a corrected claim, and a missing KX on a Medicare claim gets a reopening or redetermination. We
-        also flag the cause before the patient&apos;s next visit.
+        , a missing modifier gets a corrected claim, and a missing KX on a Medicare claim gets a reopening or redetermination.
       </>
     ),
   },
@@ -51,7 +133,7 @@ const faqItems = [
         </Link>{" "}
         often deny over a missing GO modifier, the separate OT threshold, CO modifiers not paired with GO, or habilitative visits
         billed under the rehab benefit. Prime Therapy Billing fixes the modifier pairing and tracks each patient&apos;s OT
-        threshold apart from PT and speech. Benefit mix-ups go to appeal with the plan&apos;s own wording.
+        threshold apart from PT and speech.
       </>
     ),
   },
@@ -63,8 +145,8 @@ const faqItems = [
           Speech therapy denials
         </Link>{" "}
         tend to come from a missing GN modifier or thin documentation for dysphagia care. Some plans also exclude developmental
-        delays, and Medicare patients share one KX threshold across speech and PT. Prime Therapy Billing checks the plan&apos;s
-        habilitative coverage before appealing and builds dysphagia appeals around the swallow study and clinical findings.
+        delays, and Medicare patients share one KX threshold across speech and PT. Prime Therapy Billing checks habilitative
+        coverage before appealing and builds dysphagia appeals around the swallow study.
       </>
     ),
   },
@@ -90,46 +172,9 @@ const faqItems = [
         <Link href="/mental-health-billing-services" className={LINK_CLASS}>
           mental health claim denials
         </Link>{" "}
-        with the clinician&apos;s notes matched to the plan&apos;s medical necessity criteria. If the plan&apos;s limits look
-        stricter than its medical benefits, we request those criteria, which plans under federal parity law must share on
-        request. Before appealing, we also check telehealth place of service codes and whether a behavioral health carve-out
-        should have received the claim.
-      </>
-    ),
-  },
-  {
-    question: "Do you handle Medicare therapy denials for PT, OT, and speech?",
-    answer: (
-      <>
-        Yes. Prime Therapy Billing works Original Medicare and Medicare Advantage therapy denials. The KX threshold is $2,480 in
-        2026 and $2,540 in 2027 for PT and speech combined, and OT has its own threshold at the same amount. We file
-        redeterminations within 120 days and take upheld denials to reconsideration. With Medicare Advantage, we hold the plan to
-        Original Medicare&apos;s coverage criteria, which it must generally follow.
-      </>
-    ),
-  },
-  {
-    question: "Can you work our denials if our billing stays in-house?",
-    answer: (
-      <>
-        Yes. You can keep submitting claims in-house and send us only the denials. We work from your remittances and payer
-        portals and file the corrections and appeals for you. If you later want us to handle billing from start to finish, the
-        same team can take that on.
-      </>
-    ),
-  },
-  {
-    question: "Can you work our older denials, and how fast do you start?",
-    answer: (
-      <>
-        Yes, as long as the payer&apos;s window is still open. We start within a week of onboarding, beginning with the denials
-        nearest their deadlines. Medicare allows a reopening within a year of the initial determination, and commercial windows
-        depend on your contract. Claims past every deadline usually can&apos;t be recovered, so we document them and fix the
-        cause. Unpaid claims that never got a denial go to our{" "}
-        <Link href="/ar-follow-up" className={LINK_CLASS}>
-          AR follow-up team
-        </Link>
-        .
+        by matching the clinician&apos;s notes to the plan&apos;s medical necessity criteria. Federal parity law requires plans
+        to share those criteria on request. Before appealing, we check telehealth place of service codes and whether a behavioral
+        health carve-out should have received the claim.
       </>
     ),
   },
@@ -137,9 +182,9 @@ const faqItems = [
     question: "Do you work inside our EHR?",
     answer: (
       <>
-        Yes. We work in SimplePractice, TherapyNotes, WebPT, CentralReach, TheraNest, Prompt, Tebra, and Fusion, plus more than
-        40 other systems. Denial notes and appeal status stay where your team already looks, so nobody has to check a second
-        system. Tell us which one you use, and we&apos;ll confirm access during onboarding.
+        Yes. Prime Therapy Billing works in {COMPANY_STATS.ehrSystems} EHR systems, including SimplePractice, TherapyNotes, WebPT,
+        CentralReach, TheraNest, Prompt, Tebra, and Fusion. Denial notes and appeal status stay where your team already looks.
+        Tell us which system you use, and we&apos;ll confirm access during onboarding.
       </>
     ),
   },
@@ -147,7 +192,7 @@ const faqItems = [
     question: "How do you protect patient data?",
     answer: (
       <>
-        We sign a business associate agreement (BAA) before we see any patient information, remittances included. Our team then
+        Prime Therapy Billing signs a business associate agreement (BAA) before seeing any patient information. Our team then
         works inside your systems and payer portals under the access you grant. The audit form on this page asks for practice
         details only, so nothing sensitive changes hands before the BAA.
       </>
@@ -157,16 +202,15 @@ const faqItems = [
     question: "What is denial management in medical billing?",
     answer: (
       <>
-        Denial management in medical billing is the work of finding why a payer denied a claim and correcting or appealing it
-        before the deadline. It also covers fixing the cause so fewer claims deny the same way. For therapists, Prime Therapy
-        Billing&apos;s denial management covers therapy rules, such as Medicare&apos;s KX threshold, the 8-minute rule, the GP,
+        Denial management in medical billing means finding why a payer denied a claim, then correcting or appealing it before the
+        deadline and fixing the cause. In therapy billing, that includes Medicare&apos;s KX threshold, the 8-minute rule, the GP,
         GN, and GO modifiers, and ABA authorization units.
       </>
     ),
   },
 ];
 
-// SECTION 9: FAQ (same design as the home page FAQ, see components/FaqAccordion.tsx)
+// SECTION 10: FAQ (same design as the home page FAQ, see components/FaqAccordion.tsx)
 export default function FAQ() {
   return (
     <>
@@ -174,7 +218,7 @@ export default function FAQ() {
       <FaqSchema items={faqItems} />
       <FaqAccordion
         idPrefix="denial-faq"
-        eyebrow="Questions We Get"
+        eyebrow="Before You Sign"
         heading={
           <>
             <span className="text-[#d95959]">Denial Management</span> Questions From Therapy Practices

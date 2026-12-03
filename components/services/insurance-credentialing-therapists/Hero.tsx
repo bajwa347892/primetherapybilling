@@ -7,6 +7,7 @@ import { HeroActions } from "@/components/HeroActions";
 import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { CREDENTIALING, formatUsd } from "@/config/pricing";
+import FormPrivacyNote from "@/components/FormPrivacyNote";
 
 // SECTION 1: HERO SECTION
 export default function Hero() {
@@ -147,7 +148,7 @@ export default function Hero() {
                 onSubmit={handleSubmit}
                 className="px-[11%] sm:px-[12%] pt-4 sm:pt-5 pb-7 sm:pb-8 flex flex-col gap-3 sm:gap-3.5"
               >
-                <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3.5 sm:gap-4">
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <label className="text-[14px] font-normal text-gray-700 text-left">
                       Full name
@@ -251,6 +252,7 @@ export default function Hero() {
                       {error}
                     </span>
                   )}
+                  <FormPrivacyNote />
                 </div>
               </ValidatedForm>
             </div>

@@ -99,7 +99,7 @@ export default function CredentialingPricing() {
             {/* The shadow sits on a wrapper: on the image itself the fade mask would trim it */}
             <div className="w-full max-w-[400px] xl:max-w-[450px] drop-shadow-[0_8px_16px_rgba(89,30,96,0.22)]">
               <img
-                src="/imgs/pricing-page/credentialing%20img.webp"
+                src="/imgs/pricing-page/credentialing%20img%20v2.webp"
                 alt="Credentialing specialist presenting per-payer pricing"
                 loading="lazy"
                 decoding="async"

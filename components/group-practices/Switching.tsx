@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Eyebrow, H2, H3 } from "./shared";
 import CtaBanner, { CTA_BUTTON_CLASS } from "./CtaBanner";
+import { BILLING_RATE_MAX, BILLING_RATE_MIN, formatPct } from "@/config/pricing";
 
 const iconProps = {
   width: 40,
@@ -24,7 +25,7 @@ const STEPS: Step[] = [
     id: 1,
     title: "Review and written rate",
     description: "We look at your clinicians, payers, offices, and open AR, then put your rate in writing within one business day.",
-    dayLabel: "Day 0",
+    dayLabel: "Step 1",
     icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Review%20and%20written%20rate.webp" alt="" aria-hidden="true" className="object-contain" />,
   },
   {
@@ -32,28 +33,28 @@ const STEPS: Step[] = [
     title: "Access and roster check",
     description:
       "You sign a BAA and give us EHR and clearinghouse access. We confirm every clinician’s payer enrollment and NPI link to your tax ID, office by office.",
-    dayLabel: "Days 1 to 2",
+    dayLabel: "Step 2",
     icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Access%20and%20roster%20check.webp" alt="" aria-hidden="true" className="object-contain" />,
   },
   {
     id: 3,
     title: "Payer setup",
     description: "We start ERA and EFT enrollment, load your fee schedules, and set the billing rules for each discipline in your group.",
-    dayLabel: "Days 2 to 4",
+    dayLabel: "Step 3",
     icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Payer%20setup.webp" alt="" aria-hidden="true" className="object-contain" />,
   },
   {
     id: 4,
     title: "Live claims",
     description: "Your first claims go out under Prime, and follow-up on any open AR starts the same week.",
-    dayLabel: "Days 5 to 7",
+    dayLabel: "Step 4",
     icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Live%20claims.webp" alt="" aria-hidden="true" className="object-contain" />,
   },
   {
     id: 5,
     title: "First clinician report",
     description: "Your first monthly report arrives, and a specialist walks you through it on a call.",
-    dayLabel: "Day 30",
+    dayLabel: "Step 5",
     icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/First%20clinician%20report.webp" alt="" aria-hidden="true" className="object-contain" />,
   },
 ];
@@ -67,7 +68,7 @@ const COMPARISON: { row: string; values: string[] }[] = [
       "No subscription. $9.99 per session with clients found through its marketplace, rolling out by state",
       "$125 a month per clinician, or $95 a month billed annually",
       "Free to join",
-      "2.99% to 3.99% of collections",
+      `${formatPct(BILLING_RATE_MIN)} to ${formatPct(BILLING_RATE_MAX)} of collections`,
     ],
   },
   { row: "Who sets your rates", values: ["Headway’s payer contracts", "Alma’s payer contracts", "Grow’s payer contracts", "Your contract with each payer"] },
@@ -95,12 +96,12 @@ export default function Switching() {
   }, [activeId]);
 
   return (
-    <section id="switching" className="font-body scroll-mt-[110px] w-full bg-white py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden">
+    <section id="switching" className="font-body scroll-mt-[110px] w-full bg-[#fbf6fa] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden">
       <div className="max-w-[1320px] mx-auto">
         <div className="mx-auto max-w-[900px] text-center">
           <div className="mb-4"><Eyebrow>Switching to Prime</Eyebrow></div>
-          <H2 className="mb-4">How Switching Your Group&apos;s<br className="hidden sm:block" /> Billing to Prime Works, <span className="text-[#d95959]">Day by Day</span></H2>
-          <p className="mx-auto max-w-[900px] text-[16px] leading-[1.5] text-[#591e60]">Group owners worry that switching billers will open a cash gap. A planned cutover prevents it. Most groups submit live claims within 5 to 7 business days, and clinicians keep working in the same EHR they use today.</p>
+          <H2 className="mb-4">How Switching Your Group&apos;s<br className="hidden sm:block" /> Billing to Prime Works, <span className="text-[#d95959]">From Review to First Report</span></H2>
+          <p className="mx-auto max-w-[900px] text-[16px] leading-[1.5] text-[#591e60]">Group owners worry that switching billers will open a cash gap. A planned cutover prevents it, so no claim falls between the two billers, and clinicians keep working in the same EHR they use today.</p>
         </div>
 
         <ol className="relative mx-auto mt-10 grid max-w-[1320px] grid-cols-5 gap-4">

@@ -3,15 +3,17 @@ import Link from "next/link";
 import CardIcon from "@/components/about-us/CardIcon";
 import HoverRevealCards from "@/components/services/HoverRevealCards";
 import NumberedFeatureCards from "@/components/services/NumberedFeatureCards";
-import PracticeRows, { type PracticeIcon } from "@/components/services/occupational-therapy/PracticeRows";
+import { type PracticeIcon } from "@/components/services/occupational-therapy/PracticeRows";
 import FlowLine from "@/components/services/occupational-therapy/FlowLine";
 import RateChart from "@/components/services/occupational-therapy/RateChart";
 import StatsPanel, { type StatItem } from "@/components/StatsPanel";
 import { SECTION_PADDING, SectionHeader, Accent, DataTable } from "@/components/services/occupational-therapy/ui";
 import { SectionCta } from "./ui";
 import { SOURCE_URLS } from "./sources";
+import { BILLING_RATE_MAX, BILLING_RATE_MIN, BILLING_TIERS, billingFee, formatPct, formatUsd } from "@/config/pricing";
 import ProblemCards from "./ProblemCards";
 import PayerCards from "./PayerCards";
+import PracticeGrid from "./PracticeGrid";
 
 const LINK = "font-semibold text-[#591e60] underline underline-offset-2 hover:text-[#d95959]";
 const H3 = "font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]";
@@ -37,8 +39,8 @@ function Check({ className = "text-[#d95959]" }: { className?: string }) {
 
 const STATS: StatItem[] = [
   { stat: "98.7%", label: "Clean Claim Rate", desc: "Accepted on first submission" },
-  { stat: "From 2.99%", label: "Of Collections", desc: "One rate for testing and therapy" },
-  { stat: "5 to 7", label: "Business Days to Live Claims", desc: "From completed onboarding" },
+  { stat: "8", label: "Psychology Services", desc: "From testing evaluations to monthly reports" },
+  { stat: "BAA First", label: "Before Any Access", desc: "Signed before anyone opens a record" },
   { stat: "500+", label: "Therapy Practices Billed", desc: "Across five therapy specialties" },
 ];
 
@@ -182,7 +184,7 @@ export function Services() {
               Proven <Accent>Psychology Billing Services</Accent> for Every Test and Session
             </>
           }
-          intro="Prime Therapy Billing bills every claim type a psychology practice sends, testing and therapy alike, with rates from 2.99% of collections. Each card shows what Prime handles and what changes for your practice."
+          intro={`Prime Therapy Billing bills every claim type a psychology practice sends, testing and therapy alike, with rates from ${formatPct(BILLING_RATE_MIN)} of collections. Each card shows what Prime handles and what changes for your practice.`}
         />
 
         <HoverRevealCards
@@ -346,9 +348,8 @@ export function PracticesWeServe() {
           intro="Prime Therapy Billing's psychologist medical billing services fit every stage, from a first solo office to a multi-location testing group. Each card shows what changes for your type of practice."
         />
 
-        {/* Same design as the OT page's Who We Work With rows: one open card beside two purple tiles per row,
-            hovering a tile opens it */}
-        <PracticeRows reveal heightClass="lg:h-[252px] xl:h-[220px]" cards={PRACTICES.map((practice) => ({ title: practice.title, name: practice.name, icon: practice.icon, image: `/cards%20imgs/Psychology%20Billing/Practices%20We%20Serve/${encodeURIComponent(practice.name)}.webp`, description: practice.text }))} />
+        {/* Still grid of framed cards (no animation): every card shows its icon, title and description */}
+        <PracticeGrid cards={PRACTICES.map((practice) => ({ key: practice.key, title: practice.title, image: `/cards%20imgs/Psychology%20Billing/Practices%20We%20Serve/${encodeURIComponent(practice.name)}.webp`, description: practice.text }))} />
 
         <SectionCta lead="Share your practice type and payers, and we'll send next steps for your setup." highlight="next steps for your setup" button="Get My Practice Plan" />
       </div>
@@ -430,7 +431,7 @@ const STEPS = [
   },
   {
     title: "Claims Go Live",
-    text: "Clean claims go out within 5 to 7 business days of completed onboarding. Your account manager then books the first monthly review call and walks you through the early numbers.",
+    text: "Clean claims start going out on the start date you pick, once onboarding is complete. Your account manager then books the first monthly review call and walks you through the early numbers.",
   },
 ];
 
@@ -521,12 +522,10 @@ export function Onboarding() {
 
 // ─── SECTION 9: PRICING ─────────────────────────────────────────────────────
 
-const RATES = [
-  ["Under $10,000 a month", "$399 flat"],
-  ["$10,000 to $50,000", "3.99% of collections"],
-  ["$50,000 to $150,000", "3.49% of collections"],
-  ["Over $150,000", "2.99% of collections"],
-];
+// Every rate and the worked example come from config/pricing.ts
+const [STARTER, GROWTH] = BILLING_TIERS;
+const EXAMPLE_COLLECTIONS = 40_000;
+const EXAMPLE = billingFee(EXAMPLE_COLLECTIONS);
 
 const INCLUDES = [
   "Testing and therapy coding and claim submission",
@@ -555,10 +554,10 @@ export function Pricing() {
           eyebrow="Pricing"
           heading={
             <>
-              Straightforward Pricing <Accent>From 2.99% of Collections</Accent>
+              Straightforward Pricing <Accent>From {formatPct(BILLING_RATE_MIN)} of Collections</Accent>
             </>
           }
-          intro="Prime Therapy Billing charges a flat $399 a month below $10,000 in monthly collections and a percentage of collections above it, so the fee moves with your revenue. Setup is free, and there's no long-term contract."
+          intro={`Prime Therapy Billing charges a percentage of collections, from ${formatPct(BILLING_RATE_MAX)} under ${formatUsd(STARTER.maxCollections)} a month down to ${formatPct(BILLING_RATE_MIN)} above ${formatUsd(GROWTH.maxCollections)}, so the fee moves with your revenue. Below ${formatUsd(STARTER.maxCollections)}, a ${formatUsd(STARTER.monthlyMinimum)} monthly minimum applies. Setup is free, and there's no long-term contract.`}
         />
 
         {/* Same design as the speech therapy page's pricing: the rate chart beside what the rate covers, then
@@ -567,8 +566,8 @@ export function Pricing() {
           <div className="flex flex-col gap-4">
             <RateChart label="Psychology billing rate" />
             <p className={`${CARD_TEXT} px-1`}>
-              A practice collecting $40,000 a month pays 3.99%, or $1,596. On percentage tiers, you pay nothing on claims the payer never
-              pays.
+              A practice collecting {formatUsd(EXAMPLE_COLLECTIONS)} a month pays {formatPct(EXAMPLE.tier.ratePct)}, or {formatUsd(EXAMPLE.fee)}. No
+              percentage fee applies to claims the payer never pays.
             </p>
           </div>
 
@@ -588,7 +587,7 @@ export function Pricing() {
         <h3 className={`${H3} mt-12 mb-6 text-center`}>In-House Billing vs Prime</h3>
         {/* Same table design as the insurance verification page: purple header bar, alternating rows */}
         <div className="mx-auto max-w-[1320px]">
-          <DataTable headers={["What Matters", "In-House Biller", "Prime"]} rows={COMPARISON} whiteRows />
+          <DataTable headers={["What Matters", "In-House Biller", "Prime"]} rows={COMPARISON} whiteRows lastColumnBold={false} />
         </div>
 
         <p className="font-heading mt-8 text-center text-[18px] md:text-[20px] font-bold text-[#591e60]">

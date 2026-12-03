@@ -16,17 +16,18 @@ import ClosingCta from "@/components/services/speech-therapy/ClosingCta";
 import MobileStickyBar from "@/components/services/speech-therapy/MobileStickyBar";
 import { BoxedCtaBanner } from "@/components/services/occupational-therapy/ui";
 import { PageSchema, pageMetadata, serviceSchema } from "@/libs/seo";
+import { BILLING_RATE_MIN, formatPct } from "@/config/pricing";
 
+// The rate comes from config/pricing.ts; per the pricing rule it reads "from" the lowest rate
 const PAGE = {
-  title: "2027-Ready Speech Therapy Billing Services From 2.99%",
-  description:
-    "Speech therapy billing services from 2.99% that maximize SLP reimbursement: 2027 code transition, GN and KX handled, 98.7% clean claims, no setup fee.",
+  title: `2027-Ready Speech Therapy Billing Services From ${formatPct(BILLING_RATE_MIN)}`,
+  description: `Affordable speech therapy billing services from ${formatPct(BILLING_RATE_MIN)} that maximize SLP reimbursement: 2027 code transition, GN and KX handled, 98.7% clean claims, no setup fee.`,
   path: "/speech-therapy-billing-services",
 };
 
 const OG = {
   title: "2027-Ready Speech Therapy Billing Services",
-  description: "Collect what every SLP session earns. From 2.99% of collections, no setup fee, and live claims in 5 to 7 business days.",
+  description: `Collect what every SLP session earns, with the 2027 codes handled. From ${formatPct(BILLING_RATE_MIN)} of collections, with no setup fee.`,
 };
 
 const baseMetadata = pageMetadata(PAGE);
@@ -41,6 +42,7 @@ const SERVICE_SCHEMA = {
     description: PAGE.description,
     path: PAGE.path,
     serviceType: "Speech therapy billing",
+    offerDescription: `From ${formatPct(BILLING_RATE_MIN)} of monthly collections, with no setup fee`,
   }),
   alternateName: ["SLP Billing Services", "Speech Pathology Billing", "Speech Therapy Billing Outsourcing"],
   category: "Medical billing and revenue cycle management",
@@ -63,19 +65,6 @@ const SERVICE_SCHEMA = {
       "Monthly Revenue Reports",
     ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
   },
-  offers: [
-    {
-      "@type": "Offer",
-      name: "Monthly collections under $10,000",
-      description: "$399 flat per month",
-      price: "399",
-      priceCurrency: "USD",
-      priceSpecification: { "@type": "UnitPriceSpecification", price: "399", priceCurrency: "USD", unitText: "MONTH" },
-    },
-    { "@type": "Offer", name: "Monthly collections $10,000 to $50,000", description: "3.99% of collections" },
-    { "@type": "Offer", name: "Monthly collections $50,000 to $150,000", description: "3.49% of collections" },
-    { "@type": "Offer", name: "Monthly collections over $150,000", description: "2.99% of collections" },
-  ],
 };
 
 export const metadata: Metadata = {
@@ -118,19 +107,21 @@ export default function SpeechTherapyBillingServicesPage() {
 
       {/* SECTION 3: SERVICES, then its CTA banner */}
       <Services />
-      <BoxedCtaBanner highlight="collect the maximum"
+      <BoxedCtaBanner highlight="Who Know GN"
         soft
-        statement="Hand your SLP billing to specialists who know GN and the 2027 codes, "
-        accent="and collect the maximum your sessions earn."
+        statement="SLP Billing Handled by Specialists "
+        accent="Who Know GN"
+        line="Every claim gets coded for the 2027 codes and checked before it reaches the payer."
         button="Maximize My Reimbursement"
       />
 
       {/* SECTION 4: WHO WE SERVE, then its CTA banner */}
       <WhoWeServe />
-      <BoxedCtaBanner highlight="we&apos;d bill it"
-        statement="Don't see your setup? "
-        accent="Tell us how your practice runs, and we'll show you how we'd bill it."
-        button="Talk to an SLP Billing Specialist"
+      <BoxedCtaBanner highlight="Practice Setup?"
+        statement="Don't See Your "
+        accent="Practice Setup?"
+        line="Tell us how your practice runs, and a therapy billing specialist shows you how its billing would work."
+        button="Get My SLP Billing Plan"
       />
 
       {/* SECTION 5: APPROVAL TO PAYMENT */}

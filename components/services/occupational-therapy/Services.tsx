@@ -17,7 +17,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "purple",
     offset: false,
     description:
-      "We confirm active coverage, OT visit limits, deductibles, and prior authorization rules before the first visit. Some plans share one visit cap across PT and OT, so we check that too.",
+      "Active coverage, OT visit limits, deductibles and prior authorization rules get confirmed before the first visit. Plans with one visit cap shared across PT and OT get flagged.",
   },
   {
     title: "OT Coding and Charge Entry",
@@ -25,7 +25,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "pink",
     offset: true,
     description:
-      "Evaluations are coded by complexity (97165 to 97168), timed codes by documented minutes, and untimed codes once per visit. Every unit we bill matches the session note.",
+      "Evaluations are coded by complexity (97165 to 97167) and re-evaluations as 97168. Timed codes follow documented minutes, and every billed unit matches the session note.",
   },
   {
     title: "Claim Scrubbing and Submission",
@@ -33,7 +33,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "purple",
     offset: false,
     description:
-      "Before a claim leaves, we check the GO and CO modifiers, NPI, taxonomy, and diagnosis pairing. Clean claims go out within 1 business day of charge entry.",
+      "Before a claim leaves, the GO and CO modifiers, NPI, taxonomy and diagnosis pairing all get checked. A claim that fails any check is corrected before it reaches the payer.",
   },
   {
     title: "Medicare Compliance",
@@ -41,7 +41,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "pink",
     offset: true,
     description:
-      "We track each patient against the yearly KX threshold, watch plan-of-care certification dates, and document maintenance therapy the way the Jimmo settlement allows.",
+      "Each patient is tracked against the yearly KX threshold and plan-of-care certification dates. Maintenance therapy is billed the way the Jimmo settlement allows.",
   },
   {
     title: "OTA Billing",
@@ -49,7 +49,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "pink",
     offset: false,
     description:
-      "When an OTA furnishes more than 10% of a service, we apply CO alongside GO and bill under the supervising OT. Mixed OT and OTA visits are split by Medicare's minute rules.",
+      "When OTA time passes 10% of a service, CO goes on alongside GO and the claim bills under the supervising OT. Mixed OT and OTA visits are split by Medicare's minute rules.",
   },
   {
     title: "Denial Management and Appeals",
@@ -57,7 +57,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "purple",
     offset: true,
     description:
-      "Every OT denial is sorted by cause: modifier, units, authorization, or medical necessity. We correct and resubmit, or appeal with the documentation that payer requires.",
+      "Every OT denial is sorted by cause: modifier, units, authorization or medical necessity. Each one gets fixed and sent back, or appealed with the payer's required records.",
   },
   {
     title: "AR Follow-Up and Patient Statements",
@@ -65,7 +65,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "pink",
     offset: false,
     description:
-      "Unpaid OT claims get active follow-up from day 15 and escalation at day 30. Copays, coinsurance, and deductibles are billed to patients on your cycle.",
+      "Unpaid OT claims are followed up by age, with older balances escalated to the payer. Copays, coinsurance and deductibles are billed to patients on your cycle.",
   },
   {
     title: "Monthly OT Reporting",
@@ -90,7 +90,7 @@ export default function Services() {
               Complete <Accent>Occupational Therapy Billing Services</Accent>, Built Around OT Rules
             </>
           }
-          intro="As a therapy-only occupational therapy billing company, Prime Therapy Billing works as your full OT revenue cycle management team, not a claims-submission add-on. One team runs your occupational therapy billing and coding services: eligibility, coding, claim scrubbing, Medicare compliance, OTA billing, denials, AR follow-up, and reporting, all under one percentage-of-collections fee. Each step is built around OT rules, so errors get caught before claims go out."
+          intro="Prime Therapy Billing works as the full revenue cycle team for your OT clinic. One team handles eligibility, coding, claim scrubbing, Medicare compliance, OTA billing, denials, AR follow-up and reporting, all for one percentage of collections. Each step follows OT rules, so errors get caught before a claim is sent."
         />
 
         <HoverRevealCards

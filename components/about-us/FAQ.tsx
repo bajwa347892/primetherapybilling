@@ -46,6 +46,8 @@ export default function AboutFAQ() {
       <FaqSchema items={items} />
       <FaqAccordion
         idPrefix="about-faq"
+        soft
+        variant="simple"
         eyebrow="Common Questions"
         heading={
           <>

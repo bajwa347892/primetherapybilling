@@ -10,6 +10,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ButtonHoverEffect from "@/components/ButtonHoverEffect";
 import LeadAttribution from "@/components/LeadAttribution";
+import SelectMenu from "@/components/SelectMenu";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { JsonLd, SITE, organizationSchema, websiteSchema } from "@/libs/seo";
 
@@ -59,6 +60,8 @@ export default function RootLayout({
           </div>
           <ButtonHoverEffect />
           <LeadAttribution />
+          {/* Form dropdown lists in the site orange with 12px corners (see components/SelectMenu.tsx) */}
+          <SelectMenu />
         </MotionProvider>
       </body>
     </html>

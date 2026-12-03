@@ -18,7 +18,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     title: "Code List Checks",
     image: "/cards%20imgs/prior-authorization/service%20cards/Code%20List%20Checks.webp",
     description:
-      "Plans change which codes need review. UnitedHealthcare Medicare Advantage dropped prior authorization for three speech codes on October 1, 2026, so we check each plan's current list before the first visit.",
+      "Plans change which codes need review. On January 1, 2027 the speech code set changes, and UnitedHealthcare has not published whether the replacements need Medicare Advantage review. Each plan's current list gets checked before the first visit.",
   },
   {
     title: "First Requests",

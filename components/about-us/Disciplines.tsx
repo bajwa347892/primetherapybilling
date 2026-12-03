@@ -96,8 +96,8 @@ export default function Disciplines() {
           ))}
         </div>
 
-        {/* Bottom Caption */}
-        <div className="mt-12 sm:mt-16 text-center max-w-5xl mx-auto px-4">
+        {/* Bottom Caption: 6px margin + the cards' 14px bottom padding = 20px below the visible cards */}
+        <div className="mt-[6px] text-center max-w-5xl mx-auto px-4">
           <p
             className="font-body text-[12px] text-[#591e60] italic font-normal tracking-tight"
           >

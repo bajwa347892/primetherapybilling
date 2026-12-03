@@ -52,7 +52,7 @@ const PRACTICE_SIZE_CARDS: PracticeSizeCard[] = [
 // SECTION: WHO WE SERVE (practice sizes). Same card design as the medical billing page's Who We Serve section
 export default function PracticeSizes() {
   return (
-    <section className="w-full bg-[#fbf6fa] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden">
+    <section className="w-full bg-white py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden">
       <div className="max-w-[1320px] mx-auto">
         <div className="flex flex-col items-center text-center mb-[30px] max-w-6xl mx-auto px-2">
           <div className="mb-3 sm:mb-4">

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SECTION_PADDING, SectionHeader, Accent } from "./ui";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 const UNIT_TABLE = [
   { minutes: "8 to 22", units: 1 },
@@ -53,7 +54,9 @@ function ModifierRule({ n, title, text }: { tag?: string; n?: number; title: str
 // modifier rules as gradient cards with a coral top bar.
 export default function OtRules() {
   return (
-    <section className={`font-body relative w-full ${SECTION_PADDING} text-white overflow-hidden bg-[#591e60]`}>
+    <section className={`font-body relative w-full ${SECTION_PADDING} text-white overflow-hidden bg-[#591e60] isolate`}>
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <div className="relative max-w-[1320px] mx-auto">
         <SectionHeader
           dark
@@ -63,7 +66,7 @@ export default function OtRules() {
               Four Specialized <Accent>OT Rules</Accent> We Check on Every Claim
             </>
           }
-          intro="OT claims follow their own Medicare rules, and general billers often treat them like PT claims with a different label. These four rules decide whether an OT claim pays correctly. We check every one before a claim goes out."
+          intro="OT claims follow their own Medicare rules, and general billers often treat them like PT claims with a different label. These four rules decide whether an OT claim pays correctly, and each one gets checked before a claim goes out."
         />
 
         {/* Rule 1: text beside the unit chart */}
@@ -80,8 +83,8 @@ export default function OtRules() {
               OT Billing Units and the 8-Minute Rule
             </h3>
             <p className="mt-3 text-[16px] leading-[1.6] text-white">
-              We bill timed OT codes from documented minutes using Medicare&apos;s 8-minute rule, not appointment length. Some
-              commercial payers count units per code instead, so we follow each payer&apos;s method.
+              Timed OT codes are billed from the minutes documented in the note, using Medicare&apos;s 8-minute rule. Some
+              commercial payers count units per code instead, and those claims follow each payer&apos;s own method.
             </p>
           </div>
 
@@ -139,7 +142,7 @@ export default function OtRules() {
             tag="CO"
             n={3}
             title="CO When OTA Time Passes 10%"
-            text="When an OTA furnishes more than 10% of a service, Medicare requires CO alongside GO, and that line pays at 85% of the fee schedule. This is Medicare's 10% de minimis rule. PT's version is CQ, and the two aren't interchangeable. We check the minute split on every OTA-touched line."
+            text="Medicare requires CO alongside GO once an OTA delivers over 10% of a service, and that line is paid 15% below the full fee schedule amount. This is Medicare's 10% de minimis rule. PT's version is CQ, and the two can't be swapped. The minute split gets checked on every line an OTA touched."
             graphic={
               <div className="space-y-3" aria-hidden="true">
                 <div>
@@ -169,7 +172,7 @@ export default function OtRules() {
             tag="KX"
             n={4}
             title="KX Threshold Tracking"
-            text="Medicare's yearly OT KX threshold is $2,480 in 2026, rising to $2,540 in 2027, and it's separate from the combined PT and SLP threshold. Past it, claims need KX. We track each patient's running total."
+            text="Medicare's yearly OT KX threshold is $2,480 in 2026, rising to $2,540 in 2027, and it's separate from the combined PT and SLP threshold. Past it, claims need KX. Each patient's running total gets tracked, so KX goes on the first claim that crosses it."
             graphic={
               <div className="flex items-center gap-3" aria-hidden="true">
                 <div className="flex-1 rounded-xl border border-white/15 px-4 py-2.5">

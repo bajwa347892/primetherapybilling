@@ -92,7 +92,7 @@ const DENIAL_CODES = [
 // Below it, the five denial codes in the shared table design.
 export default function Process() {
   return (
-    <section className={`font-body relative w-full ${SECTION_PADDING} overflow-hidden bg-white`}>
+    <section className={`font-body relative w-full ${SECTION_PADDING} overflow-hidden bg-[#fbf6fa]`}>
       <div className="relative max-w-[1320px] mx-auto">
         <SectionHeader
           onWhite={false}
@@ -115,7 +115,7 @@ export default function Process() {
           </h3>
 
           <div className="mt-8 hidden md:block">
-            <DataTable plain headers={DENIAL_HEADERS} rows={DENIAL_CODES.map((item) => [item.code, item.title, item.line])} />
+            <DataTable plain lastColumnBold={false} headers={DENIAL_HEADERS} rows={DENIAL_CODES.map((item) => [item.code, item.title, item.line])} />
           </div>
 
           <ul className="mt-8 flex flex-col gap-6 md:hidden">

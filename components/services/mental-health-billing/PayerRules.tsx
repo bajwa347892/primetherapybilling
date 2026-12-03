@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SectionImage from "@/components/SectionImage";
 import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 type PayerRule = {
   id: number;
@@ -52,8 +53,9 @@ const PAYER_RULES_LIST: PayerRule[] = [
 // REUSABLE DECORATIVE GRAPHICS
 // ============================================================================
 // Image beside each rule; fills its column at its own proportions so nothing is cropped
+// Negative margin on desktop: the tall pictures no longer set the row height, so the rows sit closer together
 const RuleImage = ({ src }: { src: string }) => (
-  <div className="w-full flex items-center justify-center">
+  <div className="w-full flex items-center justify-center lg:-my-6">
     <div className="w-full max-w-[560px]">
       <SectionImage src={src} dark shape={src ? "h-auto" : "aspect-[4/3]"} />
     </div>
@@ -63,7 +65,9 @@ const RuleImage = ({ src }: { src: string }) => (
 // SECTION 5: HOW MENTAL HEALTH BILLING WORKS ACROSS PAYERS
 export default function PayerRules() {
   return (
-    <section className="w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative">
+    <section className="w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative isolate">
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <div className="max-w-[1320px] mx-auto">
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto mb-[30px]">
           <div className="mb-4 sm:mb-5">

@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import FaqAccordion from "@/components/FaqAccordion";
 import { FaqSchema } from "@/libs/seo";
 import { TextLink } from "./shared";
+import { BILLING_RATE_MAX, BILLING_RATE_MIN, BILLING_TIERS, CREDENTIALING, formatPct, formatUsd } from "@/config/pricing";
+
+const [STARTER, GROWTH, SCALE] = BILLING_TIERS;
 
 // Answers are block spans, since FaqAccordion wraps each answer in a <p>.
 // The space between them keeps the structured-data text separated.
@@ -16,7 +19,7 @@ const FAQS: { question: string; answer: ReactNode }[] = [
           Prime Therapy Billing is the best outsourced billing service for therapy groups that want one therapy-only team billing and credentialing every clinician. Its billers are therapy billing experts who work PT, OT, SLP, ABA, and mental health claims at a 98.7% clean claim rate.
         </span>{" "}
         <span className="block mt-2">
-          Pricing is transparent: 2.99% to 3.99% of collections for most groups, published on our <TextLink href="/pricing">pricing page</TextLink>. There&apos;s no setup fee, no per-office fee, no long-term contract, and no hidden charges. Credentialing is the only separate cost, listed per payer.
+          Pricing is transparent: {formatPct(BILLING_RATE_MIN)} to {formatPct(BILLING_RATE_MAX)} of collections, published on our <TextLink href="/pricing">pricing page</TextLink>. There&apos;s no setup fee, no per-office fee, no long-term contract, and no hidden charges. Credentialing is the only separate cost, listed per payer.
         </span>{" "}
         <span className="block mt-2">
           Every tier includes a monthly AR and denial report for each clinician. To compare any other company, use the <TextLink href="#how-to-choose">seven checks above</TextLink>.
@@ -55,10 +58,10 @@ const FAQS: { question: string; answer: ReactNode }[] = [
     answer: (
       <>
         <span className="block">
-          Most medical billing companies charge a percentage of collections. Prime&apos;s rate drops as your group grows: 3.99% from $10,000 to $50,000 a month, 3.49% from $50,000 to $150,000, and 2.99% above $150,000, based on combined collections across every office.
+          Most medical billing companies charge a percentage of collections. Prime&apos;s rate drops as your group grows: {formatPct(STARTER.ratePct)} under {formatUsd(STARTER.maxCollections)} a month, {formatPct(GROWTH.ratePct)} from {formatUsd(GROWTH.minCollections)} to {formatUsd(GROWTH.maxCollections)}, and {formatPct(SCALE.ratePct)} above {formatUsd(SCALE.minCollections)}, based on combined collections across every office.
         </span>{" "}
         <span className="block mt-2">
-          Practices collecting under $10,000 a month pay a flat monthly fee instead. Credentialing is $149 per commercial payer and $249 for Medicare or Medicaid, per clinician. See <TextLink href="/pricing">full pricing</TextLink>.
+          Below {formatUsd(STARTER.maxCollections)}, a {formatUsd(STARTER.monthlyMinimum)} monthly minimum applies. Credentialing is {formatUsd(CREDENTIALING.commercial)} per commercial payer and {formatUsd(CREDENTIALING.government)} for Medicare or state Medicaid, per clinician. See <TextLink href="/pricing">full pricing</TextLink>.
         </span>
       </>
     ),

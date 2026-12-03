@@ -7,6 +7,7 @@ import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { ASSESSMENT_FORM_ID } from "@/components/services/occupational-therapy/ui";
 import { CTA_LABEL, DISCIPLINE_DENIALS_ID, DENIAL_FORM_SOURCE } from "./constants";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 const DISCIPLINES = ["PT", "OT", "SLP", "ABA", "Mental health"];
 
@@ -69,7 +70,7 @@ export default function Hero() {
         <div className="hero-content flex flex-col items-start min-w-0 pt-2 md:pt-4">
           <div className="mb-4 sm:mb-5 flex flex-wrap items-center gap-3">
             <span className="font-heading bg-white text-[#591e60] border border-[#591e60] px-[14px] py-[5px] text-[13px] font-semibold tracking-wide rounded-full inline-block shadow-sm">
-              Therapy Denial Management
+              Appeals and Corrections
             </span>
           </div>
 
@@ -80,21 +81,23 @@ export default function Hero() {
 
           {/* Answer block */}
           <p className="text-[18px] leading-[1.6] max-w-[740px] mb-4 sm:mb-5 mt-[15px] font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
-            Prime Therapy Billing provides denial management services for therapists in PT, OT, SLP, ABA, and mental health. Our
-            team works every denial by its reason code and the payer&apos;s deadline, then corrects or appeals each claim that&apos;s
-            still recoverable. We also fix the cause at intake, authorization, coding, or credentialing, so the same denial is less
-            likely to repeat.
+            Prime Therapy Billing handles denial management for PT, OT, SLP, ABA, and mental health practices. Our team works each
+            denial by reason code, closest payer deadline first, then corrects or appeals every recoverable claim. We also fix the
+            cause at intake, authorization, coding, or credentialing, so the denial is less likely to repeat.
           </p>
 
           <p className="text-[16px] md:text-[17px] leading-[1.6] max-w-[740px] mb-8 sm:mb-10 font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
-            Therapy denials need therapy fixes. A Medicare PT claim denied with CARC 119 for a missing KX modifier needs a reopening
-            or redetermination. An ABA session billed after the authorization ended may need a retro-authorization request, if the
-            plan allows one. We log each denial against its payer&apos;s deadline and work the closest ones first.
+            Therapy denials need therapy fixes. On a Medicare PT claim, CARC 119 usually means therapy costs passed the yearly
+            threshold without a KX modifier. We add the modifier through a reopening, or appeal if Medicare refuses. An ABA session
+            held after its authorization ended may still qualify for a retro-authorization.
           </p>
 
           {/* Buttons size to their labels (as on the Insurance Verification hero) so each label stays on one line
               (justify-start stops the two auto columns stretching to fill the row on desktop);
               between 1024px and 1279px, where the column is narrow, they stack instead, both as wide as the longer label */}
+          {/* Buttons and the byline under them share one width: the box fits the buttons, and the byline (w-0 min-w-full)
+              wraps to that width instead of widening it. Centred up to 1024px, like the rest of the hero */}
+          <div className="w-full sm:w-fit sm:max-[1024px]:mx-auto">
           <div className="w-full sm:[&>.hero-button-group]:w-auto sm:[&>.hero-button-group]:grid-cols-[auto_auto]! min-[1025px]:[&>.hero-button-group]:justify-start lg:max-xl:w-fit lg:max-xl:[&>.hero-button-group]:w-full lg:max-xl:[&>.hero-button-group]:grid-cols-1! [&_.hero-call-button]:whitespace-nowrap">
             <HeroActions>
               {/* Secondary link from the content: jumps to the denials-by-discipline table */}
@@ -105,6 +108,10 @@ export default function Hero() {
                 See the Denials We Work by Discipline
               </a>
             </HeroActions>
+          </div>
+          <p className="mt-3 w-0 min-w-full font-body text-[12px] italic text-[#591e60] tracking-tight font-normal">
+            The 48-hour triage time is our standard service target.
+          </p>
           </div>
         </div>
 
@@ -260,7 +267,7 @@ export default function Hero() {
                     id="dm-message"
                     name="message"
                     rows={3}
-                    placeholder="Tell us your most common denial codes or payers. Please leave out patient names and claim details."
+                    placeholder="Tell us your most common denial codes or payers."
                     value={formData.message}
                     onChange={handleInputChange}
                     className={`${FIELD_CLASS} resize-none`}
@@ -282,8 +289,7 @@ export default function Hero() {
                     </span>
                   )}
                   <p className="text-[13px] text-gray-600 text-center mt-3 leading-snug">
-                    Practice details only, no patient information. Free audit, no obligation. A therapy billing specialist replies
-                    within one business day. No setup fee, no long-term contract.
+                    {FORM_PRIVACY_NOTE}
                   </p>
                 </div>
               </ValidatedForm>

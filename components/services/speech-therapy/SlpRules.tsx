@@ -11,7 +11,7 @@ const RULES = [
   },
   {
     title: "SLPA Visits Routed to the Right Payer",
-    text: "Medicare doesn't pay for SLPA (speech-language pathology assistant) services at any level of supervision, unlike PTA and OTA visits. We bill Medicare for sessions your licensed SLPs deliver and send SLPA visits to plans that cover them.",
+    text: "Medicare doesn't pay for SLPA (speech-language pathology assistant) services at any level of supervision, unlike PTA and OTA visits. Medicare gets billed only for sessions your licensed SLPs deliver, and SLPA visits go to plans that cover them.",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function SlpRules() {
               Three <Accent>SLP Billing Rules</Accent> General Billers Get Wrong
             </>
           }
-          intro="Speech claims don't follow PT rules. Prime Therapy Billing's speech therapy billing services apply these on every claim."
+          intro="Speech claims run on their own rules, separate from PT and OT. Prime Therapy Billing's speech therapy billing services apply all three on every claim."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

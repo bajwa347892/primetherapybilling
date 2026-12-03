@@ -2,12 +2,12 @@ import SectionImage from "@/components/SectionImage";
 import { SECTION_PADDING, Eyebrow, Accent } from "@/components/services/occupational-therapy/ui";
 
 // Illustration above the monthly VOB report card; shows a dashed placeholder until the link is filled in
-const SECTION_IMAGE = "";
+const SECTION_IMAGE = "/imgs/insurance-verification-for-therapists/Re-Verification%20Calendar%20v2.webp";
 
 const TRIGGERS = [
   "Before every scheduled visit, we run a quick electronic patient eligibility check.",
   "At a new patient or new episode of care, we run a full benefit breakdown by discipline.",
-  "When a plan resets or a patient changes plans, we re-verify limits, deductibles, and auth rules.",
+  "When a plan resets or a patient changes plans, we re-verify limits, deductibles, auth rules, and cost-share.",
   "In each Medicaid renewal month, we confirm coverage and the managed care plan.",
   "If an auth nears expiration or visits near the limit, we start the renewal handoff.",
   "Before the first telehealth session, we confirm the telehealth benefit and place of service.",
@@ -30,7 +30,7 @@ export default function ReVerification() {
             <h2 className="font-heading text-[clamp(30px,3vw,42px)] font-extrabold leading-[1.15] tracking-tight text-[#591e60] max-lg:text-balance">
               When We <Accent>Re-Verify</Accent> Benefits and What Your Monthly <Accent>VOB Report Shows</Accent>
             </h2>
-            <p className="max-w-[900px] text-[16px] md:text-[18px] leading-[1.6] font-normal text-[#591e60]/90 mt-[15px]">
+            <p className="max-w-[900px] text-[16px] md:text-[18px] leading-[1.6] font-normal mt-[15px]" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
               Prime Therapy Billing re-verifies on a fixed schedule, because a check done at intake goes stale. We send a patient
               back through VOB at each of these points:
             </p>
@@ -50,14 +50,14 @@ export default function ReVerification() {
               image fills whatever height is left above it. */}
           <div className="mx-auto w-full max-w-[560px] lg:relative lg:max-w-none">
             <div className="flex flex-col justify-end lg:absolute lg:inset-0">
-              <div className="lg:min-h-0 lg:flex-1">
-                <SectionImage src={SECTION_IMAGE} shape="aspect-[1/1] lg:aspect-auto lg:h-full" fit="contain" />
+              <div className="px-6 lg:min-h-0 lg:flex-1 lg:px-0 lg:pt-10">
+                <SectionImage src={SECTION_IMAGE} shape="aspect-[1/1] lg:aspect-auto lg:h-full" fit="contain" className="object-bottom" />
               </div>
             <div className="shrink-0 rounded-[12px] bg-white p-7 sm:p-9 border border-[#591e60]/[0.08] shadow-[0_8px_24px_rgba(89,30,96,0.12)]">
               <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#d95959]">
                 Your Monthly VOB Report
               </h3>
-              <p className="mt-3 text-[16px] leading-[1.6] text-[#591e60]">
+              <p className="mt-3 text-[16px] leading-[1.6] text-[#333]">
                 Each month, your VOB report lists coverage changes, visits left per patient and discipline, authorizations
                 expiring in the next 30 days, and Medicare threshold status. It also shows every eligibility denial we caught
                 before submission or missed after it. Your dedicated specialist walks you through it on a monthly call.

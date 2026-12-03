@@ -46,9 +46,8 @@ function FooterLink({ href, label }: { href: string; label: string }) {
     <li>
       <Link
         href={href}
-        className="flex items-start gap-2 text-white/85 hover:text-white text-[15px] leading-snug transition-colors duration-200"
+        className="text-white/85 hover:text-[#d95959] text-[15px] leading-snug transition-colors duration-200"
       >
-        <span aria-hidden="true" className="text-white/70">&gt;</span>
         {label}
       </Link>
     </li>
@@ -56,9 +55,9 @@ function FooterLink({ href, label }: { href: string; label: string }) {
 }
 
 
-// Small light circle for the social icons under the brand text
+// Light circles for the social icons under the brand text
 const socialClass =
-  "w-6 h-6 btn-hover btn-social rounded-full bg-white/75 text-[#43174a] flex items-center justify-center transition-colors duration-200 [&_svg]:w-3 [&_svg]:h-3";
+  "w-9 h-9 btn-hover btn-social rounded-full bg-white/75 text-[#43174a] flex items-center justify-center transition-colors duration-200 [&_svg]:w-[18px] [&_svg]:h-[18px]";
 
 
 // ─── Footer Component ─────────────────────────────────────
@@ -75,10 +74,10 @@ export default function Footer() {
         {/* Logo row */}
         <Link href="/" className="inline-flex items-center mb-6">
           <Image
-            src="/primenewlogo.svg"
+            src="/footer-logo-white.webp"
             alt="Prime Therapy Billing Logo"
-            width={252}
-            height={80}
+            width={360}
+            height={118}
             className="w-[202px] md:w-[252px] max-w-full h-auto"
           />
         </Link>
@@ -164,7 +163,6 @@ export default function Footer() {
               <FooterLink href="/aba-therapy-billing" label="ABA Therapy Billing" />
               <FooterLink href="/mental-health-billing-services" label="Mental Health Billing" />
               <FooterLink href="/physical-therapy-billing" label="Physical Therapy Billing" />
-              <FooterLink href="/services/claim-submission" label="Claim Submission" />
             </ul>
           </div>
 
@@ -178,14 +176,14 @@ export default function Footer() {
               <li>
                 <a
                   href={BUSINESS_PHONE.href}
-                  className="flex items-center gap-2.5 text-white/85 hover:text-white transition-colors"
+                  className="group flex items-center gap-2.5 text-white/85 transition-colors"
                 >
-                  <svg className="w-4 h-4 shrink-0 text-white/80" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="w-4 h-4 shrink-0 text-white/80 transition-colors group-hover:text-[#d95959]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" />
                   </svg>
                   <div>
                     <p className="text-[12px] text-white/80 leading-tight">Phone</p>
-                    <p className="text-[15px] text-white">+1 {BUSINESS_PHONE.display}</p>
+                    <p className="text-[15px] text-white transition-colors group-hover:text-[#d95959]">+1 {BUSINESS_PHONE.display}</p>
                   </div>
                 </a>
               </li>
@@ -194,14 +192,14 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:info@primetherapybilling.com"
-                  className="flex items-center gap-2.5 text-white/85 hover:text-white transition-colors"
+                  className="group flex items-center gap-2.5 text-white/85 transition-colors"
                 >
-                  <svg className="w-4 h-4 shrink-0 text-white/80" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="w-4 h-4 shrink-0 text-white/80 transition-colors group-hover:text-[#d95959]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                   </svg>
                   <div>
                     <p className="text-[12px] text-white/80 leading-tight">Email</p>
-                    <p className="text-[15px] text-white break-all">
+                    <p className="text-[15px] text-white break-all transition-colors group-hover:text-[#d95959]">
                       info@primetherapybilling.com
                     </p>
                   </div>

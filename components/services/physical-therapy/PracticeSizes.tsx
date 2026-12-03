@@ -53,7 +53,7 @@ const SIZE_CARDS: SizeCard[] = [
     title: (
       <>
         Billing and Credentialing for{" "}
-        <Link href="/therapy-practice-startup-services" className="underline decoration-[#d95959]/60 underline-offset-4 hover:text-[#d95959]">
+        <Link href="/therapy-practice-startup-services" className="hover:text-[#d95959]">
           New PT Practices
         </Link>
       </>
@@ -101,7 +101,8 @@ export default function PracticeSizes() {
                   {card.title}
                 </h3>
                 <p className="mt-3 text-[16px] leading-[1.6] text-[#333333] font-normal">{card.description}</p>
-                <div className="mt-auto pt-6">
+                {/* Narrower than the card and centered */}
+                <div className="mt-auto mx-auto w-full max-w-[320px] pt-6">
                   <Link href="/contact-us" className={CTA_BUTTON_CLASS}>
                     {card.buttonText}
                   </Link>

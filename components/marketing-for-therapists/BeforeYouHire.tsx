@@ -40,7 +40,7 @@ const COLUMNS = "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)]";
 // SECTION 6: BEFORE YOU HIRE. Same scorecard design as the Group Practices page: one card, a numbered row per question.
 export default function BeforeYouHire() {
   return (
-    <Section id="before-you-hire" tint>
+    <Section id="before-you-hire" tint className="!pb-0">
       <div className="mb-3 sm:mb-4">
         <Eyebrow>Before You Hire</Eyebrow>
       </div>

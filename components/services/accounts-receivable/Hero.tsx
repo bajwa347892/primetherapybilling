@@ -7,6 +7,7 @@ import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { ASSESSMENT_FORM_ID } from "@/components/services/occupational-therapy/ui";
 import { CTA_LABEL, BACKLOG_CLEANUP_ID, AR_FORM_SOURCE } from "./constants";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 const DISCIPLINES = ["PT", "OT", "SLP", "ABA", "Mental health"];
 
@@ -86,14 +87,17 @@ export default function Hero() {
           </p>
 
           <p className="text-[16px] md:text-[17px] leading-[1.6] max-w-[740px] mb-8 sm:mb-10 font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
-            We work old claims in deadline order and refile anything the payer never accepted while there&apos;s still time to
-            file. You can hire us for the cleanup alone or keep us on for weekly follow-up afterward. Either way, the backlog runs on
-            its own track, so this week&apos;s claims don&apos;t wait behind last year&apos;s.
+            Old claims get worked in deadline order, and anything the payer never accepted gets refiled while there&apos;s still
+            time to file. You can hire us for the cleanup alone or keep weekly follow-up afterward. The backlog runs on its own
+            track, so this week&apos;s claims don&apos;t wait behind last year&apos;s.
           </p>
 
           {/* Buttons size to their labels (as on the Insurance Verification hero) so each label stays on one line
               (justify-start stops the two auto columns stretching to fill the row on desktop);
               between 1024px and 1279px, where the column is narrow, they stack instead, both as wide as the longer label */}
+          {/* Buttons and the byline under them share one width: the box fits the buttons, and the byline (w-0 min-w-full)
+              wraps to that width instead of widening it. Centred up to 1024px, like the rest of the hero */}
+          <div className="w-full sm:w-fit sm:max-[1024px]:mx-auto">
           <div className="w-full sm:[&>.hero-button-group]:w-auto sm:[&>.hero-button-group]:grid-cols-[auto_auto]! min-[1025px]:[&>.hero-button-group]:justify-start lg:max-xl:w-fit lg:max-xl:[&>.hero-button-group]:w-full lg:max-xl:[&>.hero-button-group]:grid-cols-1! [&_.hero-call-button]:whitespace-nowrap">
             <HeroActions>
               {/* Secondary link from the content: jumps to the backlog cleanup section */}
@@ -101,9 +105,13 @@ export default function Hero() {
                 href={`#${BACKLOG_CLEANUP_ID}`}
                 className="btn-hover [--btn-hover-ring:transparent]! before:rounded-[8px] max-[359px]:text-[14px]! max-[359px]:px-2! lg:max-xl:px-2! bg-[#591e60] text-white font-medium text-[13px] sm:text-[14px] md:text-[14.5px] px-6 sm:px-7 py-2.5 sm:py-3 rounded-lg shadow-sm transition-all duration-200 cursor-pointer text-center whitespace-nowrap"
               >
-                How We Work Down a Backlog →
+                See How My Backlog Gets Cleared →
               </a>
             </HeroActions>
+          </div>
+          <p className="mt-3 w-0 min-w-full font-body text-[12px] italic text-[#591e60] tracking-tight font-normal">
+            These checks run on every account we manage.
+          </p>
           </div>
         </div>
 
@@ -259,7 +267,7 @@ export default function Hero() {
                     id="ar-message"
                     name="message"
                     rows={3}
-                    placeholder="Roughly how many sessions are unbilled, and how far back does your AR go? Please leave out patient names and claim details."
+                    placeholder="Roughly how many sessions are unbilled, and how far back does your AR go?"
                     value={formData.message}
                     onChange={handleInputChange}
                     className={`${FIELD_CLASS} resize-none`}
@@ -281,8 +289,7 @@ export default function Hero() {
                     </span>
                   )}
                   <p className="text-[13px] text-gray-600 text-center mt-3 leading-snug">
-                    Practice details only, no patient information. Free review, no obligation. A therapy billing specialist replies
-                    within one business day. No setup fee, no long-term contract.
+                    {FORM_PRIVACY_NOTE}
                   </p>
                 </div>
               </ValidatedForm>

@@ -17,7 +17,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     title: "Active Coverage",
     image: "/cards%20imgs/insurance-verification-for-therapists/service%20cards/Active%20Coverage.webp",
     description:
-      "We run patient eligibility verification for every date of service and confirm which payer bills first. Medicaid expansion adults renew every six months from 2027, so we track renewal dates.",
+      "Eligibility is verified for every date of service, and the payer that bills first gets confirmed. Medicaid expansion adults renew every six months from 2027, so we track renewal dates.",
   },
   {
     title: "Visit Limits",
@@ -49,7 +49,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     title: "Network and Telehealth",
     image: "/cards%20imgs/insurance-verification-for-therapists/service%20cards/Network%20and%20Telehealth.webp",
     description:
-      "We confirm network status for each clinician and plan, since a new hire can still be pending. For telehealth, we confirm coverage and the place of service code each plan expects.",
+      "Network status gets confirmed for each clinician and plan, since a new hire can still be pending. For telehealth, we confirm coverage and the place of service code each plan expects.",
   },
   {
     title: "Real-Time Eligibility",
@@ -61,7 +61,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     title: "Medicare KX Thresholds",
     image: "/cards%20imgs/insurance-verification-for-therapists/service%20cards/Medicare%20KX%20Thresholds.webp",
     description:
-      "We confirm Part B or Medicare Advantage, the therapy dollars already used toward this year's KX threshold, and the certifying physician's Medicare enrollment.",
+      "Part B or Medicare Advantage gets confirmed first. The therapy dollars already used toward this year's KX threshold and the certifying physician's Medicare enrollment get checked with it.",
   },
   {
     title: "Medicaid and Carve-Outs",

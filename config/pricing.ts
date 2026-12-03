@@ -14,12 +14,16 @@ export const BILLING_RATE_MAX = Math.max(...BILLING_TIERS.map((tier) => tier.rat
 
 export const BILLING_TERMS = {
   setupFee: 0,
-  // PENDING: ops confirmation of the 30-day cancellation term
+  // 30-day cancellation term confirmed by Hamza, December 2026
   cancellationNoticeDays: 30,
   // Included with billing; ABA prior authorizations have a fair-use limit
   eligibilityChecksIncluded: true,
   priorAuthorizationsIncluded: true,
   abaPriorAuthFairUse: { perBcbaPerMonth: 10, overageEach: 4 },
+  // Denial work costs nothing beyond the billing rate, including denials a practice's previous billing company left
+  // open (while the payer's window is still open). Confirmed by Hamza, December 2026.
+  denialManagementIncluded: true,
+  priorBillerDenialsIncluded: true,
 } as const;
 
 // ── Credentialing (per application) ──────────────────────────

@@ -26,15 +26,15 @@ const COLUMNS: { image: string; title: string; text: ReactNode }[] = [
     title: "The Time It Takes",
     text: (
       <>
-        Prior authorization eats hours across health care. In the{" "}
+        The{" "}
         <SourceLink href={AMA_SURVEY_URL} className={LINK_CLASS}>
           AMA&apos;s 2025 survey
-        </SourceLink>
-        , physicians reported an average of 40 prior authorizations a week, taking 13 hours of physician and staff time.{" "}
+        </SourceLink>{" "}
+        put physicians at 40 prior authorizations a week and 13 hours of physician and staff time.{" "}
         <SourceLink href={CAQH_INDEX_URL} className={LINK_CLASS}>
           CAQH&apos;s 2024 Index
         </SourceLink>{" "}
-        puts a manual request at about 24 minutes and a portal request at 16. Neither figure comes from therapy practices.
+        clocks a manual request at about 24 minutes and a portal request at 16. Neither figure comes from therapy practices.
       </>
     ),
   },
@@ -43,8 +43,8 @@ const COLUMNS: { image: string; title: string; text: ReactNode }[] = [
 // Column card (same card as the Insurance Verification "Why Outsource" section), with two looks stacked in the same
 // space so the card is always the height of the taller one and never changes size between them:
 // - Resting look: image on top fading into a lilac gradient body, purple title and the text clipped to three lines.
-// - Open look (hovering or focusing the "Explore more" button on devices with a pointer, or tapping the card on touch
-//   screens): a deep purple gradient card with a coral title and the full text in white.
+// - Open look (hovering the card or focusing the "Explore more" button on devices with a pointer, or tapping the card
+//   on touch screens): a deep purple gradient card with a coral title and the full text in white.
 // The "Explore more" button sits in one fixed spot at the foot of the card in both looks and links to the
 // Contact Us page.
 // Images show a dashed placeholder until their link is filled in.
@@ -57,10 +57,6 @@ function ColumnCard({ image, title, text }: { image: string; title: string; text
     if (window.matchMedia("(hover: none)").matches) setOpen((value) => !value);
   };
 
-  // On devices with a pointer, hovering the "Explore more" button shows the full content
-  const showOnPointer = (value: boolean) => () => {
-    if (window.matchMedia("(hover: hover)").matches) setOpen(value);
-  };
 
   return (
     <article
@@ -70,7 +66,7 @@ function ColumnCard({ image, title, text }: { image: string; title: string; text
       {/* Resting look */}
       <div
         className={`col-start-1 row-start-1 flex flex-col bg-gradient-to-b from-[#f4eef6] to-[#c4a6d0] transition-opacity duration-300 ${
-          open ? "opacity-0" : "opacity-100"
+          open ? "opacity-0" : "opacity-100 group-hover:opacity-0"
         }`}
       >
         <div className="relative">
@@ -81,35 +77,33 @@ function ColumnCard({ image, title, text }: { image: string; title: string; text
             className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent to-[#ddcce3]"
           />
         </div>
-        {/* Bottom padding leaves room for the button (24px below it + 34px button + 20px above it) */}
-        <div aria-hidden="true" inert className="flex flex-1 flex-col px-7 pt-5 pb-[78px] text-left">
+        {/* Bottom padding leaves room for the button (16px below it + 40px button + 12px above it) */}
+        <div aria-hidden="true" inert className="flex flex-1 flex-col px-7 pt-3 pb-[68px] text-left">
           {/* Same title and text as the open look, so screen readers and keyboards only meet it once */}
           <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">{title}</h3>
-          <p className="mt-4 line-clamp-3 text-[16px] leading-[1.6] text-[#591e60]">{text}</p>
+          <p className="mt-2 line-clamp-3 text-[16px] leading-[1.6] text-[#591e60]">{text}</p>
         </div>
       </div>
 
       {/* Open look */}
       <div
         className={`col-start-1 row-start-1 flex flex-col bg-gradient-to-b from-[#3d1a4a] to-[#6a2382] transition-opacity duration-300 ${
-          open ? "opacity-100" : "opacity-0"
+          open ? "opacity-100" : "opacity-0 group-hover:opacity-100"
         }`}
       >
         {/* No image in the open look, so the full text fits in a shorter card */}
-        <div className="flex flex-1 flex-col px-7 pt-7 pb-[78px] text-left">
+        <div className="flex flex-1 flex-col px-7 pt-7 pb-[68px] text-left">
           <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#d95959]">{title}</h3>
-          <p className="mt-4 text-[16px] leading-[1.6] text-white">{text}</p>
+          <p className="mt-2 text-[16px] leading-[1.6] text-white">{text}</p>
         </div>
       </div>
 
       {/* One button for both looks, fixed at the foot of the card */}
-      <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center px-7">
+      <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center px-7">
         <Link href="/contact-us"
-          onMouseEnter={showOnPointer(true)}
-          onMouseLeave={showOnPointer(false)}
           onFocus={() => setOpen(true)}
           onBlur={() => setOpen(false)}
-          className="btn-hover inline-flex min-h-[34px] w-full max-w-[200px] items-center justify-between gap-3 rounded-lg bg-[#591e60] px-4 text-[14px] font-medium text-white shadow-sm transition-colors"
+          className="btn-hover inline-flex min-h-[40px] w-full max-w-[200px] items-center justify-between gap-3 rounded-lg border-2 border-[#591e60] bg-white text-[#591e60] [--btn-hover-fill:#d95959]! [--btn-hover-ink:#ffffff]! px-4 text-[14px] font-medium shadow-sm transition-colors"
         >
           Explore more
           <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -126,7 +120,7 @@ function ColumnCard({ image, title, text }: { image: string; title: string; text
 // image cards (same height, top and bottom level). One row of three from 1024px, stacked (capped width) below that.
 export default function WhyOutsource() {
   return (
-    <section className={`font-body w-full bg-[#fbf6fa] ${SECTION_PADDING} overflow-hidden`}>
+    <section className={`font-body w-full bg-white ${SECTION_PADDING} overflow-hidden`}>
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
           eyebrow="Handing It Off"
@@ -135,7 +129,7 @@ export default function WhyOutsource() {
               What Changes for Therapists Who <Accent>Outsource Prior Authorization</Accent>
             </>
           }
-          intro="In many therapy practices, authorizations get done by whoever has a free minute between sessions. Prime Therapy Billing is a therapy-only billing and credentialing company serving PT, OT, SLP, ABA, and mental health practices nationwide. Our prior authorization services make that work one team's full-time job."
+          intro="In many therapy practices, authorizations get done by whoever has a free minute between sessions. Our prior authorization services make that work one team's full-time job, and that team already knows each payer's rules and portals."
         />
 
         <div className="mx-auto grid max-w-[420px] grid-cols-1 gap-6 lg:max-w-[1128px] lg:grid-cols-3">

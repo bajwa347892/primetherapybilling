@@ -4,9 +4,9 @@ import QuoteForm from "./QuoteForm";
 // The four stats (value, label)
 const STATS = [
   { stat: "98.7%", label: "Clean claim rate*" },
-  { stat: "From 2.99%", label: "Of monthly collections" },
   { stat: "No cap", label: "On clinicians or offices" },
-  { stat: "5 to 7 days", label: "To live claims" },
+  { stat: "50 states", label: "Billed for groups nationwide" },
+  { stat: "Same EHR", label: "Nothing migrated at the switch" },
 ];
 
 // SECTION 1: HERO (same layout as the other service pages: copy on the left, clipboard quote form on the right)
@@ -15,7 +15,7 @@ export default function Hero() {
   return (
     <div className="font-body w-full bg-white">
       {/* SECTION 1: HERO */}
-      <section className="hero-section relative overflow-hidden pt-[130px] pb-[60px] px-4 sm:px-6 md:px-8 lg:px-10 w-full bg-white">
+      <section className="hero-section relative overflow-hidden pt-[130px] pb-[30px] px-4 sm:px-6 md:px-8 lg:px-10 w-full bg-white">
         <div className="hero-layout max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_clamp(400px,38vw,520px)] gap-10 lg:gap-12 xl:gap-16 items-start lg:items-center relative z-10">
           {/* Left Column */}
           <div className="hero-content flex flex-col items-start pt-2 md:pt-4">

@@ -25,7 +25,7 @@ const STEPS = [
 // appeal-results card, whose bottom lines up with the list card. Stacked on phones and tablets.
 export default function DeniedRequests() {
   return (
-    <section className={`font-body w-full bg-white ${SECTION_PADDING} overflow-hidden`}>
+    <section className={`font-body w-full bg-[#fbf6fa] ${SECTION_PADDING} overflow-hidden`}>
       <div className="max-w-[1320px] mx-auto">
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 lg:grid-cols-[minmax(0,840px)_minmax(0,1fr)]">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
@@ -72,14 +72,14 @@ export default function DeniedRequests() {
                 <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#d95959]">
                   Why We Appeal
                 </h3>
-                <p className="mt-3 text-[16px] leading-[1.6] text-[#591e60]">
-                  We appeal because appeals often change the outcome. In 2025 data posted under the new federal reporting rule,
-                  the large Medicare Advantage insurers{" "}
+                <p className="mt-3 text-[16px] leading-[1.6] text-[#333]">
+                  Appeals often change the outcome. In 2025 data posted under the new federal reporting rule, the large Medicare
+                  Advantage insurers{" "}
                   <SourceLink href={KFF_ANALYSIS_URL} className={LINK_CLASS}>
                     KFF reviewed
                   </SourceLink>{" "}
                   overturned 67% of appealed standard denials. Medicaid managed care insurers overturned 47%, and HealthCare.gov
-                  Marketplace insurers 43%. The figures cover every kind of service, with no therapy breakdown.
+                  Marketplace insurers 43%. The figures cover every service, with no therapy breakdown.
                 </p>
               </div>
             </div>

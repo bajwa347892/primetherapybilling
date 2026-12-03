@@ -13,6 +13,8 @@ export const CTA_LABEL = "Check My Expiring Authorizations";
 // External sources cited on the page. Paste a link where one is empty; until then the cited words show as plain text.
 export const CMS_0057F_URL =
   "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f";
-export const KFF_ANALYSIS_URL = ""; // KFF analysis, August 13, 2026
-export const AMA_SURVEY_URL = ""; // AMA press release, May 13, 2026
+export const KFF_ANALYSIS_URL =
+  "https://www.kff.org/patient-consumer-protections/prior-authorization-metrics-provide-new-insights-into-insurer-practices-but-gaps-remain/";
+export const AMA_SURVEY_URL =
+  "https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians";
 export const CAQH_INDEX_URL = "https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf";

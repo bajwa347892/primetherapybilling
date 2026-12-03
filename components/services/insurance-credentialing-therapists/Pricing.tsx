@@ -92,29 +92,26 @@ export default function Pricing() {
 
         {/* Included with every application: the purple banner zooms in softly, then its points pop in one after another */}
         <Reveal preset="zoomIn" duration={0.9} amount={0.35} className="relative isolate w-full max-w-[1040px] overflow-hidden bg-[#591e60] text-white rounded-[16px] px-8 md:px-14 py-9 md:py-11 shadow-lg">
-          {[
-            "left-[-6px] top-[7%] h-[18px] w-[18px] bg-[#d95959] opacity-85",
-            "left-[16px] top-[30%] h-[10px] w-[10px] bg-[#c79bcc] opacity-80",
-            "left-[7px] top-[58%] h-[6px] w-[6px] bg-[#f5a5a5] opacity-90",
-            "left-[-3px] top-[84%] h-[15px] w-[15px] bg-[#c79bcc] opacity-75",
-            "right-[-6px] top-[9%] h-[18px] w-[18px] bg-[#d95959] opacity-85",
-            "right-[14px] top-[36%] h-[10px] w-[10px] bg-[#c79bcc] opacity-80",
-            "right-[6px] top-[64%] h-[6px] w-[6px] bg-[#f5a5a5] opacity-90",
-            "right-[-3px] top-[88%] h-[15px] w-[15px] bg-[#c79bcc] opacity-75",
-          ].map((dot) => (
-            <span key={dot} aria-hidden="true" className={`pointer-events-none absolute -translate-y-1/2 rounded-full md:hidden ${dot}`} />
-          ))}
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 96 192" className="pointer-events-none absolute inset-y-0 left-0 hidden h-full w-24 md:block">
-            <circle cx="14" cy="22" r="14" fill="#d95959" opacity=".85" />
-            <circle cx="54" cy="42" r="8" fill="#c79bcc" opacity=".8" />
-            <circle cx="24" cy="104" r="4" fill="#f5a5a5" opacity=".9" />
-            <circle cx="10" cy="169" r="11" fill="#c79bcc" opacity=".75" />
+          {/* Two thick arcs glowing in from the corners (left lower, right upper), as on the mid-page CTA banners, set a little further out so they clear the points list. From 1024px */}
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 240 240" className="pointer-events-none absolute -left-[150px] top-1/2 hidden h-[240px] w-[240px] -translate-y-[30%] lg:block">
+            <defs>
+              <linearGradient id="cred-included-arc-left" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.12" />
+                <stop offset="1" stopColor="#ffffff" stopOpacity="0.3" />
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="82" fill="none" stroke="url(#cred-included-arc-left)" strokeWidth="30" />
           </svg>
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 96 192" className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-24 md:block">
-            <circle cx="82" cy="26" r="14" fill="#d95959" opacity=".85" />
-            <circle cx="44" cy="64" r="8" fill="#c79bcc" opacity=".8" />
-            <circle cx="72" cy="126" r="4" fill="#f5a5a5" opacity=".9" />
-            <circle cx="86" cy="171" r="11" fill="#c79bcc" opacity=".75" />
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 240 240" className="pointer-events-none absolute -right-[150px] top-1/2 hidden h-[240px] w-[240px] -translate-y-[75%] lg:block">
+            <defs>
+              <linearGradient id="cred-included-arc-right" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.12" />
+                <stop offset="1" stopColor="#ffffff" stopOpacity="0.3" />
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="82" fill="none" stroke="url(#cred-included-arc-right)" strokeWidth="30" />
           </svg>
 
           <div className="relative z-10 flex flex-col items-center text-center">

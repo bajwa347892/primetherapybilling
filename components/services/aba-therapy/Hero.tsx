@@ -7,6 +7,7 @@ import { HeroActions } from "@/components/HeroActions";
 import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { BILLING_RATE_MIN, BILLING_TERMS, formatPct, formatUsd } from "@/config/pricing";
+import FormPrivacyNote from "@/components/FormPrivacyNote";
 
 const { perBcbaPerMonth, overageEach } = BILLING_TERMS.abaPriorAuthFairUse;
 
@@ -87,8 +88,8 @@ export default function Hero() {
             Medicaid EVV checks and MCO rules get handled before a unit is&nbsp;billed.
           </p>
 
-          {/* Button row is as wide as the paragraphs above it. From sm up the first button is sized to its label and the call button takes the rest, so the long label stays on one line */}
-          <div className="w-full max-w-[620px] sm:[&>.hero-button-group]:grid-cols-[auto_minmax(0,1fr)]!">
+          {/* Button row is as wide as the paragraphs above it. From sm up the two buttons split it into equal halves */}
+          <div className="w-full max-w-[620px] sm:[&>.hero-button-group]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]!">
             <HeroActions>
               <Link href="/contact-us"
                 className="btn-hover bg-[#591e60] hover:bg-[#431448] text-white font-semibold text-[16px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-[3px] shadow-sm transition-all duration-200 cursor-pointer"
@@ -149,7 +150,7 @@ export default function Hero() {
                 onSubmit={handleSubmit}
                 className="px-[11%] sm:px-[12%] pt-4 sm:pt-5 pb-7 sm:pb-8 flex flex-col gap-3 sm:gap-3.5"
               >
-                <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3.5 sm:gap-4">
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <label className="text-[14px] font-normal text-gray-700 text-left">
                       Full name
@@ -258,6 +259,7 @@ export default function Hero() {
                       {error}
                     </span>
                   )}
+                  <FormPrivacyNote />
                 </div>
               </ValidatedForm>
             </div>

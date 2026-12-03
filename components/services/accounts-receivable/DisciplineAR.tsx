@@ -24,7 +24,7 @@ const ROWS: ReactNode[][] = [
     "Sessions billed past the authorized units or end date",
     <>
       Reconcile units against each authorization and hand overages to our{" "}
-      <Link href="/therapy-prior-authorization" className="font-semibold underline underline-offset-2 hover:text-[#d95959]">
+      <Link href="/therapy-prior-authorization" className="underline underline-offset-2 hover:text-[#d95959]">
         authorization specialists
       </Link>
     </>,
@@ -67,7 +67,7 @@ export default function DisciplineAR() {
           <p className="mb-4 text-center text-[14px] leading-[1.5] text-[#591e60]">
             Physical therapy, occupational therapy, speech therapy, ABA, and mental health accounts receivable, row by row.
           </p>
-          <DataTable headers={["Discipline or Payer", "Where Claims Stall", "What We Do"]} rows={ROWS} plain />
+          <DataTable headers={["Discipline or Payer", "Where Claims Stall", "What We Do"]} rows={ROWS} plain lastColumnBold={false} />
         </div>
       </div>
     </section>

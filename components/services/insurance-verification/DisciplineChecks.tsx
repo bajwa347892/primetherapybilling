@@ -37,14 +37,14 @@ export default function DisciplineChecks() {
               <Accent>Insurance Verification for Therapists</Accent>, Built Around Each Discipline and Payer
             </>
           }
-          intro="Prime Therapy Billing checks each discipline a patient sees on its own, since PT, speech, ABA, and mental health can sit under different benefits or even different companies. Medicare and Medicaid patients get extra checks on top."
+          intro="Prime Therapy Billing checks each discipline a patient sees on its own, since PT, OT, SLP, ABA, and mental health can sit under different benefits or even different companies. Medicare and Medicaid patients get extra checks on top."
         />
 
         <div className="mx-auto max-w-[1100px]">
           <p className="mb-4 text-center text-[14px] leading-[1.5] text-[#591e60]">
             What physical therapy, occupational therapy, speech therapy, ABA, and mental health insurance verification include.
           </p>
-          <DataTable headers={["Discipline or Payer", "What We Check Beyond Active Coverage"]} rows={ROWS} plain />
+          <DataTable headers={["Discipline or Payer", "What We Check Beyond Active Coverage"]} rows={ROWS} plain lastColumnBold={false} />
           <p className="mt-[10px] text-center font-body text-[12px] italic text-[#591e60] tracking-tight font-normal">
             Every item lands on the benefits summary your front desk sees before the visit.
           </p>

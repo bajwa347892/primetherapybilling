@@ -3,7 +3,7 @@ import { HeroActions } from "@/components/HeroActions";
 
 // Hero image on the right of the hero section.
 // Put the image path or link between the quotes, e.g. "/about-hero.webp" for a file in the public folder.
-const HERO_IMAGE_SRC = "/imgs/About-us-page/hero%20image.webp";
+const HERO_IMAGE_SRC = "/imgs/About-us-page/hero%20image%20v2.webp";
 
 // SECTION 1 (HERO)
 // (pt-24 on mobile prevents fixed header clipping)

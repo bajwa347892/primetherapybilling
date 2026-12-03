@@ -75,7 +75,7 @@ const STRIP = "10.2%";
 // SECTION 6: MENTAL HEALTH BILLING SERVICES ACROSS SIX LICENSE TYPES
 export default function LicenseTypes() {
   return (
-    <section className="w-full bg-[#fbf6fa] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative">
+    <section className="w-full bg-white py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative">
       <div className="max-w-[1320px] mx-auto">
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto mb-[30px]">
           <div className="mb-4">

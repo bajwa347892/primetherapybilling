@@ -5,6 +5,8 @@ type CodeRow = { code: string; covers: string; bills: string };
 
 // TODO: replace with the SLP CPT code guide URL once that page is published (the content gives a placeholder only)
 export const SLP_CPT_GUIDE_URL = "#";
+// The guide links stay hidden until the guide page exists (same as the correct-content site)
+export const SLP_CPT_GUIDE_READY = SLP_CPT_GUIDE_URL !== "#";
 
 // The content table's rows, grouped by its Category column; each category has its own colour
 const GROUPS: { category: string; color: string; codes: CodeRow[] }[] = [
@@ -75,15 +77,10 @@ export default function CptCodes() {
           eyebrow="SLP CPT Codes"
           heading={
             <>
-              <Accent>Speech Therapy Billing Codes</Accent> We Bill Every Day, Updated for the New 2027 Codes
+              Every <Accent>Speech Therapy CPT Code</Accent> We Bill, Updated for 2027
             </>
           }
-          // One line on desktop (1280px and up), centred even though it is wider than the intro box; it wraps normally on smaller screens
-          intro={
-            <span className="xl:relative xl:left-1/2 xl:inline-block xl:-translate-x-1/2 xl:whitespace-nowrap">
-              Prime Therapy Billing bills the full SLP code set, including the timed treatment codes that replace 92507 on January 1, 2027.
-            </span>
-          }
+          intro="Prime Therapy Billing codes the full SLP set, from evaluation and dysphagia to AAC and caregiver training. The timed treatment codes that replace 92507 on January 1, 2027 are already loaded, so your claims carry the right code on the right date."
         />
 
         {/* Laptops and up: one table. Below 1024px each category becomes its own card (category strip on top, then
@@ -92,9 +89,9 @@ export default function CptCodes() {
           <table className="block lg:table w-full lg:min-w-[820px] border-collapse text-left">
             <thead className="hidden lg:table-header-group">
               <tr>
-                <th scope="col" className="font-heading bg-[#591e60] px-5 py-3 text-[17px] font-bold text-white w-[20%]">Code</th>
-                <th scope="col" className="font-heading bg-[#591e60] px-5 py-3 text-[17px] font-bold text-white w-[45%]">Covers</th>
-                <th scope="col" className="font-heading bg-[#d95959] px-5 py-3 text-[17px] font-bold text-white w-[35%]">Bills</th>
+                <th scope="col" className="font-heading bg-[#591e60] px-5 py-3 text-[17px] font-bold text-white w-[20%]">CPT / HCPCS Code</th>
+                <th scope="col" className="font-heading bg-[#591e60] px-5 py-3 text-[17px] font-bold text-white w-[45%]">Service Description</th>
+                <th scope="col" className="font-heading bg-[#d95959] px-5 py-3 text-[17px] font-bold text-white w-[35%]">How It Bills</th>
               </tr>
             </thead>
             {GROUPS.map((group) => (
@@ -121,7 +118,7 @@ export default function CptCodes() {
                     <td className="block p-0 lg:table-cell lg:px-5 lg:py-4 align-top text-[16px] lg:text-[15px] leading-[1.5] text-[#333333]">{row.covers}</td>
                     {/* On cards the Bills line gets its own label and a box tinted with its category colour; in the table it sits on white */}
                     <td
-                      className="mt-2 block rounded-lg bg-(--bills-tint) px-3 py-2 sm:mt-0 lg:table-cell lg:rounded-none lg:bg-white lg:px-5 lg:py-4 align-top text-[15px] font-bold leading-[1.5] text-[#591e60] before:block before:font-heading before:text-[11px] before:font-bold before:uppercase before:tracking-wider before:text-[#d95959] before:content-['Bills'] lg:before:content-none"
+                      className="mt-2 block rounded-lg bg-(--bills-tint) px-3 py-2 sm:mt-0 lg:table-cell lg:rounded-none lg:bg-white lg:px-5 lg:py-4 align-top text-[15px] font-normal leading-[1.5] text-[lab(27.1134_-0.956401_-12.3224)] before:block before:font-heading before:text-[11px] before:font-bold before:uppercase before:tracking-wider before:text-[#d95959] before:content-['Bills'] lg:before:content-none"
                       style={{ "--bills-tint": `${group.color}1a` } as React.CSSProperties}
                     >
                       {row.bills}
@@ -133,6 +130,7 @@ export default function CptCodes() {
           </table>
         </div>
 
+        {SLP_CPT_GUIDE_READY && (
         <p className="mt-10 text-center text-[16px] md:text-[18px] leading-[1.6] text-[#591e60]">
           Need the rules behind each code? See our{" "}
           <Link href={SLP_CPT_GUIDE_URL} className="font-semibold text-[#d95959] underline underline-offset-4 decoration-[#d95959]/60 transition-colors hover:text-[#591e60] hover:decoration-[#591e60]/60">
@@ -140,6 +138,7 @@ export default function CptCodes() {
           </Link>
           .
         </p>
+        )}
       </div>
     </section>
   );

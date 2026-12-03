@@ -3,12 +3,18 @@
 import { useState } from "react";
 import CardIcon from "@/components/about-us/CardIcon";
 import { SECTION_PADDING, SectionHeader, Accent } from "@/components/services/occupational-therapy/ui";
+import { BILLING_TIERS, formatPct, formatUsd } from "@/config/pricing";
+
+// Private practice example: at this monthly collection the Starter percentage falls under its minimum (config/pricing.ts)
+const [STARTER] = BILLING_TIERS;
+const SMALL_MONTH = 10_000;
+const SMALL_MONTH_PCT_FEE = formatUsd(Math.round((SMALL_MONTH * STARTER.ratePct) / 100));
 
 // Card icons: public/cards imgs/Speech Therapy Billing/Who We Serve/<card title>.webp (see PracticeCard)
 const CARDS = [
   {
     title: "SLP Private Practices",
-    text: "If you treat all day and bill at night, hand the billing to us. Practices collecting under $10,000 a month pay a flat $399, so your smallest months don't carry percentage fees.",
+    text: `If you treat all day and bill at night, Prime Therapy Billing can take the billing off your plate. At ${formatUsd(SMALL_MONTH)} in monthly collections, ${formatPct(STARTER.ratePct)} would come to ${SMALL_MONTH_PCT_FEE}, so the ${formatUsd(STARTER.monthlyMinimum)} monthly minimum applies.`,
   },
   {
     title: "Group SLP Practices",
@@ -16,11 +22,11 @@ const CARDS = [
   },
   {
     title: "Pediatric Speech and Feeding Clinics",
-    text: "Pediatric speech therapy draws a denial adult claims seldom get: the payer calls it educational. We appeal those denials with medical necessity evidence and bill Medicaid under EPSDT, which covers medically necessary therapy for children under 21.",
+    text: "Pediatric speech therapy draws a denial adult claims seldom get: the payer calls it educational. Those denials get appealed with medical necessity evidence, and Medicaid gets billed under EPSDT, which covers medically necessary therapy for children under 21.",
   },
   {
     title: "Adult Neuro Rehab Practices",
-    text: "Stroke, brain injury, Parkinson's, and head and neck cancer caseloads run on Medicare and Medicare Advantage rules. We code post-stroke aphasia and dysphagia with the sequela codes payers expect and request authorizations before the first session.",
+    text: "Stroke, brain injury, Parkinson's, and head and neck cancer caseloads run on Medicare and Medicare Advantage rules. Post-stroke aphasia and dysphagia get coded with the sequela codes payers expect, and authorizations get requested before the first session.",
   },
   {
     title: "Teletherapy Practices",
@@ -28,28 +34,29 @@ const CARDS = [
   },
   {
     title: "School-Based SLP Services",
-    text: "A school Medicaid claim needs a match to the student's IEP and signed parental consent before it pays. We check both before submission and track your state's filing window.",
+    text: "A school Medicaid claim needs a match to the student's IEP and signed parental consent before it pays. Both get checked before submission, and your state's filing window stays tracked.",
   },
   {
     title: "Multi-Discipline Rehab Clinics",
-    text: "PT and SLP share one Medicare KX threshold for the same patient, while OT has its own. We track the combined total across disciplines, so KX lands on the right lines and your SLP claims keep the GN modifier.",
+    text: "PT and SLP share one Medicare KX threshold for the same patient, while OT has its own. The combined total gets tracked across disciplines, so KX lands on the right lines and your SLP claims keep the GN modifier.",
   },
 ];
 
 type Card = (typeof CARDS)[number];
 
-// One practice card: a light lilac card with a coloured frame (purple or coral) inside its outline, running along
-// the bottom and up the lower sides; the frame's top edge slants, so the left side starts a little higher. Front: icon beside the title, soft circles, "Read More..." and an arrow button.
+// One practice card: a white card with a coloured frame (purple or coral) inside its outline, running along
+// the bottom and up the lower sides; the frame's top edge slants, so the left side starts a little higher. Front: icon above the title (both centred) and an arrow button.
 // On hover (desktop) a circle grows from the top right corner and fills the card in the tray colour, the front
 // fades away and the title and description show in white. Phones and tablets show the description all the time.
 function PracticeCard({ card, coral, className, iconSize = "lg:h-28 lg:w-28", wide = false }: { card: Card; coral: boolean; className: string; iconSize?: string; wide?: boolean }) {
   const tone = coral ? "#d95959" : "#591e60";
-  // Screens with a mouse: hovering the arrow circle flips the card to its description side; leaving the card flips it back
+  // Screens with a mouse: hovering anywhere on the card flips it to its description side; leaving the card flips it back
   const [open, setOpen] = useState(false);
   return (
     <li className={`relative flex flex-col w-full ${wide ? "" : "sm:w-[calc((100%-24px)/2)]"} ${className}`}>
-      {/* Leaving the card flips it back to the front */}
-      <div onMouseLeave={() => setOpen(false)} className="relative flex flex-1 min-h-[280px] flex-col overflow-hidden rounded-[12px] bg-[#f3ebf3] p-6 shadow-[0_10px_24px_-14px_rgba(89,30,96,0.45)] lg:min-h-0">
+      {/* Entering the card flips it to the description; leaving it flips it back to the front. Bottom corners match
+          the coloured frame's 24px rounding, so the soft circles and the fill can't peek out past the frame */}
+      <div onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} className="relative flex flex-1 min-h-[280px] flex-col overflow-hidden rounded-t-[12px] rounded-b-[24px] bg-white p-6 shadow-[0_18px_36px_-10px_rgba(52,18,61,0.55)] lg:min-h-0">
         {/* Fill that grows over the card when it flips to its description side */}
         <span
           aria-hidden="true"
@@ -59,30 +66,15 @@ function PracticeCard({ card, coral, className, iconSize = "lg:h-28 lg:w-28", wi
 
         {/* Front */}
         <div className={`@container relative z-10 flex flex-1 flex-col transition-opacity duration-300 ${open ? "mouse:opacity-0" : ""}`}>
-          <div className="flex flex-col items-start gap-3 @[210px]:flex-row @[210px]:items-center @[210px]:gap-4">
+          <div className="flex flex-col items-center gap-3 text-center">
             <CardIcon src={`/cards%20imgs/Speech%20Therapy%20Billing/Who%20We%20Serve/${encodeURIComponent(card.title)}.webp`} alt={card.title} className={`h-24 w-24 shrink-0 drop-shadow-[0_6px_8px_rgba(89,30,96,0.3)] ${iconSize}`} />
-            <h3 className="min-w-0 hyphens-auto font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">{card.title}</h3>
+            <h3 className="min-w-0 hyphens-auto text-balance font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">{card.title}</h3>
           </div>
 
           {/* Phones, tablets and other touch screens: the description is always shown */}
           <p className="mt-4 text-[16px] leading-[1.6] text-[#333333] mouse:hidden">{card.text}</p>
 
-          {/* Soft circles */}
-          <span aria-hidden="true" className={`pointer-events-none absolute -bottom-24 -left-16 hidden h-52 w-52 rounded-full mouse:block ${coral ? "bg-[#591e60]/15" : "bg-[#d95959]/25"}`} />
-          <span aria-hidden="true" className={`pointer-events-none absolute bottom-6 left-[34%] hidden h-14 w-14 rounded-full mouse:block ${coral ? "bg-[#591e60]/15" : "bg-[#d95959]/25"}`} />
-          <span aria-hidden="true" className={`pointer-events-none absolute bottom-[76px] right-2 hidden h-9 w-9 rounded-full mouse:block ${coral ? "bg-[#591e60]/20" : "bg-[#d95959]/30"}`} />
-          <span aria-hidden="true" className={`pointer-events-none absolute bottom-[60px] right-6 hidden h-4 w-4 rounded-full mouse:block ${coral ? "bg-[#591e60]/20" : "bg-[#d95959]/30"}`} />
-
-          <div className="relative mt-auto hidden items-end justify-between pt-6 mouse:flex">
-            {/* Clicking "Read More..." also flips the card to its description */}
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-expanded={open}
-              className="no-btn-effect cursor-pointer text-[14px] font-medium text-[#591e60]"
-            >
-              Read More...
-            </button>
+          <div className="relative mt-auto hidden items-end justify-end pt-6 mouse:flex">
             {/* Keeps the arrow's space; the arrow itself sits above both sides (below) */}
             <span aria-hidden="true" className="h-11 w-11" />
           </div>

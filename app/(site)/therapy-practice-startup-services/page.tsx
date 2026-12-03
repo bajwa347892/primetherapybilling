@@ -14,21 +14,22 @@ import MobileStickyBar from "@/components/services/practice-startup/MobileSticky
 import { CTA_LABEL } from "@/components/services/practice-startup/constants";
 import { BoxedCtaBanner } from "@/components/services/occupational-therapy/ui";
 import { PageSchema, absoluteUrl, pageMetadata, serviceSchema } from "@/libs/seo";
+import { CREDENTIALING, formatUsd } from "@/config/pricing";
 
 const PAGE = {
   title: "Therapy Practice Startup Services for Therapists | Prime",
   description:
-    "Hassle-free therapy practice startup services for PT, OT, SLP, ABA, and mental health: entity, NPI, CAQH, credentialing from $99, and billing setup.",
+    `Hassle-free therapy practice startup services for PT, OT, SLP, ABA, and mental health: entity, NPI, CAQH, credentialing from ${formatUsd(CREDENTIALING.commercial)}, and billing setup.`,
   path: "/therapy-practice-startup-services",
 };
 
 const OG = {
   title: "Hassle-Free Therapy Practice Startup Services",
-  description: "From entity setup to your first insurance claim. Credentialing from $99 per application, with no billing setup fee.",
+  description: `From entity setup to your first insurance claim. Credentialing from ${formatUsd(CREDENTIALING.commercial)} per application, with no billing setup fee.`,
 };
 
 // Update when the page content changes (WebPage dateModified)
-const DATE_MODIFIED = "2026-11-19";
+const DATE_MODIFIED = "2026-12-03";
 
 const baseMetadata = pageMetadata(PAGE);
 
@@ -51,16 +52,16 @@ const SERVICE_SCHEMA = {
     {
       "@type": "Offer",
       name: "Commercial payer credentialing application",
-      price: "99",
+      price: String(CREDENTIALING.commercial),
       priceCurrency: "USD",
-      priceSpecification: { "@type": "UnitPriceSpecification", price: "99", priceCurrency: "USD", unitText: "per commercial payer application" },
+      priceSpecification: { "@type": "UnitPriceSpecification", price: String(CREDENTIALING.commercial), priceCurrency: "USD", unitText: "per commercial payer application" },
     },
     {
       "@type": "Offer",
       name: "Government payer enrollment application",
-      price: "150",
+      price: String(CREDENTIALING.government),
       priceCurrency: "USD",
-      priceSpecification: { "@type": "UnitPriceSpecification", price: "150", priceCurrency: "USD", unitText: "per government payer application" },
+      priceSpecification: { "@type": "UnitPriceSpecification", price: String(CREDENTIALING.government), priceCurrency: "USD", unitText: "per government payer application" },
     },
   ],
 };
@@ -109,15 +110,14 @@ export default function TherapyPracticeStartupServicesPage() {
       {/* SECTION 3: SERVICES, then its CTA banner */}
       <Services />
       <BoxedCtaBanner call highlight="these nine steps"
-        soft
         statement="Tell us your license and target payers, "
         accent="and we'll map which of these nine steps your launch needs first."
         button={CTA_LABEL}
       />
 
-      {/* SECTION 4: PROCESS, then its CTA banner (both white, so the section's own bottom padding is the gap) */}
+      {/* SECTION 4: PROCESS, then its CTA banner (both light, so the section's own bottom padding is the gap) */}
       <Process />
-      <BoxedCtaBanner call highlight="the filing order" statement="Tell us your opening date, " accent="and we'll build the filing order around it." button={CTA_LABEL} />
+      <BoxedCtaBanner call highlight="the filing order" soft statement="Tell us your opening date, " accent="and we'll build the filing order around it." button={CTA_LABEL} />
 
       {/* SECTION 5: CREDENTIALING PRICING */}
       <Pricing />

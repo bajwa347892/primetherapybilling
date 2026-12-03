@@ -18,7 +18,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     title: "Denial Triage",
     image: "/cards%20imgs/denial-management/services%20cards/Denial%20Triage.webp",
     description:
-      "We read both codes on every denial in your electronic remittance (ERA). The CARC names the problem, and the RARC often tells us which field or document the payer wants.",
+      "Our team reads both codes on every denial in your electronic remittance (ERA). The CARC names the problem, and the RARC often tells us which field or document the payer wants.",
   },
   {
     title: "Coding Denials",
@@ -56,7 +56,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     title: "Medicare Therapy Denials",
     image: "/cards%20imgs/denial-management/services%20cards/Medicare%20Therapy%20Denials.webp",
     description:
-      "We handle KX threshold denials, 8-minute rule unit reductions, uncertified plans of care, and Medicare Advantage denials. Original Medicare allows 120 days to request a redetermination, and we file inside that window.",
+      "Our team handles KX threshold denials, 8-minute rule unit reductions, uncertified plans of care, and Medicare Advantage denials. Original Medicare allows 120 days to request a redetermination, and we file inside that window.",
   },
   {
     title: "ABA and Mental Health Denials",
@@ -86,7 +86,7 @@ export default function Services() {
               What Our <Accent>Denial Management Services</Accent> Cover for Therapists
             </>
           }
-          intro="Prime Therapy Billing matches each denied therapy claim to the fix it needs, because the wrong response can burn the appeal window. Our coding denial management services handle line-level errors, and appeals go out with the records each payer's criteria call for."
+          intro="Prime Therapy Billing matches each denied therapy claim to the fix it needs. A coding error gets a corrected claim, or a reopening for Medicare. A medical necessity denial needs an appeal built on the notes, since resubmitting it only draws a duplicate denial while the appeal clock runs."
         />
 
         <HoverRevealCards

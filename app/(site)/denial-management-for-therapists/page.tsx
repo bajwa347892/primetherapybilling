@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CtaStat } from "@/components/FinalCtaCard";
 import Hero from "@/components/services/denial-management/Hero";
 import TrustStrip from "@/components/services/denial-management/TrustStrip";
 import Services from "@/components/services/denial-management/Services";
@@ -12,21 +13,21 @@ import MobileStickyBar from "@/components/services/denial-management/MobileStick
 import { CTA_LABEL } from "@/components/services/denial-management/constants";
 import { BoxedCtaBanner } from "@/components/services/occupational-therapy/ui";
 import { PageSchema, absoluteUrl, pageMetadata, serviceSchema } from "@/libs/seo";
+import { STANDALONE } from "@/config/pricing";
 
 const PAGE = {
-  title: "Denial Management Services for Therapists | Prime Therapy Billing",
-  description:
-    "Specialized denial management services for therapists in PT, OT, SLP, ABA, and mental health, handled by therapy billing experts. Get a free denial audit.",
+  title: "Results-Based Denial Management Services for Therapists",
+  description: `Expert therapy denial management at ${STANDALONE.denialManagementPctOfRecovered}% of recovered payments, contract-free. PT, OT, SLP, ABA, and mental health denials worked by appeal deadline.`,
   path: "/denial-management-for-therapists",
 };
 
 const OG = {
-  title: "Denial Management Services for Therapists | Prime Therapy Billing",
+  title: "Results-Based Denial Management Services for Therapists",
   description: "Therapy billing experts handling denial management for PT, OT, SLP, ABA, and mental health practices.",
 };
 
 // Update when the page content changes (WebPage dateModified)
-const DATE_MODIFIED = "2026-11-17";
+const DATE_MODIFIED = "2026-12-02";
 
 const baseMetadata = pageMetadata(PAGE);
 
@@ -56,6 +57,14 @@ export const metadata: Metadata = {
   openGraph: { ...baseMetadata.openGraph, ...OG },
   twitter: { ...baseMetadata.twitter, ...OG },
 };
+
+// Closing CTA stats (same text as the correct-content site)
+const CLOSING_STATS: CtaStat[] = [
+  { value: "Therapy Only", label: "Denials across 5 disciplines", icon: "/icons/cta/therapy-practices.webp" },
+  { value: "80.7%", label: "Of appealed MA auth denials overturned", icon: "/icons/cta/first-pass-rate.webp" },
+  { value: "120 Days", label: "Medicare appeal window", icon: "/icons/cta/days-to-first-claim.webp" },
+  { value: "HIPAA", label: "BAA signed before any remittance", icon: "/icons/cta/hipaa-baa.webp" },
+];
 
 export default function DenialManagementForTherapistsPage() {
   return (
@@ -91,29 +100,23 @@ export default function DenialManagementForTherapistsPage() {
 
       {/* SECTION 3: SERVICES, then its CTA banner */}
       <Services />
-      <BoxedCtaBanner highlight="which we&apos;d appeal"
+      <BoxedCtaBanner
         soft
-        statement="Tell us your top denial codes, "
-        accent="and we'll show you which ones we'd correct and which we'd appeal."
-        button={CTA_LABEL}
+        statement="Find out which of your open denials need a corrected claim and which need a formal appeal."
+        button="Sort My Open Denials"
       />
 
-      {/* SECTION 4: PROCESS, then its CTA banner (white band, so it doesn't merge with the purple section) */}
+      {/* SECTION 4: PROCESS */}
       <DenialProcess />
-      <div className="pt-[60px] bg-white" />
-      <BoxedCtaBanner highlight="work through them"
-        statement="Tell us roughly how many denials you have open right now, "
-        accent="and we'll show you how we'd work through them."
-        button={CTA_LABEL}
-      />
 
       {/* SECTION 5: DENIALS BY DISCIPLINE, then its CTA banner */}
       <DisciplineDenials />
-      <BoxedCtaBanner highlight="likely writing off"
+      <BoxedCtaBanner
         soft
-        statement="Tell us which disciplines you bill, "
-        accent="and we'll show you which of these denials you're likely writing off."
-        button={CTA_LABEL}
+        eyebrow="Mixed Caseloads"
+        highlight="its own payer rules"
+        statement="Billing two or more therapy disciplines? We check each one's denials against its own payer rules."
+        button="Check My Discipline Denials"
       />
 
       {/* SECTION 6: PREVENTION AND MONTHLY REPORT */}
@@ -135,13 +138,14 @@ export default function DenialManagementForTherapistsPage() {
       <FAQ />
 
       {/* CLOSING CTA (the shared final CTA used on the other service pages) */}
-      <AboutUsFinalCTA
+      <AboutUsFinalCTA stats={CLOSING_STATS} illustration="man"
+        leftCtaLabel="Get My Free Denial Audit"
         variant="about"
         eyebrow="Next Step"
         headingBefore="Send Us Your Denials "
         headingAccent="Before the Window Closes"
         headingAfter=""
-        description="Start with a free therapy denial audit, and we'll show you which open denials can still be worked. Our denial management services come with no setup fee and no long-term contract."
+        description="The free therapy denial audit lists your open denials by deadline, so the ones closest to expiring get worked first. Once a payer's appeal window closes, that money is usually gone for good."
       />
 
       {/* Phones: call / form bar fixed to the bottom of the screen */}

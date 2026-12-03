@@ -7,11 +7,12 @@ import Switching from "@/components/group-practices/Switching";
 import FAQ from "@/components/group-practices/FAQ";
 import ClosingCTA from "@/components/group-practices/ClosingCTA";
 import { PageSchema, pageMetadata, serviceSchema } from "@/libs/seo";
+import { BILLING_RATE_MIN, formatPct } from "@/config/pricing";
 
 const PAGE = {
   title: "Group Practice Billing Services for Therapy Groups | Prime",
   description:
-    "Group practice billing and credentialing for PT, OT, SLP, ABA, and mental health groups. 98.7% clean claims, one rate for every office, from 2.99%.",
+    `Group practice billing and credentialing for PT, OT, SLP, ABA, and mental health groups. 98.7% clean claims, one rate for every office, from ${formatPct(BILLING_RATE_MIN)}.`,
   path: "/group-practices",
 };
 

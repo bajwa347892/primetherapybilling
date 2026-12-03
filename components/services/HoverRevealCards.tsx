@@ -85,7 +85,7 @@ function Card({ card, image, radius, alwaysOpen = false }: { card: HoverRevealCa
 
           {/* Closed: title in the bottom-left corner */}
           {!alwaysOpen && (
-            <h3 className="absolute bottom-0 left-0 right-0 hyphens-auto pb-6 pl-6 pr-6 text-left font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-white text-balance whitespace-pre-line transition-all duration-300 mouse:group-hover/card:translate-y-2 mouse:group-hover/card:opacity-0 group-focus-within/card:translate-y-2 group-focus-within/card:opacity-0">
+            <h3 className="absolute bottom-0 left-0 right-0 hyphens-auto pb-6 pl-6 pr-6 text-left font-heading text-[clamp(19px,6vw,22px)] font-extrabold leading-[1.25] tracking-tight text-white text-balance whitespace-pre-line transition-all duration-300 mouse:group-hover/card:translate-y-2 mouse:group-hover/card:opacity-0 group-focus-within/card:translate-y-2 group-focus-within/card:opacity-0">
               {card.title}
             </h3>
           )}

@@ -2,6 +2,9 @@
 
 import FaqAccordion from "@/components/FaqAccordion";
 import { FaqSchema } from "@/libs/seo";
+import { BILLING_TIERS, formatPct, formatUsd } from "@/config/pricing";
+
+const [STARTER, GROWTH, SCALE] = BILLING_TIERS;
 
 const faqItems = [
   {
@@ -28,9 +31,10 @@ const faqItems = [
     question: "How Much Does Outsourced Psychology Billing Cost?",
     answer: (
       <>
-        Prime charges $399 a month for practices collecting under $10,000, then 3.99% up to $50,000, 3.49% up to $150,000, and
-        2.99% above $150,000. There&apos;s no setup fee or long-term contract, and percentage tiers apply only to money your practice
-        collects.
+        Prime charges a percentage of what your practice collects: {formatPct(STARTER.ratePct)} under {formatUsd(STARTER.maxCollections)} a
+        month, {formatPct(GROWTH.ratePct)} up to {formatUsd(GROWTH.maxCollections)}, and {formatPct(SCALE.ratePct)} above that. Below{" "}
+        {formatUsd(STARTER.maxCollections)}, a {formatUsd(STARTER.monthlyMinimum)} monthly minimum applies. There&apos;s no setup fee or
+        long-term contract.
       </>
     ),
   },
@@ -38,8 +42,8 @@ const faqItems = [
     question: "How Soon Can Prime Start Billing for My Practice?",
     answer: (
       <>
-        Clean claims go out within 5 to 7 business days of completed onboarding. Onboarding covers a signed BAA, EHR access, and a
-        review of each psychologist&apos;s enrollment and open testing authorizations, with your account manager handling every step
+        Claims start going out once onboarding is complete, on a start date you pick. Onboarding covers a signed BAA, EHR access, and
+        a review of each psychologist&apos;s enrollment and open testing authorizations, with your account manager handling every step
         of it.
       </>
     ),

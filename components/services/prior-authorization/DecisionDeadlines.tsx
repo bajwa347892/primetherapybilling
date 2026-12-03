@@ -14,13 +14,13 @@ const LINK_CLASS = "font-semibold text-[#591e60] underline underline-offset-2 ho
 // card (thick purple band along its top edge) holding the two paragraphs on the right. Stacked on phones and tablets, card first.
 export default function DecisionDeadlines() {
   return (
-    <section className={`font-body w-full bg-white ${SECTION_PADDING} overflow-hidden`}>
+    <section className={`font-body w-full bg-[#fbf6fa] ${SECTION_PADDING} overflow-hidden`}>
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
-          eyebrow="2026 Rules"
+          eyebrow="2027 Rules"
           heading={
             <>
-              Every Request Timed Against Its <Accent>Plan&apos;s 2026 Deadline</Accent>
+              Every Request Timed Against Its <Accent>Plan&apos;s 2027 Deadline</Accent>
             </>
           }
         />
@@ -30,7 +30,9 @@ export default function DecisionDeadlines() {
             <SectionImage src={SECTION_IMAGE} shape="aspect-[6/5]" fit="contain" />
           </div>
 
-          <div className="order-1 rounded-[12px] border-t-[10px] border-[#591e60] bg-[#f3eef5] px-8 py-10 shadow-[0_10px_24px_rgba(50,15,60,0.12)] sm:px-12 lg:order-2">
+          {/* Thin border and a tight shadow keep the card's edges sharp; the purple band is its own strip so its ends stay square */}
+          <div className="relative order-1 overflow-hidden rounded-[12px] border-2 border-[#591e60] bg-white px-8 pt-[50px] pb-10 shadow-[0_6px_14px_rgba(50,15,60,0.10)] sm:px-12 lg:order-2">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[10px] bg-[#591e60]" />
             <p className="text-[16px] leading-[1.6]" style={TEXT_COLOR}>
               Each request we file gets logged with its submission date and the plan&apos;s due date. Under{" "}
               <SourceLink href={CMS_0057F_URL} className={LINK_CLASS}>

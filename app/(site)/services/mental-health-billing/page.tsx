@@ -1,4 +1,5 @@
 import Hero from "@/components/services/mental-health-billing/Hero";
+import type { CtaStat } from "@/components/FinalCtaCard";
 import Stats from "@/components/services/mental-health-billing/Stats";
 import Services from "@/components/services/mental-health-billing/Services";
 import WhyPrime from "@/components/services/mental-health-billing/WhyPrime";
@@ -27,6 +28,14 @@ export const metadata = pageMetadata(PAGE);
 // ============================================================================
 // MAIN PAGE COMPONENT
 // ============================================================================
+// Closing CTA stats (same text as the correct-content site)
+const CLOSING_STATS: CtaStat[] = [
+  { value: "Carve-Outs", label: "Claims sent to the company that pays", icon: "/icons/cta/therapy-practices.webp" },
+  { value: "POS 10", label: "Medicare home sessions at the higher rate", icon: "/icons/cta/days-to-first-claim.webp" },
+  { value: "Parity Appeals", label: "When therapy gets a stricter standard", icon: "/icons/cta/first-pass-rate.webp" },
+  { value: "Notes Private", label: "Payers get progress notes only", icon: "/icons/cta/hipaa-baa.webp" },
+];
+
 export default function PtHeroAndServices() {
   return (
     <div className="therapy-fonts">
@@ -113,8 +122,8 @@ export default function PtHeroAndServices() {
       {/* =========================================================================
           SECTION 11: FINAL CTA (the homepage's quote banner, with this page's copy)
           ========================================================================= */}
-      <FinalCTA
-        eyebrow="Next Step"
+      <FinalCTA stats={CLOSING_STATS}
+        eyebrow="Your Practice Rate"
         heading={
           <>
             Hand Off the Claims and <span className="text-[#d95959]">Keep Your Sessions Clinical</span>

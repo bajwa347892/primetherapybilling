@@ -4,6 +4,7 @@ import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
 import { FaqSchema } from "@/libs/seo";
 import { BEFORE_APPROVAL_ID } from "./constants";
+import { CREDENTIALING, formatUsd } from "@/config/pricing";
 
 const LINK_CLASS = "font-semibold underline underline-offset-2 hover:text-[#f2b1b1]";
 
@@ -55,9 +56,10 @@ const faqItems = [
     question: "How much do Prime's therapy practice startup services cost?",
     answer: (
       <>
-        Credentialing is $99 per commercial payer application and $150 per government payer application, quoted in your launch
-        plan before anything is filed. For example, a solo therapist joining Medicare, Medicaid, and four commercial plans would
-        pay $696 in credentialing fees. Billing setup carries no extra fee. Ongoing billing rates are on the{" "}
+        Credentialing is {formatUsd(CREDENTIALING.commercial)} per commercial payer application and{" "}
+        {formatUsd(CREDENTIALING.government)} per government payer application, quoted in your launch plan before anything is filed.
+        For example, a solo therapist joining Medicare, Medicaid, and four commercial plans would pay{" "}
+        {formatUsd(2 * CREDENTIALING.government + 4 * CREDENTIALING.commercial)} in credentialing fees. Billing setup carries no extra fee. Ongoing billing rates are on the{" "}
         <Link href="/pricing" className={LINK_CLASS}>
           pricing page →
         </Link>

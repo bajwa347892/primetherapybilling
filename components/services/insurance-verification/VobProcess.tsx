@@ -1,6 +1,7 @@
 import { SECTION_PADDING, SectionHeader, Accent } from "@/components/services/occupational-therapy/ui";
 import ZigzagSteps from "@/components/services/ZigzagSteps";
-import { ShieldCheck, type VobStep } from "./VobStepsPin";
+import type { VobStep } from "./VobStepsPin";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 // Paste a step's icon link into its `icon`; until then the shield-check mark shows
 const STEPS: VobStep[] = [
@@ -8,13 +9,13 @@ const STEPS: VobStep[] = [
     title: "Pull the Schedule",
     icon: "",
     description:
-      "We pull upcoming appointments from your EHR and collect insurance details for new patients at intake. We check each patient once per discipline, since PT, speech, and ABA can sit under different benefits.",
+      "Upcoming appointments come straight from your EHR, with insurance details collected for new patients at intake. Each patient gets checked once per discipline, since PT, speech, and ABA can sit under different benefits.",
   },
   {
     title: "Run the Electronic Check",
     icon: "",
     description:
-      "We send the electronic eligibility request (the 270) through a clearinghouse and read the payer's 271 reply for active coverage and plan-level cost-share.",
+      "The electronic eligibility request (the 270) goes through a clearinghouse, and the payer's 271 reply is read for active coverage and plan-level cost-share.",
   },
   {
     title: "Call for the Therapy Details",
@@ -30,13 +31,15 @@ const STEPS: VobStep[] = [
   },
 ];
 
+const DENIAL_ICONS = "/imgs/insurance-verification-for-therapists/how%20VOB%20works/";
+
 const DENIALS = [
-  { code: "CARC 27", title: "Coverage Ended", text: "We confirm active coverage on every date of service." },
-  { code: "CARC 31", title: "Patient Not Found", text: "We match the patient's name, birth date, and member ID to the payer's records." },
-  { code: "CARC 109 or 22", title: "Wrong Payer", text: "We confirm payer order, the current Medicaid plan, and any carve-out entity." },
-  { code: "CARC 197", title: "Missing Authorization", text: "We flag every auth trigger at intake." },
-  { code: "CARC 119", title: "Visit Limit Reached", text: "We track the visits left for each discipline." },
-  { code: "CARC 242", title: "Out of Network", text: "We confirm network status for each clinician." },
+  { code: "CARC 27", title: "Coverage Ended", icon: `${DENIAL_ICONS}Coverage%20Ended.png`, text: "Active coverage confirmed on every date of service." },
+  { code: "CARC 31", title: "Patient Not Found", icon: `${DENIAL_ICONS}Patient%20Not%20Found.png`, text: "Name, birth date, and member ID matched to the payer's records." },
+  { code: "CARC 109 or 22", title: "Wrong Payer", icon: `${DENIAL_ICONS}Wrong%20Payer.png`, text: "Payer order, the current Medicaid plan, and any carve-out entity confirmed." },
+  { code: "CARC 197", title: "Missing Authorization", icon: `${DENIAL_ICONS}Missing%20Authorization.png`, text: "Every auth trigger flagged at intake." },
+  { code: "CARC 119", title: "Visit Limit Reached", icon: `${DENIAL_ICONS}Visit%20Limit%20Reached.png`, text: "Visits left tracked for each discipline." },
+  { code: "CARC 242", title: "Out of Network", icon: `${DENIAL_ICONS}Out%20of%20Network.png`, text: "Network status confirmed for each clinician." },
 ];
 
 // SECTION 4: VOB PROCESS
@@ -47,8 +50,10 @@ const DENIALS = [
 export default function VobProcess() {
   return (
     <section
-      className={`font-body relative w-full ${SECTION_PADDING} overflow-clip text-white bg-[linear-gradient(115deg,#2d123c_0%,#3c1a47_35%,#4d1e5e_68%,#631f7f_100%)]`}
+      className={`font-body relative w-full ${SECTION_PADDING} overflow-clip text-white bg-[linear-gradient(115deg,#2d123c_0%,#3c1a47_35%,#4d1e5e_68%,#631f7f_100%)] isolate`}
     >
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       {/* Soft rings in the top-left and bottom-right corners */}
       <span
         aria-hidden="true"
@@ -97,7 +102,8 @@ export default function VobProcess() {
               </div>
               <div className="mt-3 flex flex-1 items-center justify-between gap-4">
                 <p className="text-[16px] leading-[1.6] text-[#333333]">{denial.text}</p>
-                <ShieldCheck className="h-10 w-10 shrink-0 text-[#591e60]" />
+                {/* Decorative: the card title names the same denial */}
+                <img src={denial.icon} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-12 w-12 shrink-0 object-contain" />
               </div>
             </li>
           ))}

@@ -23,31 +23,29 @@ function SourceLink({ href, children }: { href: string; children: ReactNode }) {
 // Each card's image link goes in `image`; until then the card shows a dashed placeholder
 const COLUMNS: { image: string; title: string; text: ReactNode }[] = [
   {
-    image: "",
+    image: "/imgs/insurance-verification-for-therapists/THE%20OUTSOURCE%20CASE/front%20desk.webp",
     title: "Your Front Desk Gets Its Hours Back",
     text: (
       <>
-        Forty patients seen weekly means about 173 visits a month. A monthly manual check per patient takes about 24 minutes
-        for specialty and behavioral providers, per <SourceLink href={CAQH_BRIEF_URL}>CAQH</SourceLink>, and an electronic
-        check per visit takes 4 to 5. That adds up to roughly 28 to 30 staff hours, by our illustrative estimate. Outsourcing
-        insurance verification moves those hours to our team.
+        Forty patients a week works out to roughly 28 to 30 staff hours a month on benefit checks. That estimate uses{" "}
+        <SourceLink href={CAQH_BRIEF_URL}>2023 CAQH Index</SourceLink> timings: about 24 minutes for a manual check by
+        specialty and behavioral providers, 4 to 5 minutes electronic. Outsourcing moves those hours to our team.
       </>
     ),
   },
   {
-    image: "",
+    image: "/imgs/insurance-verification-for-therapists/THE%20OUTSOURCE%20CASE/plan%20change.webp",
     title: "Every Plan Change Gets Re-Checked",
     text: "Payers can change visit limits, deductibles, auth rules, and covered services at each renewal, and employers can switch carriers mid-year. Last year's verification puts last year's rules on the claim, so we re-verify whenever a plan resets or changes.",
   },
   {
-    image: "",
+    image: "/imgs/insurance-verification-for-therapists/THE%20OUTSOURCE%20CASE/denails%20get%20intake.webp",
     title: "Avoidable Denials Get Caught at Intake",
     text: (
       <>
-        Registration and eligibility errors caused about 1 in 4 denials in a 2020{" "}
-        <SourceLink href={DENIALS_INDEX_URL}>national index</SourceLink> of 102 million hospital claims, which rated 86% of
-        denials potentially avoidable. Some can&apos;t be recovered, like a claim dated after coverage ended. Manual checks also
-        cost more: $14.32 against $2.37 electronic for behavioral providers (CAQH).
+        Registration and eligibility errors caused about 1 in 4 denials in Change Healthcare&apos;s{" "}
+        <SourceLink href={DENIALS_INDEX_URL}>2020 Revenue Cycle Denials Index</SourceLink>. That review of 102 million claims
+        rated 86% of denials potentially avoidable. Some never come back at all, like a claim dated after coverage ended.
       </>
     ),
   },
@@ -57,7 +55,7 @@ const COLUMNS: { image: string; title: string; text: ReactNode }[] = [
 // changes size between them:
 // - Resting look: image on top fading into a lilac gradient body, purple title and the text clipped to three lines.
 // - Open look (hovering the card on devices with a pointer, or tapping the card on touch screens): a deep purple
-//   gradient card, a shorter purple-tinted image fading into it, a coral title and the full text in white.
+//   gradient card with no image, a coral title and the full text in white.
 // The "Explore more" button sits in one fixed spot at the foot of the card in both looks and links to the
 // Contact Us page.
 // Images show a dashed placeholder until their link is filled in.
@@ -82,17 +80,18 @@ function ColumnCard({ image, title, text }: { image: string; title: string; text
         }`}
       >
         <div className="relative">
-          <SectionImage src={image} shape="aspect-[16/9]" className="rounded-none!" />
+          {/* 4:3 slot matches the images, so none of the picture gets cropped */}
+          <SectionImage src={image} shape="aspect-[4/3]" className="rounded-none!" />
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent to-[#ddcce3]"
           />
         </div>
-        {/* Bottom padding leaves room for the button (28px below it + 40px button + 24px above it) */}
-        <div aria-hidden="true" inert className="flex flex-1 flex-col px-7 pt-5 pb-[92px] text-left">
+        {/* Bottom padding leaves room for the button (16px below it + 40px button + 12px above it) */}
+        <div aria-hidden="true" inert className="flex flex-1 flex-col px-7 pt-3 pb-[68px] text-left">
           {/* Same title and text as the open look, so screen readers and keyboards only meet it once */}
           <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">{title}</h3>
-          <p className="mt-4 line-clamp-3 text-[16px] leading-[1.6] text-[#591e60]">{text}</p>
+          <p className="mt-2 line-clamp-3 text-[16px] leading-[1.6] text-[#591e60]">{text}</p>
         </div>
       </div>
 
@@ -102,21 +101,15 @@ function ColumnCard({ image, title, text }: { image: string; title: string; text
           open ? "opacity-100" : "opacity-0 group-hover:opacity-100"
         }`}
       >
-        <div className="relative">
-          <SectionImage src={image} shape="aspect-[3/1]" className="rounded-none!" />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#4d1e5e]/25 via-[#4d1e5e]/45 to-[#3d1a4a]"
-          />
-        </div>
-        <div className="flex flex-1 flex-col px-7 pt-5 pb-[92px] text-left">
+        {/* No image on this side: the picture hides completely on hover */}
+        <div className="flex flex-1 flex-col px-7 pt-7 pb-[68px] text-left">
           <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#d95959]">{title}</h3>
-          <p className="mt-4 text-[16px] leading-[1.6] text-white">{text}</p>
+          <p className="mt-2 text-[16px] leading-[1.6] text-white">{text}</p>
         </div>
       </div>
 
       {/* One button for both looks, fixed at the foot of the card */}
-      <div className="absolute inset-x-0 bottom-7 z-10 flex justify-center px-7">
+      <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center px-7">
         <Link href="/contact-us"
           className="btn-hover inline-flex min-h-[40px] w-full max-w-[200px] items-center justify-between gap-3 rounded-lg border-2 border-[#591e60] bg-white text-[#591e60] [--btn-hover-fill:#d95959]! [--btn-hover-ink:#ffffff]! px-4 text-[14px] font-medium shadow-sm transition-colors"
         >
@@ -144,10 +137,10 @@ export default function WhyOutsource() {
               Why <Accent>Therapists Outsource</Accent> Insurance Verification to Prime
             </>
           }
-          intro="Prime Therapy Billing is a therapy-only billing and credentialing company serving PT, OT, SLP, ABA, and mental health practices nationwide. Therapists and group practices outsource insurance verification services to us when benefit checks outgrow the front desk."
+          intro="Therapists and group practices outsource insurance verification services to Prime Therapy Billing when benefit checks outgrow the front desk. Our team runs the checks for PT, OT, SLP, ABA, and mental health patients, so your staff stops working the phone between sessions."
         />
 
-        <div className="mx-auto grid max-w-[420px] grid-cols-1 gap-6 lg:max-w-none lg:grid-cols-3">
+        <div className="mx-auto grid max-w-[360px] grid-cols-1 gap-6 lg:max-w-[1080px] lg:grid-cols-3">
           {COLUMNS.map((column) => (
             <div key={column.title} className="flex">
               <ColumnCard image={column.image} title={column.title} text={column.text} />

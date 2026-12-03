@@ -1,4 +1,6 @@
 import { PageSchema, pageMetadata } from "@/libs/seo";
+import type { CtaStat } from "@/components/FinalCtaCard";
+import { BILLING_TIERS } from "@/config/pricing";
 import { BILLING_RATE_MIN, CREDENTIALING, formatPct, formatUsd } from "@/config/pricing";
 import Hero from "@/components/home/Hero";
 import StatsBar from "@/components/home/StatsBar";
@@ -22,6 +24,14 @@ const PAGE = {
 };
 
 export const metadata = pageMetadata(PAGE);
+
+// Closing CTA stats (same text as the correct-content site)
+const CLOSING_STATS: CtaStat[] = [
+  { value: `${BILLING_TIERS.length} Tiers`, label: "Your rate drops as collections grow", icon: "/icons/cta/days-to-first-claim.webp" },
+  { value: "Your NPI", label: "Payer contracts stay with your practice", icon: "/icons/cta/therapy-practices.webp" },
+  { value: "Your Data", label: "Leaves with you, no export fee", icon: "/icons/cta/first-pass-rate.webp" },
+  { value: "BAA First", label: "Signed before anyone touches your system", icon: "/icons/cta/hipaa-baa.webp" },
+];
 
 export default function TherapyHero() {
   return (
@@ -108,7 +118,7 @@ export default function TherapyHero() {
       {/* =========================================================================
           SECTION 13: FINAL CTA
           ========================================================================= */}
-      <FinalCTA dark />
+      <FinalCTA stats={CLOSING_STATS} dark eyebrow="Priced by Collections" buttonLabel="Send Me My Written Rate" />
 
     </div>
   );

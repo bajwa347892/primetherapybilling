@@ -5,17 +5,17 @@ const PHASES = [
   {
     icon: "/cards%20imgs/Speech%20Therapy%20Billing/2027%20Code%20Change/Now%20to%20December%2031%2C%202026.webp",
     when: "Now to December 31, 2026",
-    text: "We check that your notes record treatment minutes and map each session type to its new code pair. We load the new codes into your charge templates and confirm each payer's fee schedule carries them.",
+    text: "Treatment minutes get verified in your notes, and each session type maps to its new code pair. Charge templates load the new codes, and each payer's fee schedule gets confirmed to carry them before January 1.",
   },
   {
     icon: "/cards%20imgs/Speech%20Therapy%20Billing/2027%20Code%20Change/January%201%2C%202027.webp",
     when: "January 1, 2027",
-    text: "Sessions from 2027 bill with the timed codes, while December 2026 sessions billed in January keep 92507. Eligible Medicare pediatric visits bill G0903 once per day.",
+    text: "Sessions on or after January 1 bill with the timed codes 92654 to 92663. December 2026 sessions billed in January keep 92507, since the code that applies follows the date of service. Eligible Medicare pediatric visits bill G0903, one unit per patient each day.",
   },
   {
     icon: "/cards%20imgs/Speech%20Therapy%20Billing/2027%20Code%20Change/January%20to%20March%202027.webp",
     when: "January to March 2027",
-    text: "We track payments on every new code by payer and appeal underpayments from fee schedules that lag. Your dedicated specialist reviews the results with you each month.",
+    text: "Payments on every new code get tracked by payer, and underpayments from fee schedules that lag get appealed. Your dedicated specialist reviews the results with you each month, so a payer paying 92654 at the old 92507 rate gets caught early.",
   },
 ];
 
@@ -65,8 +65,10 @@ function PhaseCard({ icon, when, text }: { icon: string; when: string; text: str
           <p className="flex-1 bg-[#f3ebf3] px-6 pt-6 pb-[60px] text-center text-[16px] leading-[1.6] text-[#333333]">{text}</p>
         </div>
       </div>
+      {/* Icon circle: 4px white border and no fill (inside its set size, so the circle and icon keep their size) with a
+          soft shadow so the white edge shows against the white section */}
       <span
-        className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full bg-white"
+        className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full border-4 border-white shadow-[0_4px_10px_rgba(89,30,96,0.18)]"
         style={{ width: BADGE, height: BADGE }}
       >
         {icon ? (
@@ -89,10 +91,10 @@ export default function CodeTransition() {
           eyebrow="2027 Code Change"
           heading={
             <>
-              Done-for-You <Accent>2027 SLP Code</Accent> Transition, Handled Before <Accent>January 1</Accent>
+              Your <Accent>2027 SLP Code</Accent> Transition, Done Before <Accent>January 1</Accent>
             </>
           }
-          intro="On January 1, 2027, CPT deletes 92507 and ten timed codes take its place. Prime Therapy Billing moves your practice over before the deadline, so your first January claims pay at the new rates."
+          intro="On January 1, 2027, CPT deletes 92507 and ten timed codes, 92654 to 92663, take its place. Prime Therapy Billing moves your practice over before the deadline, so your first January claims pay at the new rates."
         />
 
         {/* Three phases across from 1024px; one centred column below that (three across on a tablet left each

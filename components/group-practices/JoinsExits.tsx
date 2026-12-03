@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { CoralButton, Eyebrow, H2 } from "./shared";
+import Link from "next/link";
+import { Eyebrow, H2 } from "./shared";
+import CtaBanner, { CTA_BUTTON_CLASS } from "./CtaBanner";
 
 const iconProps = {
   width: 34,
@@ -103,7 +105,7 @@ const THEMES = [
 // SECTION 5: JOINS AND EXITS
 export default function JoinsExits() {
   return (
-    <section id="group-problems" className="font-body scroll-mt-[110px] w-full bg-white py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+    <section id="group-problems" className="font-body scroll-mt-[110px] w-full bg-white pt-[60px] pb-0 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
       <div className="max-w-[1320px] mx-auto flex flex-col items-center">
         <div className="mb-3 sm:mb-4">
           <Eyebrow onTint>Where groups lose money</Eyebrow>
@@ -154,44 +156,23 @@ export default function JoinsExits() {
           })}
         </div>
 
-        <p className="mt-10 text-center text-[18px] md:text-[20px] font-heading font-bold text-[#591e60] max-w-[900px]">
+        <p className="mt-[10px] text-center font-body text-[12px] italic text-[#591e60] tracking-tight font-normal max-w-[900px]">
           Plan the start and close the exit, and neither one turns into a write-off.
         </p>
 
-        {/* Same banner design as the home page pricing banner: corner circles, centred statement, button in place of the pills */}
-        <div className="mt-8 relative isolate w-full max-w-[1040px] mx-auto overflow-hidden bg-[#591e60] text-white rounded-[16px] px-8 md:px-14 py-10 md:py-[60px] shadow-lg flex flex-col items-center">
-          {[
-            "left-[-6px] top-[7%] h-[18px] w-[18px] bg-[#d95959] opacity-85",
-            "left-[16px] top-[30%] h-[10px] w-[10px] bg-[#c79bcc] opacity-80",
-            "left-[7px] top-[58%] h-[6px] w-[6px] bg-[#f5a5a5] opacity-90",
-            "left-[-3px] top-[84%] h-[15px] w-[15px] bg-[#c79bcc] opacity-75",
-            "right-[-6px] top-[9%] h-[18px] w-[18px] bg-[#d95959] opacity-85",
-            "right-[14px] top-[36%] h-[10px] w-[10px] bg-[#c79bcc] opacity-80",
-            "right-[6px] top-[64%] h-[6px] w-[6px] bg-[#f5a5a5] opacity-90",
-            "right-[-3px] top-[88%] h-[15px] w-[15px] bg-[#c79bcc] opacity-75",
-          ].map((dot) => (
-            <span key={dot} aria-hidden="true" className={`pointer-events-none absolute -translate-y-1/2 rounded-full md:hidden ${dot}`} />
-          ))}
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 96 192" className="pointer-events-none absolute inset-y-0 left-0 hidden h-full w-24 md:block">
-            <circle cx="14" cy="22" r="14" fill="#d95959" opacity=".85" />
-            <circle cx="54" cy="42" r="8" fill="#c79bcc" opacity=".8" />
-            <circle cx="24" cy="104" r="4" fill="#f5a5a5" opacity=".9" />
-            <circle cx="10" cy="169" r="11" fill="#c79bcc" opacity=".75" />
-          </svg>
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 96 192" className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-24 md:block">
-            <circle cx="82" cy="26" r="14" fill="#d95959" opacity=".85" />
-            <circle cx="44" cy="64" r="8" fill="#c79bcc" opacity=".8" />
-            <circle cx="72" cy="126" r="4" fill="#f5a5a5" opacity=".9" />
-            <circle cx="86" cy="171" r="11" fill="#c79bcc" opacity=".75" />
-          </svg>
-          <div className="relative z-10 flex flex-col items-center text-center min-w-0">
-            <p className="text-[20px] font-heading font-bold leading-[1.3] text-white mb-5 md:max-w-[820px]">
-              Have a new hire starting or a clinician leaving soon? Send us the date and your payer list, and{" "}
-              <span className="text-[#f5a5a5]">we&apos;ll map every filing before it&apos;s due.</span>
-            </p>
-            <CoralButton href="/contact-us">Talk to Our Credentialing Team</CoralButton>
-          </div>
-        </div>
+        {/* The site's mid-page CTA banner (thick corner arcs, white heading with coral words); same text and link as before */}
+        <CtaBanner
+          className="mt-8"
+          eyebrow=""
+          highlight="we'll map every filing before it's due."
+          button={
+            <Link href="/contact-us" className={CTA_BUTTON_CLASS}>
+              Talk to Our Credentialing Team
+            </Link>
+          }
+        >
+          Have a new hire starting or a clinician leaving soon? Send us the date and your payer list, and we&apos;ll map every filing before it&apos;s due.
+        </CtaBanner>
       </div>
     </section>
   );

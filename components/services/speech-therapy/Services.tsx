@@ -1,4 +1,5 @@
 import HoverRevealCards from "@/components/services/HoverRevealCards";
+import { BILLING_RATE_MIN, formatPct } from "@/config/pricing";
 import { SectionHeader, Accent } from "@/components/services/occupational-therapy/ui";
 
 type ServiceCard = {
@@ -17,7 +18,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "purple",
     offset: false,
     description:
-      "We confirm SLP visit limits and combined PT and SLP caps before the first visit, then request prior authorization for dysphagia and device evaluations, holding Medicare Advantage and Medicaid plans to the 7-day decision rule. You get a benefits summary before the first session.",
+      "SLP visit limits and combined PT and SLP caps are checked before the first visit. Prior authorization for dysphagia and device evaluations gets requested, and Medicare Advantage and Medicaid plans are held to their 7-day decision rule. You get a benefits summary before the first session.",
   },
   {
     title: "2027-Ready Coding",
@@ -25,7 +26,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "pink",
     offset: true,
     description:
-      "We code each session from your documentation and bill the units your minutes support, under the per-session rule through 2026 and the timed codes from January 1, 2027.",
+      "Each session gets coded from your documentation and billed for the units your minutes support, under the per-session rule through 2026 and the timed codes from January 1, 2027.",
   },
   {
     title: "Clean Claim Submission",
@@ -33,7 +34,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "purple",
     offset: false,
     description:
-      "Before a claim goes out, we check the SLP taxonomy code (235Z00000X), the GN modifier, the diagnosis pairing, and each payer's rules. Clean claims go out within one business day of documentation.",
+      "Before a claim goes out, the SLP taxonomy code (235Z00000X), the GN modifier, the diagnosis pairing and each payer's rules all get checked. Anything that fails gets fixed before the payer sees it.",
   },
   {
     title: "Medicare Billing",
@@ -41,7 +42,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "pink",
     offset: true,
     description:
-      "We track every plan of care certification and recertification and apply KX once combined PT and SLP charges pass the yearly Medicare threshold.",
+      "Every plan of care certification and recertification gets tracked, and KX goes on once combined PT and SLP charges pass the yearly Medicare threshold.",
   },
   {
     title: "Denial Management",
@@ -49,7 +50,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "pink",
     offset: false,
     description:
-      "We sort each SLP denial by cause before we appeal it: extra 92507 units, missing GN, diagnosis mismatches, or pediatric sessions called educational. We flag payments below your contract rate and appeal those. You get a monthly denial report by payer and code.",
+      "Each SLP denial gets sorted by cause before it's appealed: extra 92507 units, missing GN, diagnosis mismatches, or pediatric sessions called educational. Payments below your contract rate get flagged and appealed too. You get a monthly denial report by payer and code.",
   },
   {
     title: "Pediatric and Dysphagia Billing",
@@ -65,7 +66,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "pink",
     offset: false,
     description:
-      "We contact payers on unpaid claims by day 15 and work AR before timely filing closes. AAC (augmentative and alternative communication) cases run two tracks: device claims billed by the supplier to the DME MAC, evaluations through Part B.",
+      "Unpaid claims get followed up with the payer early, and AR gets worked before timely filing closes. AAC (augmentative and alternative communication) cases run two tracks: device claims billed by the supplier to the DME MAC, evaluations through Part B.",
   },
   {
     title: "Monthly Revenue Reports",
@@ -73,7 +74,7 @@ const SERVICE_CARDS: ServiceCard[] = [
     theme: "purple",
     offset: true,
     description:
-      "Each month you see collections by payer, denials by CPT code and modifier, AR aging, and units billed against documented minutes. Your dedicated specialist walks you through the report on a monthly call.",
+      "Each monthly report shows payments by payer, denials by code and modifier, AR aging, and how billed units compare with documented minutes. Your dedicated specialist reviews it with you on a monthly call.",
   },
 ];
 
@@ -90,7 +91,7 @@ export default function Services() {
               Expert <Accent>Speech Therapy Billing Services</Accent> Behind Every Paid SLP Claim
             </>
           }
-          intro="Prime Therapy Billing covers eight parts of your SLP revenue cycle, from the first benefits check to the monthly report. One rate from 2.99% of collections pays for all eight, with no setup fee and no minimum claim volume."
+          intro={`Prime Therapy Billing covers eight parts of your SLP revenue cycle, from verifying benefits before the first visit to the report at month's end. All eight come with every tier, starting at ${formatPct(BILLING_RATE_MIN)} of collections, and setup costs nothing.`}
         />
 
         <HoverRevealCards

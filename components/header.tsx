@@ -153,14 +153,6 @@ const BILLING_SERVICES = [
       "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
     ],
   },
-  {
-    href: "/services/claim-submission",
-    label: "Claim Submission",
-    desc: "Scrubbed claims out within one business day",
-    iconPaths: [
-      "M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5",
-    ],
-  },
 ];
 
 const SOCIAL_LINKS = [
@@ -188,14 +180,17 @@ const SOCIAL_LINKS = [
 
 // ─── Services mega menu layout ────────────────────────────────────────────────
 // Titled groups; each group lists services from BILLING_SERVICES by their page link.
-// Two columns: Therapy Billing and Credentialing stack in the first, Getting Paid lists its pages in the second
-const MEGA_MENU_COLUMNS: { title: string; hrefs: string[]; wide?: boolean }[][] = [
+// Two-column grid: Therapy Billing (left) and Credentialing (right) on the first row,
+// Getting Paid spans the second row and lists its pages two to a row
+const MEGA_MENU_COLUMNS: { title: string; hrefs: string[]; wide?: boolean; full?: boolean }[][] = [
   [
     { title: "Therapy Billing", hrefs: ["/services/medical-billing-therapists"] },
+  ],
+  [
     { title: "Credentialing", hrefs: ["/insurance-credentialing-for-therapists"] },
   ],
   [
-    { title: "Getting Paid", hrefs: ["/insurance-verification-for-therapists", "/therapy-prior-authorization", "/denial-management-for-therapists", "/therapy-accounts-receivable-management", "/services/claim-submission"] },
+    { title: "Getting Paid", full: true, hrefs: ["/insurance-verification-for-therapists", "/therapy-prior-authorization", "/denial-management-for-therapists", "/therapy-accounts-receivable-management"] },
   ],
 ];
 // Specialty billing pages: listed in the Specialties dropdown (and its mobile menu) instead of Services
@@ -215,12 +210,14 @@ const SPECIALTY_BILLING_PAGES = SPECIALTY_BILLING_HREFS.map((href) => BILLING_SE
 // The top-level item for the open page (or, for a dropdown, any page it lists) has coral text; the others keep the
 // purple text that turns coral on hover. The dropdown panels are unchanged.
 const SERVICES_MENU_HREFS = MEGA_MENU_COLUMNS.flat().flatMap((group) => group.hrefs);
-const WHO_WE_SERVE_HREFS = ["/group-practices", "/states"];
+// The States We Serve page is kept off the menus for now
+const WHO_WE_SERVE_HREFS = ["/group-practices"];
 const isOnPage = (pathname: string | null, hrefs: string[]) =>
   !!pathname && hrefs.some((href) => pathname === href || pathname.startsWith(`${href}/`));
+// Desktop nav items: description colour, coral on hover; the item for the open page stays #591e60
 const navItemClass = (active: boolean) =>
   `flex items-center h-full px-3 xl:px-4 text-sm font-semibold transition-colors ${
-    active ? "text-[#d95959]" : "text-[#591e60] hover:text-[#d95959]"
+    active ? "text-[#591e60]" : "text-[lab(27.1134_-0.956401_-12.3224)] hover:text-[#d95959]"
   }`;
 
 
@@ -240,7 +237,6 @@ const SERVICE_ICON_IMAGES: Record<string, string> = {
   "/insurance-credentialing-for-therapists": "/icons/header/webp/3%20-%20Insurance%20Credentialing%20Therapists.webp",
   "/mental-health-billing-services": "/icons/header/webp/4%20-%20Mental%20Health%20Billing.webp",
   "/physical-therapy-billing": "/icons/header/webp/5%20-%20Physical%20Therapy.webp",
-  "/services/claim-submission": "/icons/header/webp/6%20-%20Claim%20Submission.webp",
   "/psychology-billing-services": "/icons/Psychology%20Billing%20header%20icon.webp",
   "/occupational-therapy-billing-services": "/icons/Occupational%20Therapy%20Billing%20header%20icon.webp",
   "/speech-therapy-billing-services": "/icons/Speech%20Therapy%20Billing%20header%20icon.webp",
@@ -366,8 +362,12 @@ type MegaMenuData = {
   cta?: { href: string; label: string };
   // Set true to leave out the illustration at the foot of the purple panel
   hideImage?: boolean;
+  // Panel's own illustration (a half-length figure that stands on the panel's bottom edge); leave out for the default specialist
+  image?: string;
   // Set true to leave out the whole purple panel and show just the pages, in a small dropdown
   hidePanel?: boolean;
+  // Set true to lay the page groups out on a two-column grid instead of three
+  twoColumns?: boolean;
   // A `wide` group spans two of the three columns and lists its pages in two columns;
   // a `full` group spans all three and lists its pages two to a row. An empty title shows no eyebrow.
   columns: { title: string; items: MegaMenuItem[]; wide?: boolean; full?: boolean }[][];
@@ -382,7 +382,8 @@ const SERVICES_MENU: MegaMenuData = {
   heading: "Your whole revenue cycle, one therapy-only team",
   text: "One team for billing, coding, credentialing and collections, working inside the EHR you already use.",
   pills: [],
-  columns: MEGA_MENU_COLUMNS.map((column) => column.map((group) => ({ title: group.title, wide: group.wide, items: serviceItems(group.hrefs) }))),
+  twoColumns: true,
+  columns: MEGA_MENU_COLUMNS.map((column) => column.map((group) => ({ title: group.title, wide: group.wide, full: group.full, items: serviceItems(group.hrefs) }))),
 };
 
 const SPECIALTIES_MENU: MegaMenuData = {
@@ -390,6 +391,7 @@ const SPECIALTIES_MENU: MegaMenuData = {
   eyebrow: "",
   heading: "Billing built for each therapy specialty",
   pills: [],
+  image: "/imgs/header-dropdown/Dropdown%20Specialties.webp",
   // Six pages in three rows of two, no group eyebrows
   columns: [
     [
@@ -427,19 +429,13 @@ const WHO_WE_SERVE_MENU: MegaMenuData = {
             desc: "Billing support for growing therapy teams",
             iconPaths: ["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m16-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm6 13v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"],
           },
-          {
-            href: "/states",
-            label: "States We Serve",
-            desc: "Therapy billing and credentialing across the US",
-            iconPaths: ["M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z", "M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"],
-          },
         ],
       },
     ],
   ],
 };
 
-function MegaMenu({ eyebrow, heading, text, pills, cta, hideImage, hidePanel, columns }: MegaMenuData) {
+function MegaMenu({ eyebrow, heading, text, pills, cta, hideImage, image, hidePanel, twoColumns, columns }: MegaMenuData) {
   const pathname = usePathname();
   return (
     <div className={hidePanel ? "" : "grid grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]"}>
@@ -449,7 +445,7 @@ function MegaMenu({ eyebrow, heading, text, pills, cta, hideImage, hidePanel, co
         className={`relative flex flex-col overflow-hidden bg-gradient-to-b from-[#6e2a77] to-[#4a1850] px-6 pt-7 xl:px-7 text-white ${hideImage ? "pb-7" : ""}`}
       >
         {eyebrow && <span className="font-heading text-[12px] font-bold uppercase tracking-[0.18em] text-white/80">{eyebrow}</span>}
-        <p className={`font-heading ${eyebrow ? "mt-3" : ""} text-[20px] xl:text-[24px] font-extrabold leading-[1.2] tracking-tight`}>{heading}</p>
+        <p className={`relative z-10 font-heading ${eyebrow ? "mt-3" : ""} text-[20px] xl:text-[24px] font-extrabold leading-[1.2] tracking-tight`}>{heading}</p>
         {text && <p className="mt-3 text-[14px] leading-[1.55] text-white/90">{text}</p>}
         {pills.length > 0 && (
         <div className="mt-4 flex flex-col items-start gap-2">
@@ -473,23 +469,23 @@ function MegaMenu({ eyebrow, heading, text, pills, cta, hideImage, hidePanel, co
         )}
         {/* Illustration standing at the bottom of the panel */}
         {!hideImage && (
-        <div className="relative mt-auto -mb-2 h-[200px] pt-4">
+        <div className={`relative mt-auto -mb-2 ${image ? "h-[245px]" : "h-[235px]"} pt-4`}>
           <img
-            src="/imgs/popup/get%20started%20form%20img.webp"
+            src={image ?? "/imgs/header-dropdown/Dropdown%20Specialist.webp"}
             alt=""
             aria-hidden="true"
             decoding="async"
-            className="absolute bottom-0 left-1/2 h-[200px] w-auto max-w-none -translate-x-1/2 object-contain object-top drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
+            className={`absolute left-1/2 ${image ? "bottom-4 h-[225px]" : "bottom-2 h-[360px] translate-y-[35%]"} w-auto max-w-none -translate-x-1/2 object-contain object-top drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]`}
           />
         </div>
         )}
       </motion.div>
       )}
 
-      {/* Two page columns when the menu has two (Services), otherwise three */}
-      <div className={hidePanel ? "px-4 py-3" : `grid ${columns.length === 2 ? "grid-cols-2" : "grid-cols-3"} gap-x-6 xl:gap-x-8 px-6 xl:px-8 py-7`}>
+      {/* Two page columns when the menu asks for them (Services), otherwise three */}
+      <div className={hidePanel ? "px-4 py-3" : `grid ${twoColumns ? "grid-cols-2 gap-y-6" : "grid-cols-3"} gap-x-6 xl:gap-x-8 px-6 xl:px-8 py-7`}>
         {columns.map((column, columnIndex) => (
-          <div key={columnIndex} className={`flex flex-col gap-6 ${column.some((group) => group.full) ? "col-span-3" : column.some((group) => group.wide) ? "col-span-2" : ""}`}>
+          <div key={columnIndex} className={`flex flex-col gap-6 ${column.some((group) => group.full) ? "col-span-full" : column.some((group) => group.wide) ? "col-span-2" : ""}`}>
             {column.map((group) => (
               <motion.div key={group.title || "group"} variants={dropdownItem}>
                 {group.title && (
@@ -565,15 +561,52 @@ function DesktopDropdown({
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const moveListenerRef = useRef<((e: MouseEvent) => void) | null>(null);
+
+  const stopWatchingPointer = () => {
+    if (moveListenerRef.current) {
+      document.removeEventListener("mousemove", moveListenerRef.current);
+      moveListenerRef.current = null;
+    }
+  };
+
+  // Full-width menus (Services, Specialties) stay open while the pointer moves out to the left or
+  // right of the panel, and close once it goes below the panel or back up into the header bar
+  const isBesidePanel = (y: number) => {
+    const trigger = ref.current?.getBoundingClientRect();
+    const panel = panelRef.current?.getBoundingClientRect();
+    if (!trigger || !panel) return false;
+    return y >= trigger.bottom && y <= panel.bottom;
+  };
 
   const handleMouseEnter = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    stopWatchingPointer();
     setOpen(true);
   };
 
-  const handleMouseLeave = () => {
+  const handleMouseLeave = (e: React.MouseEvent) => {
+    if (fullWidth && isBesidePanel(e.clientY)) {
+      stopWatchingPointer();
+      const onMove = (ev: MouseEvent) => {
+        if (!isBesidePanel(ev.clientY)) {
+          stopWatchingPointer();
+          timeoutRef.current = setTimeout(() => setOpen(false), 100);
+        }
+      };
+      moveListenerRef.current = onMove;
+      document.addEventListener("mousemove", onMove);
+      return;
+    }
     timeoutRef.current = setTimeout(() => setOpen(false), 100);
   };
+
+  // Stop watching the pointer once the menu closes (a click, a link) or the header unmounts
+  useEffect(() => {
+    if (!open) stopWatchingPointer();
+  }, [open]);
+  useEffect(() => () => stopWatchingPointer(), []);
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
@@ -622,6 +655,7 @@ function DesktopDropdown({
             />
           )}
           <div
+            ref={panelRef}
             className={`relative bg-white rounded-xl ${fullWidth ? "overflow-hidden" : ""} ${maxWidth ? "mx-auto" : ""}`}
             style={{ boxShadow: "0 18px 50px rgba(17,51,86,.18)", maxWidth }}
           >
@@ -776,10 +810,10 @@ export default function Header() {
             className="flex-shrink-0"
           >
             <Image
-              src="/logo.png"
+              src="/header-logo.webp"
               alt="Prime Therapy Billing Logo"
-              width={260}
-              height={87}
+              width={1258}
+              height={415}
               loading="eager"
               className="object-contain h-auto w-[140px] sm:w-[160px] lg:w-[180px]"
             />
@@ -875,10 +909,10 @@ export default function Header() {
         <div className="flex items-center justify-between p-4 bg-[#591e60] flex-shrink-0">
           <Link href="/" onClick={handleHomeClick} aria-label="Home">
             <Image
-              src="/logo.png"
+              src="/footer-logo-white.webp"
               alt="Prime Therapy Billing"
-              width={140}
-              height={50}
+              width={360}
+              height={118}
               loading="eager"
               className="object-contain h-8 w-auto"
             />

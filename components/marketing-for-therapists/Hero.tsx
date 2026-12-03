@@ -14,12 +14,12 @@ export default function Hero() {
           </div>
 
           <h1 className="font-heading text-[clamp(36px,4vw,48px)] font-extrabold leading-[1.15] tracking-tight text-[#591e60] max-[1025px]:max-w-[760px]">
-            Billing-Backed <span className="text-[#d95959]">Marketing for Therapists</span>: PT, OT, SLP, ABA, and Mental Health
+            Modern, Billing-Backed <span className="text-[#d95959]">Marketing for Therapists</span>: PT, OT, SLP, ABA, and Mental Health
           </h1>
 
           {/* Answer block */}
           <p className="mt-[15px] text-[18px] font-normaltext-gray-900 leading-[1.6] max-[1025px]:max-w-[760px]">
-            Prime Therapy Billing provides marketing for therapists and therapy practices. A busy phone line doesn&apos;t help when callers carry out-of-network plans or your credentialing isn&apos;t active. We run SEO, websites, Google Business Profile, Google and Meta ads, and AI search around the payers you&apos;re credentialed with. Each service is sold on its own, for in-person and telehealth care.
+            Prime Therapy Billing provides marketing for therapists and therapy practices: SEO, websites, Google Business Profile, Google and Meta ads, and AI search. Every campaign is built around the payers you&apos;re credentialed with, for in-person and telehealth care, and each service is sold on its own. A busy phone line doesn&apos;t help when callers carry out-of-network plans or your credentialing isn&apos;t active. Our billing team knows which plans pay you, so ads and search pages aim at patients you can bill. There&apos;s no setup fee and no long-term contract.
           </p>
 
           {/* Trust chips */}

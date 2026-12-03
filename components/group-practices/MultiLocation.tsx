@@ -1,4 +1,10 @@
 import { Eyebrow, H2 } from "./shared";
+import { BILLING_TIERS, billingFee, formatPct, formatUsd } from "@/config/pricing";
+
+// Worked example for three offices, from config/pricing.ts: the rate and fee follow the tiers
+const [, GROWTH] = BILLING_TIERS;
+const EXAMPLE_COLLECTIONS = 120_000;
+const EXAMPLE = billingFee(EXAMPLE_COLLECTIONS);
 
 const OFFICE_MAP = [
   "Service facility address and NPI for every payer",
@@ -12,7 +18,7 @@ const OFFICE_MAP = [
 // One full-width white card: the example on top, then the office map with the coral pricing card beside it
 export default function MultiLocation() {
   return (
-    <section id="multi-location" className="font-body scroll-mt-[110px] w-full bg-[#fbf6fa] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+    <section id="multi-location" className="font-body scroll-mt-[110px] w-full bg-white py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
       <div className="max-w-[1320px] mx-auto flex flex-col items-center">
         <div className="mb-3 sm:mb-4">
           <Eyebrow>Two offices or twenty</Eyebrow>
@@ -60,11 +66,11 @@ export default function MultiLocation() {
                 {/* Pricing card */}
                 <div className="relative overflow-hidden rounded-[12px] bg-white border-2 border-[#d95959] p-6 sm:p-7 flex flex-col gap-4">
                   <div className="relative shrink-0" aria-hidden="true">
-                    <p className="font-heading font-extrabold text-[48px] sm:text-[52px] leading-none tracking-tight text-[#d95959]">$4,188</p>
+                    <p className="font-heading font-extrabold text-[48px] sm:text-[52px] leading-none tracking-tight text-[#d95959]">{formatUsd(EXAMPLE.fee)}</p>
                     <p className="text-[14px] text-[#333333]/80 mt-1.5">a month for 3 offices</p>
                   </div>
                   <p className="relative text-[16px] md:text-[18px] leading-[1.65] font-normal text-[#333333]">
-                    A new office adds collections, not fees. Once combined collections pass <span className="font-semibold text-[#591e60]">$50,000</span> a month, the whole group moves to the <span className="font-semibold text-[#591e60]">3.49%</span> rate. Three offices with 14 clinicians collecting <span className="font-semibold text-[#591e60]">$120,000</span> a month pay <span className="font-semibold text-[#591e60]">$4,188</span>, with no per-office or per-clinician fee.
+                    A new office adds collections, not fees. Once combined collections reach <span className="font-semibold text-[#591e60]">{formatUsd(GROWTH.minCollections)}</span> a month, the whole group moves to the <span className="font-semibold text-[#591e60]">{formatPct(GROWTH.ratePct)}</span> rate. Three offices with 14 clinicians collecting <span className="font-semibold text-[#591e60]">{formatUsd(EXAMPLE_COLLECTIONS)}</span> a month pay <span className="font-semibold text-[#591e60]">{formatUsd(EXAMPLE.fee)}</span>, with no per-office or per-clinician fee.
                   </p>
                 </div>
               </div>

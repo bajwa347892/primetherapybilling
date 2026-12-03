@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 export type FaqAccordionItem = {
   question: string;
@@ -22,6 +22,10 @@ export default function FaqAccordion({
   cta,
   items,
   imageAlt,
+  soft = false,
+  image = "/imgs/faq-thinking.webp",
+  variant = "simple",
+  perPage = ITEMS_PER_PAGE,
 }: {
   // Unique per page, for the question/answer ids ("home-faq")
   idPrefix: string;
@@ -31,19 +35,65 @@ export default function FaqAccordion({
   cta?: ReactNode;
   items: FaqAccordionItem[];
   imageAlt: string;
+  // Light lilac section background instead of white
+  soft?: boolean;
+  // Picture beside the questions (desktop only); defaults to the shared FAQ image
+  image?: string;
+  // Row design: "simple" (the default on every page: white rounded rows with a plus
+  // circle on the right; the open row fills purple and the plus turns to a cross) or the older "pills" (numbered purple/coral pills). Same opening behaviour in both.
+  variant?: "pills" | "simple";
+  // Questions per page (4 by default); with every question on one page the page buttons are left out
+  perPage?: number;
 }) {
   const [currentPage, setCurrentPage] = useState(1);
-  const [expandedItem, setExpandedItem] = useState<number | null>(null);
-  const totalPages = Math.ceil(items.length / ITEMS_PER_PAGE);
-  const currentItems = items.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+  // The first question starts open; on each page change the first question of that page opens
+  const [expandedItem, setExpandedItem] = useState<number | null>(1);
+  const totalPages = Math.ceil(items.length / perPage);
+  const currentItems = items.slice((currentPage - 1) * perPage, currentPage * perPage);
+
+  // "simple" rows: the list gets a fixed height with room for the longest answer on the page, so opening a question
+  // (or moving the mouse from one question to the next, while one answer closes and another opens) never changes the
+  // section's height: the open answer fills space that is already there
+  const listRef = useRef<HTMLDivElement>(null);
+  const [listHeight, setListHeight] = useState<number | undefined>(undefined);
+  // Tallest height measured so far at the current width, so a shorter page (page 2 has fewer questions) keeps the
+  // same height and switching pages doesn't move the section either
+  const tallest = useRef({ width: 0, height: 0 });
+  useLayoutEffect(() => {
+    if (variant !== "simple") return;
+    const measure = () => {
+      const list = listRef.current;
+      if (!list) return;
+      if (tallest.current.width !== list.offsetWidth) tallest.current = { width: list.offsetWidth, height: 0 };
+      // Measure the rows themselves (top of the first to bottom of the last), not the list's set height
+      const rows = Array.from(list.children) as HTMLElement[];
+      if (!rows.length) return;
+      const last = rows[rows.length - 1];
+      let closed = last.offsetTop + last.offsetHeight - rows[0].offsetTop;
+      let longest = 0;
+      for (const row of rows) {
+        const answer = row.querySelector<HTMLElement>("[role='region']");
+        if (!answer) continue;
+        // Take away whatever part of this answer is showing right now, leaving the row's closed height
+        closed -= answer.offsetHeight + parseFloat(getComputedStyle(answer).marginTop || "0");
+        const inner = answer.firstElementChild as HTMLElement | null;
+        longest = Math.max(longest, inner ? inner.scrollHeight : 0);
+      }
+      tallest.current.height = Math.max(tallest.current.height, Math.ceil(closed + longest + 12));
+      setListHeight(tallest.current.height);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [variant, currentPage]);
 
   const changePage = (page: number) => {
     setCurrentPage(page);
-    setExpandedItem(null);
+    setExpandedItem((page - 1) * perPage + 1);
   };
 
   return (
-    <section className="w-full bg-white py-[clamp(48px,7vw,60px)] overflow-hidden relative z-10">
+    <section className={`w-full ${soft ? "bg-[#fbf6fa]" : "bg-white"} py-[clamp(48px,7vw,60px)] overflow-hidden relative z-10`}>
       <div className="mx-auto w-[92%] max-w-[1320px]">
         <div className="flex flex-col items-center text-center mb-10 sm:mb-16 max-w-4xl mx-auto">
           <span className="font-heading bg-white text-[#591e60] border border-[#591e60] mb-5 sm:mb-6 px-[14px] py-[5px] text-[13px] font-semibold tracking-wide rounded-full inline-block shadow-sm">
@@ -60,25 +110,94 @@ export default function FaqAccordion({
           {cta && <div className="font-body mt-6 w-full max-w-[320px]">{cta}</div>}
         </div>
 
-        <div className="w-full grid grid-cols-1 min-[1131px]:grid-cols-2 gap-8 items-stretch">
-          <div className="hidden min-[1131px]:flex items-center justify-center">
+        {/* "simple" design: no image, the questions in one centred, wider column */}
+        <div className={`w-full grid grid-cols-1 gap-8 items-stretch ${variant === "simple" ? "" : "min-[1131px]:grid-cols-2"}`}>
+          <div className={variant === "simple" ? "hidden" : "hidden min-[1131px]:flex items-center justify-center"}>
             <img
-              src="/fqa%20image.webp"
+              src={image}
               alt={imageAlt}
               loading="lazy"
               decoding="async"
-              className="w-full aspect-[4/3] -translate-y-4 rounded-[8px] object-contain drop-shadow-[0_8px_16px_rgba(89,30,96,0.22)]"
+              className={`${variant === "simple" ? "w-[88%] -translate-y-10" : "w-full -translate-y-4"} aspect-[4/3] rounded-[8px] object-contain drop-shadow-[0_8px_16px_rgba(89,30,96,0.22)]`}
             />
           </div>
 
-          <div className="mx-auto flex w-full max-w-[900px] flex-col justify-between space-y-4 sm:space-y-6">
-            <div className="@container space-y-3 sm:space-y-4">
+          <div className={`mx-auto flex w-full ${variant === "simple" ? "max-w-[1040px]" : "max-w-[900px]"} flex-col justify-between space-y-4 sm:space-y-6`}>
+            {/* Mouse: when the pointer leaves the questions, the page's first question opens again and the rest close */}
+            <div
+              ref={listRef}
+              onPointerLeave={(event) => {
+                if (variant === "simple" && event.pointerType === "mouse") setExpandedItem((currentPage - 1) * perPage + 1);
+              }}
+              className="@container space-y-3 sm:space-y-4" style={variant === "simple" ? { height: listHeight } : undefined}>
               {currentItems.map((item, index) => {
                 const isPurple = index % 2 === 0;
-                const itemNumber = (currentPage - 1) * ITEMS_PER_PAGE + index + 1;
+                const itemNumber = (currentPage - 1) * perPage + index + 1;
                 const itemId = `${idPrefix}-${itemNumber}`;
                 const isExpanded = expandedItem === itemNumber;
                 const accent = isPurple ? "#591e60" : "#d95959";
+
+                if (variant === "simple") {
+                  return (
+                    <div
+                      key={itemId}
+                      // Mouse: hovering a question opens it and closes the one that was open
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === "mouse") setExpandedItem(itemNumber);
+                      }}
+                      className={`group rounded-[14px] border px-5 py-4 sm:px-6 sm:py-5 shadow-[0_4px_14px_rgba(89,30,96,0.06)] transition-colors duration-500 ${
+                        isExpanded ? "border-[#591e60] bg-[#591e60]" : "border-[#591e60]/10 bg-white"
+                      }`}
+                    >
+                      <button
+                        id={`${itemId}-button`}
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-controls={`${itemId}-answer`}
+                        onClick={() => setExpandedItem(isExpanded ? null : itemNumber)}
+                        className="faq-toggle flex w-full items-center justify-between gap-4 text-left"
+                      >
+                        <h3
+                          className={`font-heading text-[16px] sm:text-[18px] font-semibold leading-[1.3] transition-colors duration-500 ${
+                            isExpanded ? "text-white" : "text-[#591e60]"
+                          }`}
+                        >
+                          {item.question}
+                        </h3>
+                        <span
+                          aria-hidden="true"
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${
+                            isExpanded ? "bg-white text-[#591e60]" : "bg-[#591e60] text-white"
+                          }`}
+                        >
+                          <svg
+                            className={`h-3.5 w-3.5 transition-transform duration-500 ${isExpanded ? "rotate-45" : ""}`}
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                          >
+                            <path d="M12 5v14M5 12h14" />
+                          </svg>
+                        </span>
+                      </button>
+                      <div
+                        id={`${itemId}-answer`}
+                        role="region"
+                        aria-labelledby={`${itemId}-button`}
+                        className={`font-body grid pr-11 text-[15px] sm:text-[16px] leading-relaxed text-white/90 transition-[grid-template-rows,opacity,margin] duration-500 ease-in-out [&_a]:!text-inherit [&_a]:!decoration-current [&_a:hover]:!text-[#f2b1b1] ${
+                          isExpanded ? "grid-rows-[1fr] opacity-100 mt-3" : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        {/* Grid rows 0fr to 1fr animate to the answer's exact height (no max-height lag) */}
+                        <div className="min-h-0 overflow-hidden">
+                          <p>{item.answer}</p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
 
                 return (
                   <div key={itemId} className="relative group">
@@ -128,7 +247,8 @@ export default function FaqAccordion({
               })}
             </div>
 
-            <div className="flex items-center justify-between pt-4 px-2">
+            {totalPages > 1 && (
+            <div className={`flex items-center justify-between px-2 ${variant === "simple" ? "!mt-0" : "pt-4"}`}>
               <div className="flex gap-2.5" aria-hidden="true">
                 {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
                   <span key={page} className={`h-3 w-3 rounded-full transition-colors duration-300 ${currentPage === page ? "bg-[#591e60]" : "bg-gray-300"}`} />
@@ -148,6 +268,7 @@ export default function FaqAccordion({
                 ))}
               </div>
             </div>
+            )}
           </div>
         </div>
       </div>

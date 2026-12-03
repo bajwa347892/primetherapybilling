@@ -4,7 +4,7 @@ import { CREDENTIALING, formatUsd } from "@/config/pricing";
 
 // Figures come from config/stats.ts and config/pricing.ts. Approval-time estimates and follow-up cadences are left
 // out until operations confirms them.
-const STATS: StatItem[] = [
+export const STATS: StatItem[] = [
   {
     stat: "50",
     label: "States Covered",

@@ -11,21 +11,22 @@ import AboutUsFinalCTA from "@/components/about-us/FinalCTA";
 import MobileStickyBar from "@/components/services/insurance-verification/MobileStickyBar";
 import { BoxedCtaBanner } from "@/components/services/occupational-therapy/ui";
 import { PageSchema, absoluteUrl, pageMetadata, serviceSchema } from "@/libs/seo";
+import { STANDALONE, formatUsd } from "@/config/pricing";
+import { COMPANY_STATS } from "@/config/stats";
 
 const PAGE = {
-  title: "Insurance Verification Services for Therapists | Prime",
-  description:
-    "Insurance verification services for therapists: PT, OT, SLP, ABA, and mental health. Visit limits, auths, KX balances, and carve-outs checked per visit.",
+  title: "Affordable Insurance Verification Services for Therapists",
+  description: `Expert insurance verification from ${formatUsd(STANDALONE.eligibilityCheck)} a check, pay-per-check with no long-term contract. Visit limits, auths, KX balances, and carve-outs confirmed.`,
   path: "/insurance-verification-for-therapists",
 };
 
 const OG = {
-  title: "Insurance Verification Services for Therapists",
+  title: "Affordable Insurance Verification Services for Therapists",
   description: "Every benefit a therapy claim depends on, checked before the session, for PT, OT, SLP, ABA, and mental health practices.",
 };
 
 // Update when the page content changes (WebPage dateModified)
-const DATE_MODIFIED = "2026-11-16";
+const DATE_MODIFIED = "2026-12-02";
 
 const baseMetadata = pageMetadata(PAGE);
 
@@ -99,19 +100,14 @@ export default function InsuranceVerificationForTherapistsPage() {
       <Services />
       <BoxedCtaBanner highlight="these nine checks"
         soft
+        eyebrow="Free Payer Check"
         statement="Tell us your payers, "
         accent="and we'll show you which of these nine checks your front desk skips today."
-        button="Find My Verification Gaps"
+        button="Check My Payers"
       />
 
-      {/* SECTION 4: VOB PROCESS, then its CTA banner (white band, so it doesn't merge with the purple section) */}
+      {/* SECTION 4: VOB PROCESS */}
       <VobProcess />
-      <div className="pt-[60px] bg-white" />
-      <BoxedCtaBanner highlight="would have stopped"
-        statement="Send us your most common denial codes, "
-        accent="and we'll show you which ones a VOB would have stopped."
-        button="Find My Verification Gaps"
-      />
 
       {/* SECTION 5: DISCIPLINE AND PAYER CHECKS, then its CTA banner */}
       <DisciplineChecks />
@@ -125,12 +121,12 @@ export default function InsuranceVerificationForTherapistsPage() {
       {/* SECTION 6: RE-VERIFICATION */}
       <ReVerification />
 
-      {/* SECTION 7: WHY OUTSOURCE, then its CTA banner (white band, so it doesn't merge with the purple section) */}
+      {/* SECTION 7: WHY OUTSOURCE, then its CTA banner on the same light lilac background */}
       <WhyOutsource />
-      <div className="pt-[60px] bg-white" />
       <BoxedCtaBanner highlight="the staff hours"
+        soft
         statement="Tell us your weekly visits, "
-        accent="and we'll show you the staff hours VOB takes off your front desk."
+        accent="and we'll show you the staff hours a VOB takes off your front desk."
         button="Find My Verification Gaps"
       />
 
@@ -142,12 +138,19 @@ export default function InsuranceVerificationForTherapistsPage() {
 
       {/* SECTION 10: CLOSING CTA (the shared final CTA used on the other service pages) */}
       <AboutUsFinalCTA
+        stats={[
+          { value: COMPANY_STATS.payers, label: "Payers verified", icon: "/icons/cta/therapy-practices.webp" },
+          { value: "Auth Flags", label: "Raised before the session", icon: "/icons/cta/first-pass-rate.webp" },
+          { value: `From ${formatUsd(STANDALONE.eligibilityCheck)}`, label: "Per eligibility check", icon: "/icons/cta/days-to-first-claim.webp" },
+          { value: "HIPAA", label: "Compliant, BAA first", icon: "/icons/cta/hipaa-baa.webp" },
+        ]}
+        leftCtaLabel="Get My Free VOB Assessment"
         variant="about"
         eyebrow="Next Step"
         headingBefore="Verify Every Patient "
         headingAccent="Before Every Session"
         headingAfter=""
-        description="Start with a free therapy VOB assessment. Tell us your disciplines and payers, and our insurance verification services start within a week of onboarding, with no setup fee and no long-term contract."
+        description="Start with a free therapy VOB assessment. Tell us your disciplines and top payers, and a specialist will show you what your current checks miss. No setup fee, no long-term contract."
       />
 
       {/* Phones: call / form bar fixed to the bottom of the screen */}

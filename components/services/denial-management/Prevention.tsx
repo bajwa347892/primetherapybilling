@@ -4,7 +4,7 @@ import SectionImage from "@/components/SectionImage";
 import { SECTION_PADDING, Eyebrow, Accent } from "@/components/services/occupational-therapy/ui";
 
 // Illustration above the monthly denial report card; shows a dashed placeholder until the link is filled in
-const SECTION_IMAGE = "/imgs/denial-management/Denial%20Prevention.webp";
+const SECTION_IMAGE = "/imgs/denial-management/Denial%20Prevention%20Specialist.webp";
 
 // Purple links on the white list card
 const LINK_CLASS = "font-semibold text-[#591e60] underline underline-offset-2 hover:text-[#d95959]";
@@ -63,13 +63,13 @@ export default function Prevention() {
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 lg:grid-cols-[minmax(0,840px)_minmax(0,1fr)]">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <div className="mb-4 sm:mb-5">
-              <Eyebrow>Denial Prevention</Eyebrow>
+              <Eyebrow>Upstream Prevention</Eyebrow>
             </div>
             <h2 className="font-heading text-[clamp(30px,3vw,42px)] font-extrabold leading-[1.15] tracking-tight text-[#591e60] max-lg:text-balance">
               How We Fix the Cause Behind Each <Accent>Therapy Denial</Accent>
             </h2>
             <p className="max-w-[900px] text-[16px] md:text-[18px] leading-[1.6] font-normal mt-[15px]" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
-              An appeal handles one claim. The cause behind it can deny dozens more, so claim denial prevention is part of every
+              An appeal handles one claim. The cause behind it can deny dozens more, so fixing that cause is part of every
               account we run:
             </p>
 
@@ -95,8 +95,8 @@ export default function Prevention() {
                 <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#d95959]">
                   Your Monthly Denial Report
                 </h3>
-                <p className="mt-3 text-[16px] leading-[1.6] text-[#591e60]">
-                  Once a month, you get a denial report broken out by payer and discipline, down to the CARC code. It shows
+                <p className="mt-3 text-[16px] leading-[1.6] text-[#333]">
+                  Once a month, you get a denial report by payer and discipline, down to the CARC code. It shows
                   dollars recovered, dollars still open, appeals pending, and the upstream fixes we made. Your specialist walks
                   you through it on a call and points out the payer costing you the most.
                 </p>

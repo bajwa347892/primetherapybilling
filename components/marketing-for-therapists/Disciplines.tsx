@@ -92,7 +92,7 @@ export default function Disciplines() {
       </p>
 
       {/* Soft CTA */}
-      <div className="mt-8 w-full max-w-[1040px] flex flex-col sm:flex-row items-center sm:items-start gap-5 rounded-[16px] bg-white border border-[#591e60]/10 border-l-4 border-l-[#d95959] p-6 sm:p-8 text-center sm:text-left shadow-[0_24px_60px_-30px_rgba(89,30,96,0.35)]">
+      <div className="mt-8 w-full max-w-[960px] flex flex-col sm:flex-row items-center sm:items-start gap-5 rounded-[16px] bg-white border-2 border-[#591e60] p-6 sm:p-8 text-center sm:text-left shadow-[0_24px_60px_-30px_rgba(89,30,96,0.35)]">
         <CardIcon
           src={`${IMAGE_DIR}/marketing%20pays%20off.webp`}
           className="shrink-0 w-[88px] h-[88px] -my-4 drop-shadow-[0_4px_6px_rgba(89,30,96,0.3)]"

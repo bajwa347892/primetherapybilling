@@ -68,7 +68,7 @@ export default function SecurityCompliance() {
           </div>
         </div>
 
-        <p className="mt-7 max-w-[900px] px-2 text-[16px] font-medium leading-relaxed text-[#591e60] text-balance">
+        <p className="mt-7 max-w-[900px] px-2 text-[16px] font-medium leading-relaxed text-balance" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
           Running something else? Prime Therapy Billing confirms access to your system on the first call, before you sign anything.
         </p>
 

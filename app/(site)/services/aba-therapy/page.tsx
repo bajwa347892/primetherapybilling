@@ -1,4 +1,5 @@
 import Hero from "@/components/services/aba-therapy/Hero";
+import type { CtaStat } from "@/components/FinalCtaCard";
 import Stats from "@/components/services/aba-therapy/Stats";
 import Services from "@/components/services/aba-therapy/Services";
 import PrimeDifference from "@/components/services/aba-therapy/PrimeDifference";
@@ -24,6 +25,14 @@ const PAGE = {
 };
 
 export const metadata = pageMetadata(PAGE);
+
+// Closing CTA stats (same text as the correct-content site)
+const CLOSING_STATS: CtaStat[] = [
+  { value: "EVV Match", label: "Visit records matched before claims go out", icon: "/icons/cta/first-pass-rate.webp" },
+  { value: "Lost Units", label: "Hours scheduled checked against units billed", icon: "/icons/cta/days-to-first-claim.webp" },
+  { value: "Each MCO", label: "Its own filing deadline tracked", icon: "/icons/cta/therapy-practices.webp" },
+  { value: "Old Claims", label: "Worked at your same rate", icon: "/icons/cta/hipaa-baa.webp" },
+];
 
 export default function AbaHeroSection() {
   return (
@@ -103,8 +112,8 @@ export default function AbaHeroSection() {
           ========================================================================= */}
       <FAQ />
       {/* Final CTA: the homepage's quote banner, with this page's copy and bullets */}
-      <FinalCTA
-        eyebrow="Next Step"
+      <FinalCTA stats={CLOSING_STATS}
+        eyebrow="Your ABA Rate"
         heading={
           <>
             Hand Off the Units and <span className="text-[#d95959]">Keep Your BCBAs on the Floor</span>
@@ -112,9 +121,9 @@ export default function AbaHeroSection() {
         }
         description={
           <>
-            Tell us how many BCBAs you have and what the practice collects each month. An ABA billing specialist comes back
-            with a written rate from {formatPct(BILLING_RATE_MIN)} of collections, plus {perBcbaPerMonth} free prior authorizations
-            per BCBA. Claims your last biller never collected are worked at that same rate.
+            Tell us how many BCBAs you have and what the practice collects each month. An ABA billing specialist sends back
+            a written rate from {formatPct(BILLING_RATE_MIN)} of collections, with {perBcbaPerMonth} prior authorizations per BCBA
+            each month included in it.
           </>
         }
         source="ABA Therapy Billing Final CTA"

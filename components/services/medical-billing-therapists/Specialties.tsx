@@ -77,49 +77,66 @@ export default function Specialties() {
           Your discipline has billing rules a general biller can miss, from timed units to telehealth <span className="whitespace-nowrap">place-of-service</span> codes. Prime Therapy Billing applies the codes and modifiers your specialty carries on every claim. Each card shows one of those rules and links to the full billing guide for your specialty.
         </p>
 
-        {/* Three cards then two on desktop, two per row on tablets (fifth centered), one per row on phones. Equal-height rows keep every card the same size */}
-        <div className="w-full max-w-[1320px] mt-10 sm:mt-14 grid grid-cols-1 min-[1024px]:grid-cols-4 xl:grid-cols-6 auto-rows-fr min-[768px]:max-[1023.99px]:auto-rows-auto gap-5">
-          {SPECIALTY_CARDS.map((card, index) => (
-            <div
-              key={card.id}
-              // Every measurement inside the card is in cqw (share of the card width), so the artwork keeps its shape at any card size
-              className={`@container relative w-full h-full flex flex-col min-[1024px]:col-span-2 transition-transform duration-300 hover:-translate-y-1.5 drop-shadow-sm ${
-                index === 3 ? "xl:col-start-2" : ""
-              } ${index === 4 ? "min-[1024px]:col-start-2 xl:col-start-auto" : ""}`}
-            >
-              {/* Purple tab behind the bottom-right corner, carrying the card number */}
-              <div className="absolute top-1/2 bottom-0 min-[768px]:max-[1023.99px]:bottom-[-1.5cqw] right-0 left-[61.2cqw] rounded-[12px] bg-[#591e60]" />
+        {/* Five connected cards: one row on large desktops, two per row on tablets (fifth centred), one per row on phones.
+            Number badges alternate top and bottom; the coral outline alternates too (a U under cards 1, 3, 5 and an
+            upside-down U over cards 2 and 4) so the row reads as one chain, with an arrow circle joining each pair. */}
+        <div className="mt-10 grid w-full max-w-[1320px] grid-cols-1 gap-x-3 gap-y-16 py-6 sm:mt-14 md:grid-cols-2 xl:grid-cols-5">
+          {SPECIALTY_CARDS.map((card, index) => {
+            const badgeBottom = index % 2 === 1;
+            return (
+              <div
+                key={card.id}
+                className={`relative flex h-full flex-col ${index === 4 ? "md:col-span-2 md:mx-auto md:w-[calc(50%-6px)] xl:col-span-1 xl:mx-0 xl:w-auto" : ""}`}
+              >
+                {/* Purple outline: lower part of cards 1, 3, 5; upper part of cards 2 and 4 */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -inset-x-[7.5px] border-[3px] border-[#591e60] ${
+                    badgeBottom
+                      ? "-top-[6px] bottom-[22%] rounded-t-[20px] border-b-0"
+                      : "top-[35%] -bottom-[6px] rounded-b-[20px] border-t-0"
+                  }`}
+                />
 
-              {/* Card body */}
-              <div className="relative flex flex-col flex-1 ml-[7.6cqw] mt-[7.7cqw] max-[1023.99px]:mt-[6cqw] min-[768px]:max-[1023.99px]:mt-[2.5cqw] mr-[4.37cqw] mb-[4.67cqw] max-[1023.99px]:mb-[3cqw] min-[768px]:max-[1023.99px]:mb-[2cqw] rounded-[12px] rounded-br-[30px] bg-white shadow-[0_6px_18px_rgba(89,30,96,0.14)]">
-                {/* The heading sits beside the circle and is at least as tall as it, so the description always starts below the circle. It is 22px on a full-width card and scales down with narrower cards (small phones) so it stays on two lines */}
-                <div className="min-h-[22.3cqw] max-[1023.99px]:min-h-[22cqw] min-[768px]:max-[1023.99px]:min-h-[7cqw] pl-[27cqw] pr-[3cqw] pt-[1.5cqw] flex items-center justify-center text-center">
-                  <h3 className="font-heading text-[length:min(22px,6.1cqw)] font-extrabold text-[#591e60] leading-[1.25] whitespace-pre-line tracking-tight">
-                    {/* The link's ::after covers the card body, so the whole card opens the specialty page */}
-                    <Link href={card.href} className="transition-colors hover:text-[#d95959] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[12px] focus-visible:after:ring-2 focus-visible:after:ring-[#d95959]">
-                      {card.title}
-                    </Link>
-                  </h3>
+                {/* Card body */}
+                <div className="relative flex flex-1 flex-col rounded-[16px] bg-[#f4edf4] px-5 pb-9 pt-10">
+                  <div className="flex flex-col items-center text-center">
+                    <CardIcon src={card.icon} className="mb-3 h-14 w-14 drop-shadow-[0_5px_7px_rgba(89,30,96,0.35)]" />
+                    <h3 className="font-heading text-[21px] font-extrabold leading-[1.25] tracking-tight text-[#591e60] text-balance">
+                      {/* The link's ::after covers the card, so the whole card opens the specialty page */}
+                      <Link href={card.href} className="transition-colors hover:text-[#d95959] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[16px] focus-visible:after:ring-2 focus-visible:after:ring-[#d95959]">
+                        {card.title}
+                      </Link>
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-[15px] font-normal leading-[1.55] text-gray-700">{card.description}</p>
                 </div>
 
-                <p className="flex-1 px-[8.5cqw] min-[768px]:max-[1023.99px]:pl-[18cqw] pt-[2.5cqw] max-[1023.99px]:pt-[1.5cqw] min-[768px]:max-[1023.99px]:pt-[0.5cqw] pb-[7cqw] max-[1023.99px]:pb-[6cqw] min-[768px]:max-[1023.99px]:pb-[4cqw] text-[16px] text-gray-700 leading-[1.6] font-normal text-left">
-                  {card.description}
-                </p>
+                {/* Number badge: top left on cards 1, 3, 5; bottom left on cards 2 and 4 */}
+                <span
+                  className={`font-heading pointer-events-none absolute left-5 z-10 select-none rounded-[8px] bg-[#591e60] px-2 py-1 text-[30px] font-extrabold leading-none text-white ${
+                    badgeBottom ? "-bottom-5" : "-top-5"
+                  }`}
+                >
+                  {String(card.id).padStart(2, "0")}
+                </span>
 
+                {/* Arrow circle joining this card to the next one (large desktops only) */}
+                {index < SPECIALTY_CARDS.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[calc(100%+6px)] top-1/2 z-20 hidden h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#d95959] bg-white xl:flex"
+                  >
+                    <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#d95959]">
+                      <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9 6l6 6-6 6" />
+                      </svg>
+                    </span>
+                  </span>
+                )}
               </div>
-
-              {/* Icon circle, overlapping the top-left corner of the body */}
-              <div className="absolute top-0 left-0 w-[30cqw] h-[30cqw] max-[1023.99px]:max-w-[128px] max-[1023.99px]:max-h-[128px] rounded-full bg-[#591e60] flex items-center justify-center">
-                <div className="w-[77%] h-[77%] rounded-full bg-white flex items-center justify-center">
-                  <CardIcon src={card.icon} className="w-[72%] h-[72%] drop-shadow-[0_5px_7px_rgba(89,30,96,0.45)]" />
-                </div>
-              </div>
-
-              <span className="font-heading absolute right-[3.4cqw] bottom-[1.5cqw] min-[768px]:max-[1023.99px]:right-[4cqw] min-[768px]:max-[1023.99px]:bottom-[-1.5cqw] z-10 text-[length:5.67cqw] min-[768px]:max-[1023.99px]:text-[length:3.5cqw] leading-none font-black text-white select-none pointer-events-none">
-                {card.id}
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

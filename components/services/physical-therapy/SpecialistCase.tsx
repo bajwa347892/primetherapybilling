@@ -83,32 +83,6 @@ export default function SpecialistCase() {
               key={note.id}
               className={`relative w-full max-w-[310px] h-full flex flex-col bg-white rounded-[12px] p-3.5 pb-4 shadow-[0_14px_34px_-6px_rgba(0,0,0,0.3),0_4px_10px_rgba(0,0,0,0.12)] transition-[translate] duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
             >
-              {/* Pin on the top edge */}
-              <svg
-                viewBox="0 0 46 52"
-                aria-hidden="true"
-                className="absolute -top-5 w-[46px] h-[52px] pointer-events-none drop-shadow-[5px_6px_4px_rgba(0,0,0,0.35)]"
-                style={{ left: note.pin, transform: `translateX(-50%)${note.pinFlipped ? " scaleX(-1)" : ""}` }}
-              >
-                <defs>
-                  <radialGradient id={`pin-head-${note.id}`} cx="38%" cy="32%" r="75%">
-                    <stop offset="0%" stopColor="#ee7f7f" />
-                    <stop offset="55%" stopColor="#d95959" />
-                    <stop offset="100%" stopColor="#b84343" />
-                  </radialGradient>
-                  <linearGradient id={`pin-needle-${note.id}`} x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#2a2a31" />
-                    <stop offset="55%" stopColor="#5a5a66" />
-                    <stop offset="100%" stopColor="#1f1f25" />
-                  </linearGradient>
-                </defs>
-                {/* Needle: thick where it leaves the head, a little shorter than the head is wide, tapering to a sharp point */}
-                <path d="M20.6 23.6 27.4 28.6 10.5 49Z" fill={`url(#pin-needle-${note.id})`} />
-                {/* Head, with a white crescent glint along its upper-left edge */}
-                <circle cx="29" cy="16" r="14" fill={`url(#pin-head-${note.id})`} />
-                <path d="M18.4 13.2A11 11 0 0 1 31.8 5.4 40 40 0 0 0 18.4 13.2Z" fill="#ffffff" opacity="0.95" />
-              </svg>
-
               {/* Tall enough for two lines so the panels start level */}
               <h3
                 className="font-heading text-[22px] font-extrabold text-[#d95959] leading-[1.2] tracking-tight text-center min-h-[2.5em] flex items-center justify-center pt-5 pb-3 box-content -mx-1.5"

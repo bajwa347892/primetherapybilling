@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
 import { STANDALONE, formatUsd } from "@/config/pricing";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 // The only full list of standalone prices on the site (the service pages don't show prices), so the homepage's
 // "See All Prices" link lands here. Every price comes from STANDALONE in config/pricing.ts.
@@ -57,7 +58,9 @@ function PriceList({ title, lines }: { title: string; lines: PriceLine[] }) {
 // SECTION 5: WHAT STANDALONE BILLING SERVICES COST (for practices not on a billing plan)
 export default function StandalonePricing() {
   return (
-    <section className="w-full bg-[#591e60] py-[clamp(48px,7vw,60px)] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden">
+    <section className="w-full bg-[#591e60] py-[clamp(48px,7vw,60px)] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative isolate">
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <div className="mx-auto max-w-[1320px] flex flex-col items-center text-center">
         <span className="font-heading bg-white text-[#591e60] border border-[#591e60] mb-3 sm:mb-4 px-[14px] py-[5px] text-[13px] font-semibold tracking-wide rounded-full inline-block shadow-sm">
           Without a Billing Plan

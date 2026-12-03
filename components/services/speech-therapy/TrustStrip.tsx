@@ -1,10 +1,12 @@
 import StatsPanel, { type StatItem } from "@/components/StatsPanel";
+import { COMPANY_STATS } from "@/config/stats";
+import { BILLING_RATE_MIN, formatPct } from "@/config/pricing";
 
 const STATS: StatItem[] = [
-  { stat: "98.7%", label: "Clean Claim Rate", desc: "Every SLP claim checked before submission" },
-  { stat: "From 2.99%", label: "Transparent Pricing", desc: "One rate, no setup fee" },
-  { stat: "50+", label: "EHR Systems", desc: "We bill inside the one you use" },
-  { stat: "5 to 7 Days", label: "To Live Claims", desc: "From signing to your first claims" },
+  { stat: COMPANY_STATS.cleanClaimRate, label: "Clean Claim Rate", desc: "Every SLP claim checked before submission" },
+  { stat: `From ${formatPct(BILLING_RATE_MIN)}`, label: "Transparent Pricing", desc: "Of monthly collections, with no setup fee" },
+  { stat: COMPANY_STATS.ehrSystems, label: "EHR Systems", desc: "Billing runs inside the EHR you already use" },
+  { stat: "10", label: "New 2027 SLP Codes", desc: "Every 92507 session mapped to 92654 through 92663" },
 ];
 
 // SECTION 2: TRUST STRIP (the shared stats panel used under every service-page hero, then its source line)
@@ -12,9 +14,6 @@ export default function TrustStrip() {
   return (
     <section className="font-body w-full bg-white pb-[60px]">
       <StatsPanel items={STATS} animated className="font-body" />
-      <p className="mx-auto mt-4 max-w-[1320px] px-4 text-center text-[13px] leading-[1.5] text-[#591e60]">
-        Clean claim rate from Prime Therapy Billing client claims. Pricing and onboarding terms match our pricing page.
-      </p>
     </section>
   );
 }

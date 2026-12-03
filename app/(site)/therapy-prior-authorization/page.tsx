@@ -14,11 +14,11 @@ import MobileStickyBar from "@/components/services/prior-authorization/MobileSti
 import { CTA_LABEL } from "@/components/services/prior-authorization/constants";
 import { BoxedCtaBanner } from "@/components/services/occupational-therapy/ui";
 import { PageSchema, absoluteUrl, pageMetadata, serviceSchema } from "@/libs/seo";
+import { STANDALONE, formatUsd } from "@/config/pricing";
 
 const PAGE = {
-  title: "Prior Authorization Services for Therapists | Auth to Reauth",
-  description:
-    "Prior authorization services for therapists in PT, OT, SLP, ABA, and mental health, from Medicare Advantage reviews to reauths filed before visits run out.",
+  title: "Flat-Rate Prior Authorization Services for Therapists",
+  description: `Expert prior authorization for therapists at a flat ${formatUsd(STANDALONE.priorAuth)} per auth, ${formatUsd(STANDALONE.priorAuthAba)} for ABA. Every auth tracked by visits and end date, with transparent pricing.`,
   path: "/therapy-prior-authorization",
 };
 
@@ -28,7 +28,7 @@ const OG = {
 };
 
 // Update when the page content changes (WebPage dateModified)
-const DATE_MODIFIED = "2026-11-19";
+const DATE_MODIFIED = "2026-12-02";
 
 const baseMetadata = pageMetadata(PAGE);
 
@@ -108,7 +108,6 @@ export default function TherapyPriorAuthorizationPage() {
       {/* SECTION 6: PRIOR AUTHORIZATION BY DISCIPLINE, then its CTA banner */}
       <DisciplineRules />
       <BoxedCtaBanner highlight="most authorization trouble"
-        soft
         statement="The free review starts with whichever discipline "
         accent="gives your team the most authorization trouble."
         button={CTA_LABEL}
@@ -117,10 +116,9 @@ export default function TherapyPriorAuthorizationPage() {
       {/* SECTION 7: DENIED AUTHORIZATION REQUESTS */}
       <DeniedRequests />
 
-      {/* SECTION 8: WHY OUTSOURCE, then its CTA banner on the same light background */}
+      {/* SECTION 8: WHY OUTSOURCE, then its CTA banner on the same white background */}
       <WhyOutsource />
       <BoxedCtaBanner highlight="the ones ending soonest"
-        soft
         statement="The first authorizations we take on are the ones ending soonest, "
         accent="and the rest of your payers follow from there."
         button={CTA_LABEL}

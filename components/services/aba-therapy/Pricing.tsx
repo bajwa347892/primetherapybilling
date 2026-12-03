@@ -77,7 +77,7 @@ export default function Pricing() {
 
         <div className="mx-auto mt-8 grid max-w-[1040px] grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
           {/* Authorization allowance */}
-          <div className="flex flex-col rounded-[16px] border border-[#d95959] bg-white px-6 py-7 sm:px-8">
+          <div className="flex flex-col rounded-[16px] border-2 border-[#591e60] bg-white px-6 py-7 sm:px-8">
             <div className="flex items-center gap-4">
               <span className="font-heading text-[64px] sm:text-[72px] font-extrabold leading-none text-[#d95959]">{perBcbaPerMonth}</span>
               <p className="font-heading text-[19px] sm:text-[20px] font-extrabold leading-[1.3] text-[#591e60] text-balance">

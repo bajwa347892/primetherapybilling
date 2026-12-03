@@ -18,7 +18,7 @@ type ChevronStepsProps = {
 
 // Card grid columns. Five steps: 3 + 2 from 1024px (the last two centred with the 6-column trick), 2 + 2 + 1 (last
 // centred) on tablets. Four steps: 2 x 2 across the full 1320px section width. One column on phones.
-// White 1px border; on hover a short orange strip of light glides round it (.glow-border-card in app/globals.css).
+// White 1px border; on hover the card turns plum with light text.
 // Cards stay compact: 18px top and bottom padding, 8px between title and text, 12px above the footer.
 const GRID = {
   4: "max-w-[1320px] sm:grid-cols-2",
@@ -36,6 +36,9 @@ const CARD_SPAN = {
 // Every card in the grid is the same height, with a 24px gap both ways, and the layout scales fluidly at every width.
 export default function ChevronSteps({ steps, iconSrc, className = "" }: ChevronStepsProps) {
   const count = steps.length >= 5 ? 5 : 4;
+  // On hover the card turns plum and its text, divider and dots turn light
+  const hoverCard = "group transition-colors duration-300 hover:border-[#591e60] hover:bg-[#591e60]";
+  const dark = (classes: string) => ` transition-colors duration-300 ${classes}`;
 
   return (
     <ol className={`mx-auto grid w-full list-none grid-cols-1 gap-6 p-0 sm:auto-rows-fr ${GRID[count]} ${className}`}>
@@ -45,20 +48,20 @@ export default function ChevronSteps({ steps, iconSrc, className = "" }: Chevron
         return (
           <li
             key={step.id}
-            className={`glow-border-card flex h-full flex-col rounded-[12px] px-6 py-[18px] shadow-[6px_8px_18px_-4px_rgba(89,30,96,0.22)] sm:px-7 ${CARD_SPAN[count](index)} border border-white bg-white`}
+            className={`${hoverCard} flex h-full flex-col rounded-[12px] px-6 py-[18px] shadow-[6px_8px_18px_-4px_rgba(89,30,96,0.22)] sm:px-7 ${CARD_SPAN[count](index)} border border-white bg-white`}
           >
             {/* Heading and text beside the divider and icon */}
             <div className="grid flex-1 grid-cols-[minmax(0,1fr)_auto] gap-4">
               <div className="min-w-0">
                 <h3
-                  className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-balance text-[#591e60]"
+                  className={`font-heading text-[clamp(19px,6vw,22px)] font-extrabold leading-[1.25] tracking-tight text-balance text-[#591e60]${dark("group-hover:text-white")}`}
                 >
                   {step.title.replace(/\n/g, " ")}
                 </h3>
-                <p className="mt-2 text-[16px] leading-[1.5] text-[#333]">{step.description}</p>
+                <p className={`mt-2 text-[16px] leading-[1.5] text-[#333]${dark("group-hover:text-white/90")}`}>{step.description}</p>
               </div>
 
-              <div className="flex items-center border-l pl-4 border-[#591e60]/35">
+              <div className={`flex items-center border-l pl-4 border-[#591e60]/35${dark("group-hover:border-white/40")}`}>
                 <CardIcon
                   src={icon}
                   className="h-[clamp(64px,6vw,84px)] w-[clamp(64px,6vw,84px)] shrink-0 drop-shadow-[0_4px_6px_rgba(89,30,96,0.3)]"
@@ -76,11 +79,11 @@ export default function ChevronSteps({ steps, iconSrc, className = "" }: Chevron
               <span className="flex items-center gap-1" aria-hidden="true">
                 {steps.map((dot, dotIndex) =>
                   dotIndex === index ? (
-                    <span key={dot.id} className="h-2.5 w-5 rounded-full bg-[#591e60]" />
+                    <span key={dot.id} className={`h-2.5 w-5 rounded-full bg-[#591e60]${dark("group-hover:bg-white")}`} />
                   ) : (
                     <span
                       key={dot.id}
-                      className="h-2.5 w-2.5 rounded-full border border-[#591e60]/60"
+                      className={`h-2.5 w-2.5 rounded-full border border-[#591e60]/60${dark("group-hover:border-white/70")}`}
                     />
                   ),
                 )}

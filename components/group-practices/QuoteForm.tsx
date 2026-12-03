@@ -5,6 +5,8 @@ import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { formatUsPhoneNumber } from "@/utils/validation";
 import OrangeSelect from "./OrangeSelect";
+import { BILLING_TIERS } from "@/config/pricing";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 const SPECIALTIES = [
   "Physical therapy",
@@ -17,7 +19,8 @@ const SPECIALTIES = [
   "Multi-discipline group",
 ];
 const CLINICIAN_COUNTS = ["2 to 5", "6 to 15", "16 to 50", "More than 50"];
-const MONTHLY_COLLECTIONS = ["Under $10,000", "$10,000 to $50,000", "$50,000 to $150,000", "Over $150,000"];
+// One option per billing tier in config/pricing.ts ("Under $40,000", "$40,000 to $150,000", "Over $150,000")
+const MONTHLY_COLLECTIONS = BILLING_TIERS.map((tier) => tier.range.replace("/mo", ""));
 
 // Same label and input styles as the hero forms on the other service pages
 const labelClass = "text-[14px] font-normal text-gray-700 text-left mb-1.5";
@@ -103,7 +106,7 @@ export default function QuoteForm() {
         </div>
 
         <ValidatedForm onSubmit={handleSubmit} className="px-[11%] sm:px-[12%] pt-5 sm:pt-7 pb-9 sm:pb-11 flex flex-col gap-3.5 sm:gap-4">
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3.5 sm:gap-4">
             <div className="flex min-w-0 flex-col">
               <label htmlFor="gp-fullName" className={labelClass}>Full name</label>
               <input id="gp-fullName" type="text" name="fullName" required placeholder="Jane Smith" value={formData.fullName} onChange={handleInputChange} className={fieldClass} />
@@ -114,7 +117,7 @@ export default function QuoteForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3.5 sm:gap-4">
             <div className="flex min-w-0 flex-col">
               <label htmlFor="gp-phone" className={labelClass}>Phone</label>
               <input id="gp-phone" type="tel" name="phone" required maxLength={17} placeholder="(555) 123-4567" value={formData.phone} onChange={handleInputChange} className={fieldClass} />
@@ -192,10 +195,7 @@ export default function QuoteForm() {
               </span>
             )}
             <p className="text-[13px] sm:text-[14px] text-gray-700 leading-snug text-center">
-              Please don&apos;t include patient information. We use your details only to prepare your quote.{" "}
-              <a href="/privacy-policy" className="font-medium text-[#591e60] underline underline-offset-2 hover:text-[#d95959]">
-                Privacy Policy
-              </a>
+              {FORM_PRIVACY_NOTE}
             </p>
           </div>
         </ValidatedForm>

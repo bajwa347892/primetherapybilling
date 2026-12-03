@@ -5,7 +5,7 @@ import { SECTION_PADDING, SectionHeader, Accent } from "@/components/services/oc
 import { BACKLOG_CLEANUP_ID } from "./constants";
 
 // Illustration beside the cleanup report card; shows a dashed placeholder until the link is filled in
-const SECTION_IMAGE = "/cards%20imgs/Accounts%20Receivable/Catching%20Up/Your%20Cleanup%20Report.webp";
+const SECTION_IMAGE = "/imgs/accounts-receivable-management/Your%20Cleanup%20Report%20v2.webp";
 
 const COLUMNS = [
   {
@@ -49,25 +49,31 @@ export default function BacklogCleanup() {
           }
         />
 
-        <div className="grid grid-cols-1 gap-6 pt-4 md:grid-cols-2">
-          {COLUMNS.map((column) => (
-            <NotchCard key={column.title} {...column} />
-          ))}
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          {/* Cleanup report card with a purple strip along its top edge */}
-          <div className="relative rounded-[12px] bg-[#f3eef5] px-8 pb-9 pt-10 shadow-[0_10px_24px_rgba(50,15,60,0.14)] sm:px-12">
-            <span aria-hidden="true" className="absolute -top-1.5 left-8 right-14 h-3 rounded-full bg-[#591e60]" />
-            <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">Your Cleanup Report</h3>
-            <p className="mt-3 text-[16px] leading-[1.6] text-[#333333]">
-              Once the cleanup is done, you get a report with dollars recovered, claims still open, and recommended write-offs by
-              cause. It also shows the billing patterns that let the backlog build.
-            </p>
+        {/* Desktop: the two notched cards stacked in the left column; the illustration on top of the cleanup report card in
+            the right column. Phones and tablets: everything in one column (cards, illustration, report card). */}
+        {/* items-end: the "After We Take Over" card and the cleanup report card share one bottom line */}
+        <div className="grid grid-cols-1 items-end gap-10 pt-4 lg:grid-cols-2">
+          <div className="flex flex-col gap-6">
+            {COLUMNS.map((column) => (
+              <NotchCard key={column.title} {...column} />
+            ))}
           </div>
 
-          <div className="mx-auto w-full max-w-[480px]">
-            <SectionImage src={SECTION_IMAGE} shape="aspect-[6/5]" fit="contain" />
+          {/* 6px gap = the purple strip's overhang above the card, so the picture's bottom meets the strip */}
+          <div className="flex flex-col gap-1.5">
+            <div className="mx-auto w-full max-w-[420px]">
+              <SectionImage src={SECTION_IMAGE} shape="aspect-[6/5]" fit="contain" className="object-bottom" />
+            </div>
+
+            {/* Cleanup report card with a purple strip along its top edge */}
+            <div className="relative mx-auto w-full max-w-[520px] rounded-[12px] bg-[#f3eef5] px-8 pb-9 pt-10 shadow-[0_10px_24px_rgba(50,15,60,0.14)] sm:px-12">
+              <span aria-hidden="true" className="absolute -top-1.5 left-8 right-14 h-3 rounded-full bg-[#591e60]" />
+              <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">Your Cleanup Report</h3>
+              <p className="mt-3 text-[16px] leading-[1.6] text-[#333333]">
+                Once the cleanup is done, you get a report with dollars recovered, claims still open, and recommended write-offs by
+                cause. It also shows the billing patterns that let the backlog build.
+              </p>
+            </div>
           </div>
         </div>
       </div>

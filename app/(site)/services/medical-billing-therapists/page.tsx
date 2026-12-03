@@ -1,4 +1,5 @@
 import Hero from "@/components/services/medical-billing-therapists/Hero";
+import type { CtaStat } from "@/components/FinalCtaCard";
 import Stats from "@/components/services/medical-billing-therapists/Stats";
 import Services from "@/components/services/medical-billing-therapists/Services";
 import WhoWeWorkWith from "@/components/services/medical-billing-therapists/WhoWeWorkWith";
@@ -26,6 +27,14 @@ export const metadata = pageMetadata(PAGE);
 // ============================================================================
 // MAIN COMPONENT
 // ============================================================================
+// Closing CTA stats (same text as the correct-content site)
+const CLOSING_STATS: CtaStat[] = [
+  { value: "Short Pays", label: "Flagged against your contracted rate", icon: "/icons/cta/first-pass-rate.webp" },
+  { value: "Auth Renewals", label: "Filed before visits run out", icon: "/icons/cta/days-to-first-claim.webp" },
+  { value: "Appeals Included", label: "Every denial traced and worked", icon: "/icons/cta/hipaa-baa.webp" },
+  { value: "Old AR", label: "Closest to deadline worked first", icon: "/icons/cta/therapy-practices.webp" },
+];
+
 export default function PtHeroAndServices() {
   return (
     <div className="therapy-fonts">
@@ -112,8 +121,8 @@ export default function PtHeroAndServices() {
       {/* =====================================================================
           SECTION 11: FINAL CTA (the homepage's quote banner, with this page's copy)
           ===================================================================== */}
-      <FinalCTA
-        eyebrow="Next Step"
+      <FinalCTA stats={CLOSING_STATS} illustration="man"
+        eyebrow="Your Written Rate"
         heading={
           <>
             Hand Off the <span className="text-[#d95959]">Billing</span> and Keep Your Clinical Hours
@@ -125,6 +134,7 @@ export default function PtHeroAndServices() {
           </>
         }
         source="Medical Billing Therapists Final CTA"
+        buttonLabel="Get My Therapy Billing Rate"
       />
     </div>
   );

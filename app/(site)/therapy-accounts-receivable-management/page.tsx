@@ -11,7 +11,6 @@ import WhyOutsource from "@/components/services/accounts-receivable/WhyOutsource
 import FAQ from "@/components/services/accounts-receivable/FAQ";
 import ClosingCta from "@/components/services/accounts-receivable/ClosingCta";
 import MobileStickyBar from "@/components/services/accounts-receivable/MobileStickyBar";
-import { CTA_LABEL } from "@/components/services/accounts-receivable/constants";
 import { BoxedCtaBanner } from "@/components/services/occupational-therapy/ui";
 import { PageSchema, absoluteUrl, pageMetadata, serviceSchema } from "@/libs/seo";
 
@@ -28,7 +27,7 @@ const OG = {
 };
 
 // Update when the page content changes (WebPage dateModified)
-const DATE_MODIFIED = "2026-11-19";
+const DATE_MODIFIED = "2026-12-03";
 
 const baseMetadata = pageMetadata(PAGE);
 
@@ -96,15 +95,14 @@ export default function TherapyAccountsReceivableManagementPage() {
         soft
         statement="If any of these eight has no owner at your practice today, "
         accent="that's where we'd start."
-        button={CTA_LABEL}
+        button="Map My AR Follow-Up"
       />
 
       {/* SECTION 4: BACKLOG CLEANUP, then its CTA banner */}
       <BacklogCleanup />
-      <BoxedCtaBanner highlight="those acceptance reports"
-        statement="Switching soon? Talk to us before your current biller's access ends, "
-        accent="so those acceptance reports come with you."
-        button={CTA_LABEL}
+      <BoxedCtaBanner highlight="biller's access ends"
+        statement="Switching billers soon? Talk to us before your current biller's access ends."
+        button="Plan My Billing Handover"
       />
 
       {/* SECTION 5: ONGOING FOLLOW-UP BY AGING BUCKET */}
@@ -119,7 +117,7 @@ export default function TherapyAccountsReceivableManagementPage() {
         soft
         statement="If one of these rows sounds like your aging report, "
         accent="bring it to your free backlog review."
-        button={CTA_LABEL}
+        button="Review My Aging Report"
       />
 
       {/* SECTION 8: MONTHLY AR REPORT */}
@@ -129,9 +127,11 @@ export default function TherapyAccountsReceivableManagementPage() {
       <WhyOutsource />
       <BoxedCtaBanner highlight="Start with the backlog"
         soft
+        eyebrow="Cleanup First"
         statement="Not ready to hand over everything? "
         accent="Start with the backlog and decide on the rest later."
-        button={CTA_LABEL}
+        line="Weekly AR follow-up can wait until you've seen the cleanup."
+        button="Book My Backlog Cleanup"
       />
 
       {/* SECTION 10: REVIEWS — hidden until three real, named client quotes exist, each with written permission. */}

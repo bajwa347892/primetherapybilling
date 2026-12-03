@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import FinalCtaCard from "@/components/FinalCtaCard";
+import FinalCtaCard, { type CtaStat } from "@/components/FinalCtaCard";
 import { BILLING_RATE_MIN, formatPct } from "@/config/pricing";
 
 type FinalCTAProps = {
@@ -14,6 +14,10 @@ type FinalCTAProps = {
   trustPoints?: string[];
   // Dark purple card (the default); false gives the old white card
   dark?: boolean;
+  // Illustration on the right of the card: the woman (default) or the man
+  illustration?: "woman" | "man";
+  // The page's own stats in place of the card's default set
+  stats?: CtaStat[];
 };
 
 const DEFAULT_HEADING = (
@@ -38,6 +42,8 @@ export default function FinalCTA({
   description = DEFAULT_DESCRIPTION,
   buttonLabel = "Get My Billing Quote",
   dark = true,
+  illustration,
+  stats,
 }: FinalCTAProps = {}) {
-  return <FinalCtaCard eyebrow={eyebrow} heading={heading} description={description} ctaLabel={buttonLabel} dark={dark} />;
+  return <FinalCtaCard eyebrow={eyebrow} heading={heading} description={description} ctaLabel={buttonLabel} dark={dark} illustration={illustration} stats={stats} />;
 }

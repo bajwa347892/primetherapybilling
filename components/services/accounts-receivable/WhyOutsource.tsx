@@ -11,12 +11,12 @@ const LINK_CLASS = "font-semibold underline underline-offset-2 hover:text-[#d959
 // Each card's image link goes in `image`; until then the card shows a dashed placeholder
 const COLUMNS: { image: string; title: string; text: ReactNode }[] = [
   {
-    image: "",
+    image: "/imgs/accounts-receivable-management/why%20prime/Therapy%20Claims%20Only.webp",
     title: "Therapy Claims Only",
     text: "Every claim we work is a therapy claim. The rules that stall PT, OT, speech, ABA, and mental health AR are what our team handles all day. Your backlog doesn't come with a learning curve.",
   },
   {
-    image: "",
+    image: "/imgs/accounts-receivable-management/why%20prime/The%20Fastest%20Channel.webp",
     title: "The Fastest Channel",
     text: (
       <>
@@ -31,7 +31,7 @@ const COLUMNS: { image: string; title: string; text: ReactNode }[] = [
     ),
   },
   {
-    image: "",
+    image: "/imgs/accounts-receivable-management/why%20prime/Fixes%20at%20the%20Source.webp",
     title: "Fixes at the Source",
     text: (
       <>
@@ -56,12 +56,12 @@ const COLUMNS: { image: string; title: string; text: ReactNode }[] = [
     ),
   },
   {
-    image: "",
+    image: "/imgs/accounts-receivable-management/why%20prime/Your%20EHR%20Stays%20Put.webp",
     title: "Your EHR Stays Put",
     text: "Our team logs into your current EHR and clearinghouse, whether that's WebPT, CentralReach, SimplePractice, TherapyNotes, or another system. A business associate agreement is signed before we open a single claim, and none of your data has to move.",
   },
   {
-    image: "",
+    image: "/imgs/accounts-receivable-management/why%20prime/every%20Touch%20on%20Record.webp",
     title: "Every Touch on Record",
     text: "Each payer answer and refile goes into the claim notes in your own system, with the date and any call reference. If you ever move on from us, the full history stays with you.",
   },
@@ -70,8 +70,8 @@ const COLUMNS: { image: string; title: string; text: ReactNode }[] = [
 // Column card (same card as the Denial Management "Why Outsource" section), with two looks stacked in the same
 // space so the card is always the height of the taller one and never changes size between them:
 // - Resting look: image on top fading into a lilac gradient body, purple title and the text clipped to three lines.
-// - Open look (hovering or focusing the "Explore more" button on devices with a pointer, or tapping the card on touch
-//   screens): a deep purple gradient card with a coral title and the full text in white.
+// - Open look (hovering the card or focusing the "Explore more" button on devices with a pointer, or tapping the card
+//   on touch screens): a deep purple gradient card with a coral title and the full text in white.
 // The "Explore more" button sits in one fixed spot at the foot of the card in both looks and links to the
 // Contact Us page.
 // Images show a dashed placeholder until their link is filled in.
@@ -84,10 +84,6 @@ function ColumnCard({ image, title, text }: { image: string; title: string; text
     if (window.matchMedia("(hover: none)").matches) setOpen((value) => !value);
   };
 
-  // On devices with a pointer, hovering the "Explore more" button shows the full content
-  const showOnPointer = (value: boolean) => () => {
-    if (window.matchMedia("(hover: hover)").matches) setOpen(value);
-  };
 
   return (
     <article
@@ -96,46 +92,46 @@ function ColumnCard({ image, title, text }: { image: string; title: string; text
     >
       {/* Resting look */}
       <div
-        className={`col-start-1 row-start-1 flex flex-col bg-white transition-opacity duration-300 ${
-          open ? "opacity-0" : "opacity-100"
+        className={`col-start-1 row-start-1 flex flex-col bg-gradient-to-b from-[#f4eef6] to-[#c4a6d0] transition-opacity duration-300 ${
+          open ? "opacity-0" : "opacity-100 group-hover:opacity-0"
         }`}
       >
         <div className="relative">
-          <SectionImage src={image} shape="aspect-[5/2]" className="rounded-none!" />
+          {/* Shorter 16:9 slot with the whole picture inside it; multiply blending turns the picture's white background
+              into the card's lilac, so it doesn't show as a white box */}
+          <SectionImage src={image} shape="aspect-[16/9]" fit="contain" className="rounded-none! mix-blend-multiply" />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent to-white"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent to-[#ddcce3]"
           />
         </div>
-        {/* Bottom padding leaves room for the button (24px below it + 34px button + 20px above it) */}
-        <div aria-hidden="true" inert className="flex flex-1 flex-col px-7 pt-5 pb-[78px] text-left">
+        {/* Bottom padding leaves room for the button (16px below it + 40px button + 12px above it) */}
+        <div aria-hidden="true" inert className="flex flex-1 flex-col px-7 pt-3 pb-[68px] text-left">
           {/* Same title and text as the open look, so screen readers and keyboards only meet it once */}
           <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">{title}</h3>
-          <p className="mt-4 line-clamp-3 text-[16px] leading-[1.6]" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>{text}</p>
+          <p className="mt-2 line-clamp-3 text-[16px] leading-[1.6]" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>{text}</p>
         </div>
       </div>
 
       {/* Open look */}
       <div
         className={`col-start-1 row-start-1 flex flex-col bg-[#591e60] transition-opacity duration-300 ${
-          open ? "opacity-100" : "opacity-0"
+          open ? "opacity-100" : "opacity-0 group-hover:opacity-100"
         }`}
       >
         {/* No image in the open look, so the full text fits in a shorter card */}
-        <div className="flex flex-1 flex-col px-7 pt-7 pb-[78px] text-left">
+        <div className="flex flex-1 flex-col px-7 pt-7 pb-[68px] text-left">
           <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#d95959]">{title}</h3>
-          <p className="mt-4 text-[16px] leading-[1.6] text-white">{text}</p>
+          <p className="mt-2 text-[16px] leading-[1.6] text-white">{text}</p>
         </div>
       </div>
 
       {/* One button for both looks, fixed at the foot of the card */}
-      <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center px-7">
+      <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center px-7">
         <Link href="/contact-us"
-          onMouseEnter={showOnPointer(true)}
-          onMouseLeave={showOnPointer(false)}
           onFocus={() => setOpen(true)}
           onBlur={() => setOpen(false)}
-          className="btn-hover inline-flex min-h-[34px] w-full max-w-[200px] items-center justify-between gap-3 rounded-lg bg-[#591e60] px-4 text-[14px] font-medium text-white shadow-sm transition-colors"
+          className="btn-hover inline-flex min-h-[40px] w-full max-w-[200px] items-center justify-between gap-3 rounded-lg border-2 border-[#591e60] bg-white text-[#591e60] [--btn-hover-fill:#d95959]! [--btn-hover-ink:#ffffff]! px-4 text-[14px] font-medium shadow-sm transition-colors"
         >
           Explore more
           <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">

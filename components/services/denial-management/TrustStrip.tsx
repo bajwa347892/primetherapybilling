@@ -1,10 +1,13 @@
 import StatsPanel, { type StatItem } from "@/components/StatsPanel";
+import { STANDALONE } from "@/config/pricing";
+import { COMPANY_STATS } from "@/config/stats";
 
 const STATS: StatItem[] = [
-  { stat: "5", label: "Therapy Disciplines", desc: "PT, OT, SLP, ABA, and mental health" },
-  { stat: "48 Hrs", label: "Denial Triage", desc: "From remittance to coded denial" },
+  { stat: `${STANDALONE.denialManagementPctOfRecovered}%`, label: "Of Recovered Payments", desc: "Standalone denial work, charged on what's paid" },
+  // Change Healthcare 2020 Revenue Cycle Denials Index (102 million claims); no live URL since the Optum acquisition, so the source is named in text
+  { stat: "86%", label: "Denials Avoidable", desc: "Potentially avoidable, per Change Healthcare's 2020 index" },
+  { stat: COMPANY_STATS.cleanClaimRate, label: "Clean Claim Rate", desc: "Fewer denials to work in the first place" },
   { stat: "Monthly", label: "Denial Review Call", desc: "With your dedicated specialist" },
-  { stat: "BAA", label: "Signed First", desc: "Before any patient data reaches us" },
 ];
 
 // SECTION 2: TRUST STRIP (the shared stats panel used under every service-page hero, then its source line)
@@ -12,9 +15,6 @@ export default function TrustStrip() {
   return (
     <section className="font-body w-full bg-white pb-[60px]">
       <StatsPanel items={STATS} animated className="font-body" />
-      <p className="mx-auto mt-4 max-w-[1320px] px-4 text-center text-[13px] leading-[1.5] text-[#591e60]">
-        The 48-hour triage time is our standard service target.
-      </p>
     </section>
   );
 }

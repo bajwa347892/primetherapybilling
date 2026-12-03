@@ -7,6 +7,7 @@ import { HeroActions } from "@/components/HeroActions";
 import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { BILLING_RATE_MIN, formatPct, formatUsd } from "@/config/pricing";
+import FormPrivacyNote from "@/components/FormPrivacyNote";
 
 // Per-session cost at the lowest published rate, for a $150 psychotherapy session (pricing rule: "from" the lowest rate)
 const SAMPLE_SESSION = 150;
@@ -93,7 +94,7 @@ export default function Hero() {
           </p>
 
           {/* Button row is capped so the buttons do not stretch across the whole column. From xl up, where the column is wide enough, the first button is sized to its long label and the call button takes the rest; below that the two share the row equally */}
-          <div className="w-full max-w-[680px] md:max-[1025px]:[&>.hero-button-group]:grid-cols-[auto_minmax(0,1fr)]! xl:[&>.hero-button-group]:grid-cols-[auto_minmax(0,1fr)]!">
+          <div className="w-full max-w-[620px] md:max-[1025px]:[&>.hero-button-group]:grid-cols-[auto_minmax(0,1fr)]! xl:[&>.hero-button-group]:grid-cols-[auto_minmax(0,1fr)]!">
             <HeroActions>
               <Link href="/contact-us"
                 className="btn-hover bg-[#591e60] hover:bg-[#431448] text-white font-semibold text-[16px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-[3px] shadow-sm transition-all duration-200 cursor-pointer"
@@ -156,7 +157,7 @@ export default function Hero() {
                 onSubmit={handleSubmit}
                 className="px-[11%] sm:px-[12%] pt-4 sm:pt-5 pb-7 sm:pb-8 flex flex-col gap-3 sm:gap-3.5"
               >
-                <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3.5 sm:gap-4">
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <label className="text-[14px] font-normal text-gray-700 text-left">
                       Full name
@@ -265,6 +266,7 @@ export default function Hero() {
                       {error}
                     </span>
                   )}
+                  <FormPrivacyNote />
                 </div>
               </ValidatedForm>
             </div>

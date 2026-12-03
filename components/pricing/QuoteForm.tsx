@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { BILLING_TIERS } from "@/config/pricing";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 // The collections bands are the billing tiers from config/pricing.ts, so the form always matches the published rates
 const COLLECTION_BANDS = BILLING_TIERS.map((tier) => tier.range.replace("/mo", ""));
@@ -231,7 +232,7 @@ export default function QuoteForm() {
               )}
 
               <p className="font-body text-[12px] italic text-[#591e60] tracking-tight font-normal text-center">
-                A therapy billing specialist replies within one business day.
+                {FORM_PRIVACY_NOTE}
               </p>
             </div>
           </ValidatedForm>

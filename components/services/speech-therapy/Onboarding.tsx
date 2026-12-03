@@ -7,36 +7,36 @@ const STEPS = [
   {
     title: "Free Reimbursement Review",
     when: "Before signing",
-    description: "We check recent claims and open AR and show you what's recoverable.",
+    description: "Recent claims and open AR get checked, so you see what is recoverable before committing to anything.",
     icon: "/cards%20imgs/Speech%20Therapy%20Billing/How%20Onboarding%20Works/Free%20Reimbursement%20Review.webp",
   },
   {
     title: "Discovery and Access",
-    when: "Day 1",
-    description: "We map your payer mix and connect to your EHR and clearinghouse.",
+    when: "At kickoff",
+    description: "Your payer mix gets mapped and your EHR and clearinghouse access is set up, with your SLPs documenting exactly where they do today.",
     icon: "/cards%20imgs/Speech%20Therapy%20Billing/How%20Onboarding%20Works/Discovery%20and%20Access.webp",
   },
   {
     title: "Setup",
-    when: "Days 2 to 3",
-    description: "We build GN, KX, and 2027 timed code rules into your charge templates and verify ERA and EFT routing.",
+    when: "Before the first claim",
+    description: "GN, KX, the 2027 timed codes, and your fee schedules get built into your charge templates, and ERA and EFT routing is verified.",
     icon: "/cards%20imgs/Speech%20Therapy%20Billing/How%20Onboarding%20Works/Setup.webp",
   },
   {
     title: "First Clean Claims",
-    when: "Days 5 to 7",
-    description: "Claims go out after a setup audit of NPI, taxonomy, fee schedule, and modifiers.",
+    when: "As soon as setup clears",
+    description: "Claims go out after a setup audit of NPI, taxonomy, fee schedule, and modifiers, so your billing never pauses during the switch.",
     icon: "/cards%20imgs/Speech%20Therapy%20Billing/How%20Onboarding%20Works/First%20Clean%20Claims.webp",
   },
   {
     title: "Old AR Recovery",
-    when: "From day 1",
-    description: "We work claims still inside timely filing first. Nothing writes off without your sign-off.",
+    when: "Runs in parallel",
+    description: "Your backlog is worked alongside new claims, starting with anything still inside timely filing. Nothing writes off without your sign-off.",
     icon: "/cards%20imgs/Speech%20Therapy%20Billing/How%20Onboarding%20Works/Old%20AR%20Recovery.webp",
   },
   {
     title: "First Monthly Report",
-    when: "Day 30",
+    when: "Your first month",
     description: "Your dedicated specialist reviews collections by payer and AR aging with you.",
     icon: "/cards%20imgs/Speech%20Therapy%20Billing/How%20Onboarding%20Works/First%20Monthly%20Report.webp",
   },
@@ -62,15 +62,10 @@ export default function Onboarding() {
           eyebrow="How Onboarding Works"
           heading={
             <>
-              Switch <Accent>Speech Therapy Billing Companies</Accent> Without Missing a Week of Claims
+              Switch <Accent>Speech Therapy Billing Companies</Accent> Without a Gap in Your Revenue
             </>
           }
-          // One line on desktop (1280px and up), centred even though it is wider than the intro box; it wraps normally on smaller screens
-          intro={
-            <span className="xl:relative xl:left-1/2 xl:inline-block xl:-translate-x-1/2 xl:whitespace-nowrap">
-              Prime Therapy Billing takes over your speech pathology billing in about a week, and your SLPs keep documenting where they do today.
-            </span>
-          }
+          intro="Switching billers is where practices lose a month of cash flow. Prime Therapy Billing runs onboarding so claims keep going out during the transition. Your old AR backlog gets worked at the same time, so nothing sits waiting for the handover to finish."
         />
 
         {/* Narrower than the page so each icon sits close to its text */}

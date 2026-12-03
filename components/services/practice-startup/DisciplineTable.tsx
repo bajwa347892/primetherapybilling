@@ -64,7 +64,7 @@ function CodeList({ codes }: { codes: string }) {
 // each discipline's billing page.
 export default function DisciplineTable() {
   return (
-    <section id={DISCIPLINE_LAUNCH_ID} className={`scroll-mt-24 font-body w-full bg-white ${SECTION_PADDING} overflow-hidden`}>
+    <section id={DISCIPLINE_LAUNCH_ID} className={`scroll-mt-24 font-body w-full bg-[#fbf6fa] ${SECTION_PADDING} overflow-hidden`}>
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
           wideIntro

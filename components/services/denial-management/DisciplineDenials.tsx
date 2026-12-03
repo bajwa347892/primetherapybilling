@@ -46,7 +46,7 @@ export default function DisciplineDenials() {
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
           onWhite={false}
-          eyebrow="By Discipline"
+          eyebrow="Payer-Specific Rules"
           heading={
             <>
               <Accent>Denial Management for Therapists</Accent>, Discipline by Discipline
@@ -59,7 +59,7 @@ export default function DisciplineDenials() {
           <p className="mb-4 text-center text-[14px] leading-[1.5] text-[#591e60]">
             Physical therapy, occupational therapy, speech therapy, ABA, and mental health claim denials we work.
           </p>
-          <DataTable headers={["Discipline or Payer", "Denials We Work"]} rows={ROWS} plain />
+          <DataTable headers={["Discipline or Payer", "Denials We Work"]} rows={ROWS} plain lastColumnBold={false} />
         </div>
       </div>
     </section>

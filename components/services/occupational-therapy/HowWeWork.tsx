@@ -6,17 +6,17 @@ import { SECTION_PADDING, SectionHeader, Accent } from "./ui";
 const STEPS = [
   {
     title: "Free Billing Assessment",
-    description: "We review a sample of your recent OT claims and open AR, then show you what's fixable before you sign anything.",
+    description: "A sample of your recent OT claims and open AR gets reviewed, and you see what's fixable before you sign anything.",
     icon: "/cards%20imgs/Occupational%20Therapy%20Billing/How%20Onboarding%20Works/Free%20Billing%20Assessment.webp",
   },
   {
     title: "Setup and Onboarding",
-    description: "We connect to your EHR, confirm each OT's payer enrollment and taxonomy, and build GO and CO rules into your charge templates.",
+    description: "Your EHR gets connected, and each OT's payer enrollment and taxonomy is confirmed. GO and CO rules are then built into your charge templates.",
     icon: "/cards%20imgs/Occupational%20Therapy%20Billing/How%20Onboarding%20Works/Setup%20and%20Onboarding.webp",
   },
   {
     title: "First Clean Claims",
-    description: "Most practices submit live claims within 5 to 7 business days of signing, once credentialing is confirmed active.",
+    description: "Live claims start going out once each OT's credentialing is confirmed active, every one scrubbed against the rules set up during onboarding.",
     icon: "/cards%20imgs/Occupational%20Therapy%20Billing/How%20Onboarding%20Works/First%20Clean%20Claims.webp",
   },
   {
@@ -59,7 +59,7 @@ export default function HowWeWork() {
               A Simple <Accent>Six-Step Process</Accent> From First Call to Paid OT Claims
             </>
           }
-          intro="Switching billers shouldn't stall your cash flow. Here's how our OT billing services take over without missing a week of claims."
+          intro="Switching billers shouldn't stall your cash flow. Here's how Prime Therapy Billing takes over your OT claims, starting with a free claim review and ending in a monthly report."
         />
 
         {/* Narrower than the page so each icon sits close to its text */}

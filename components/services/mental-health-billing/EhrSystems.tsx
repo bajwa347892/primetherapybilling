@@ -23,7 +23,7 @@ const PLATFORMS: { title: string; logo: string; alt?: string }[] = [
 // SECTION 8B: EHR AND EMR SYSTEMS (same logo-strip design as the homepage "Your Platform" section)
 export default function EhrSystems() {
   return (
-    <section className="w-full bg-white py-[clamp(48px,7vw,60px)] overflow-hidden">
+    <section className="w-full bg-[#fbf6fa] py-[clamp(48px,7vw,60px)] overflow-hidden">
       <div className="mx-auto w-[92%] max-w-[1320px] flex flex-col items-center text-center">
         <Reveal preset="blurUp" className="mb-4 sm:mb-5">
           <span className="font-heading bg-white text-[#591e60] border border-[#591e60] px-[14px] py-[5px] text-[13px] font-semibold tracking-wide rounded-full inline-block shadow-sm">

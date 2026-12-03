@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
 import { FaqSchema } from "@/libs/seo";
-import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
 import { BUSINESS_PHONE } from "@/config/contact";
 import { COMPANY_STATS } from "@/config/stats";
 import { BILLING_RATE_MIN, BILLING_TERMS, CREDENTIALING, formatPct, formatUsd } from "@/config/pricing";
@@ -122,11 +121,6 @@ export default function FAQ() {
           </>
         }
         intro={<>Answers for PT practice owners comparing billing partners, from what Prime Therapy Billing charges to how switching&nbsp;works.</>}
-        cta={
-          <Link href="/contact-us" className={CTA_BUTTON_CLASS}>
-            Talk to a PT Billing Expert
-          </Link>
-        }
         items={FAQS.map((item) => ({ question: item.text, answer: item.rich ?? item.answer }))}
         imageAlt="Physical therapy practice owners discussing billing questions"
       />

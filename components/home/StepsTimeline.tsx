@@ -15,7 +15,7 @@ export default function StepsTimeline() {
 
         {/* Section Heading H2: Desktop 42px, Mobile 30-34px */}
         <Reveal as="h2" preset="blurUp" delay={0.1} className="font-heading max-w-3xl text-[clamp(30px,3vw,42px)] font-extrabold text-[#591e60] tracking-tight leading-[1.15]">
-          From First Call to <span className="text-[#d95959]">Live Claims</span> in Under a Week
+          From First Call to <span className="text-[#d95959]">Live Claims</span> Without a Revenue Gap
         </Reveal>
         {/* Body Regular: 16px */}
         <Reveal as="p" preset="blurUp" delay={0.2} className="font-body max-w-3xl lg:max-w-none lg:whitespace-nowrap text-[18px] leading-relaxed tracking-normal mt-[15px] mb-[30px]" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
@@ -25,9 +25,9 @@ export default function StepsTimeline() {
         <div className="w-full max-w-5xl flex flex-col gap-3">
           {[
             { title: "The Review", desc: "You send last month's claims and denials. We come back with what should have collected, what didn't, and a rate in writing before you commit to anything." },
-            { title: "Access and Audit", desc: "You give us your EHR and clearinghouse. We audit your open AR the same day and prioritize by filing deadline. Nothing changes in how your clinicians document or how the front desk schedules." },
-            { title: "Payer Setup", desc: "Enrollments confirmed, ERA and EFT routing verified, and claim rules configured per payer. Two to three days, and it happens while your practice keeps running exactly as it was." },
-            { title: "First Claims", desc: "Clean claims go out by day five to seven, after a setup audit on NPI, taxonomy, fee schedule, and modifier rules. If claim one denies, we find the error before claim two." },
+            { title: "Access and Audit", desc: "You give us your EHR and clearinghouse. We audit your open AR first and prioritize it by filing deadline. Nothing changes in how your clinicians document or how the front desk schedules." },
+            { title: "Payer Setup", desc: "Enrollments confirmed, ERA and EFT routing verified, and claim rules configured per payer. It all happens while your practice keeps running exactly as it was." },
+            { title: "First Claims", desc: "Clean claims go out after a setup audit on NPI, taxonomy, fee schedule, and modifier rules. If claim one denies, we find the error before claim two." },
             { title: "Your First Report", desc: "Day 30. Collection rate by payer, denial rate by code, AR aging, and first-pass rate, with recovered AR shown next to your first month of Prime claims." }
           ].map((item, index) => {
             const isPurple = index % 2 === 0;

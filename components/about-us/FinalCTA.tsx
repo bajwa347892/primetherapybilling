@@ -1,4 +1,4 @@
-import FinalCtaCard from "@/components/FinalCtaCard";
+import FinalCtaCard, { type CtaStat } from "@/components/FinalCtaCard";
 
 // Button label when a page doesn't set its own (the old form's heading was "Get Your Free Review")
 const DEFAULT_CTA_LABEL = "Get My Free Review";
@@ -22,6 +22,12 @@ type FinalCTAProps = {
   formId?: string;
   // Band behind the card: none (white, the default), deep purple, or the light #fbf6fa
   background?: "purple" | "light" | "none";
+  // 60px of space above the card (white band only); off by default
+  padTop?: boolean;
+  // Illustration on the right of the card: the woman (default) or the man
+  illustration?: "woman" | "man";
+  // The page's own four stats in place of the card's default set
+  stats?: CtaStat[];
 };
 
 // Closing call-to-action shared by About Us and most service pages. Each page passes its own eyebrow, heading,
@@ -37,6 +43,9 @@ export default function AboutUsFinalCTA({
   leftCtaLabel,
   ctaNote,
   background,
+  padTop = false,
+  illustration,
+  stats,
 }: FinalCTAProps) {
   return (
     <FinalCtaCard
@@ -53,6 +62,9 @@ export default function AboutUsFinalCTA({
       ctaLabel={leftCtaLabel ?? DEFAULT_CTA_LABEL}
       note={ctaNote}
       background={background}
+      padTop={padTop}
+      illustration={illustration}
+      stats={stats}
     />
   );
 }

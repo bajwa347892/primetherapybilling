@@ -52,14 +52,14 @@ export default function Scorecard() {
         <H2 className="text-center max-w-[1000px] mb-3 sm:mb-4">
           How to Spot the <span className="text-[#d95959]">Best Outsourced Billing Service</span> for Therapy Groups
         </H2>
-        <p className="max-w-[1320px] text-center text-gray-700 text-[16px] md:text-[18px] leading-[1.6] mb-10 sm:mb-14">
+        <p className="max-w-[1320px] text-center text-gray-700 text-[16px] md:text-[18px] leading-[1.6] mb-[30px]">
           Most billing companies say they handle groups. Fewer can show you how. These seven checks only matter once your practice has a second clinician, and each one costs money when nobody owns it. Ask any group billing company all seven before you sign.
         </p>
 
         {/* Scorecard in the site-wide table design (DataTable): purple header with the last column in coral,
             white rows, bold purple first and last columns */}
         <div className="w-full">
-          <DataTable headers={["The Check", "Ask This", "A Good Answer Sounds Like"]} rows={CHECKS.map((row) => [row.check, row.ask, row.good])} />
+          <DataTable headers={["The Check", "Ask This", "A Good Answer Sounds Like"]} rows={CHECKS.map((row) => [row.check, row.ask, row.good])} lastColumnBold={false} />
         </div>
 
         <CtaBanner

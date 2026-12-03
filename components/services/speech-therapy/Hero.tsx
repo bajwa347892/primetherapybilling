@@ -7,6 +7,8 @@ import { HeroActions } from "@/components/HeroActions";
 import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { ASSESSMENT_FORM_ID } from "@/components/services/occupational-therapy/ui";
+import { BILLING_RATE_MIN, formatPct } from "@/config/pricing";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 const PRACTICE_TYPES = [
   "Solo SLP private practice",
@@ -95,9 +97,9 @@ export default function Hero() {
           {/* Answer block */}
           <p className="text-[18px] leading-[1.6] max-w-[740px] mb-4 sm:mb-5 mt-[15px] font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
             Prime Therapy Billing, a therapy-only billing company, provides speech therapy billing services that help
-            speech-language pathology (SLP) practices collect what payers owe. We verify benefits, code each session, submit
-            claims with the GN modifier (the SLP plan of care code), appeal denials, recover underpayments, and work accounts
-            receivable (AR). Pricing starts at 2.99% of collections, with no setup fee.
+            speech-language pathology (SLP) practices collect what payers owe. Its SLP team verifies benefits, codes each
+            session, submits claims with the GN modifier (the SLP plan of care code), appeals denials, recovers underpayments,
+            and works accounts receivable (AR). SLP billing runs from {formatPct(BILLING_RATE_MIN)} of monthly collections, and setup costs nothing.
           </p>
 
           <p className="text-[16px] md:text-[17px] leading-[1.6] max-w-[740px] mb-4 font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
@@ -106,8 +108,9 @@ export default function Hero() {
           </p>
 
           <p className="text-[16px] md:text-[17px] leading-[1.6] max-w-[740px] mb-8 sm:mb-10 font-normal" style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}>
-            We go after that money. Our SLP billing team checks claims before submission, matches each payment to your
-            contract, appeals denials, and bills longer sessions with every add-on unit the 2027 codes (92654 to 92663) allow.
+            That money is still yours to collect. Every claim gets checked before submission, and each payment gets matched to
+            your contract. Denials get appealed, and longer sessions get billed with every add-on unit the 2027 codes (92654 to
+            92663) allow.
           </p>
 
           <div className="w-full sm:max-w-[540px] sm:[&>.hero-button-group]:grid-cols-2! lg:max-xl:[&_.hero-call-button]:px-2! [&_.hero-call-button]:whitespace-nowrap">
@@ -117,6 +120,10 @@ export default function Hero() {
                 See SLP Billing Rates <span aria-hidden="true">→</span>
               </Link>
             </HeroActions>
+            {/* Byline under the buttons, inside their box so it is the same width */}
+            <p className="mt-3 font-body text-[12px] italic text-[#591e60] tracking-tight font-normal">
+              Clean claim rate across Prime Therapy Billing accounts. Rates match the pricing page.
+            </p>
           </div>
         </div>
 
@@ -161,7 +168,7 @@ export default function Hero() {
               <ValidatedForm onSubmit={handleSubmit} className="px-[11%] sm:px-[12%] pt-6 sm:pt-7 pb-9 sm:pb-11 flex flex-col gap-3">
                 {/* Too long for the band at a readable size, so it opens the form instead */}
                 <p className="text-center text-[14px] leading-snug text-[#591e60]/80">
-                  We&apos;ll find your missed reimbursement and map your 92507 sessions to the 2027 codes.
+                  Your missed reimbursement gets found, and your 92507 sessions get mapped to the 2027 codes.
                 </p>
                 <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 sm:gap-3.5">
                   <div className="flex min-w-0 flex-col gap-1.5">
@@ -300,7 +307,7 @@ export default function Hero() {
                     </span>
                   )}
                   <p className="text-[13px] text-gray-600 text-center mt-3 leading-snug">
-                    No setup fee, no long-term contract. HIPAA-compliant. A billing specialist replies within one business day.
+                    {FORM_PRIVACY_NOTE}
                   </p>
                 </div>
               </ValidatedForm>

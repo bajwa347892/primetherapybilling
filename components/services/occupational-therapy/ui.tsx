@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import GroupCtaBanner, { CTA_BUTTON_CLASS, CTA_SOLID_CLASS } from "@/components/group-practices/CtaBanner";
 import { BUSINESS_PHONE } from "@/config/contact";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 // Shared pieces for the Occupational Therapy Billing Services page sections.
 // They follow the site scale used on the other service pages: 1320px content width, 60px section padding,
@@ -93,7 +94,9 @@ export function CtaBanner({ heading, line, button, light = false }: { heading?: 
   }
 
   return (
-    <section className="font-body relative w-full bg-[#591e60] overflow-hidden py-[44px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16">
+    <section className="font-body relative w-full bg-[#591e60] overflow-hidden py-[44px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 isolate">
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <div className="absolute bottom-0 left-0 w-full pointer-events-none overflow-hidden leading-none z-0" aria-hidden="true">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -201,10 +204,13 @@ export function DataTable({
   headers,
   rows,
   firstColumnBold = true,
+  lastColumnBold = true,
 }: {
   headers: string[];
   rows: ReactNode[][];
   firstColumnBold?: boolean;
+  // false sets the last column at normal weight in the section description grey
+  lastColumnBold?: boolean;
   // Older options, kept so existing callers still compile: every table is now plain (white rows, no border or dividers)
   plain?: boolean;
   whiteRows?: boolean;
@@ -233,7 +239,9 @@ export function DataTable({
                     cellIndex === 0 && firstColumnBold
                       ? "font-heading font-extrabold text-[#591e60] whitespace-nowrap transition-colors duration-300 group-hover:text-[#d95959]"
                       : cellIndex === row.length - 1
-                        ? "font-bold text-[#591e60]"
+                        ? lastColumnBold
+                          ? "font-bold text-[#591e60]"
+                          : "font-normal text-[lab(27.1134_-0.956401_-12.3224)]"
                         : "text-[#333333]"
                   }`}
                 >

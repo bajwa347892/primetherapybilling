@@ -3,6 +3,9 @@
 import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
 import { FaqSchema } from "@/libs/seo";
+import { BILLING_RATE_MAX, BILLING_RATE_MIN, BILLING_TERMS, STANDALONE, formatPct, formatUsd } from "@/config/pricing";
+
+const { perBcbaPerMonth, overageEach } = BILLING_TERMS.abaPriorAuthFairUse;
 
 const LINK_CLASS = "font-semibold underline underline-offset-2 hover:text-[#f2b1b1]";
 
@@ -19,12 +22,24 @@ const faqItems = [
     ),
   },
   {
+    question: "How much does outsourced prior authorization cost?",
+    answer: (
+      <>
+        Prime Therapy Billing charges {formatUsd(STANDALONE.priorAuth)} per prior authorization and{" "}
+        {formatUsd(STANDALONE.priorAuthAba)} per ABA authorization when billing stays in-house, with a{" "}
+        {formatUsd(STANDALONE.monthlyMinimum)} monthly minimum. On full therapy RCM at {formatPct(BILLING_RATE_MIN)} to{" "}
+        {formatPct(BILLING_RATE_MAX)} of collections, authorizations are included, with ABA covered up to {perBcbaPerMonth} per
+        BCBA a month, then {formatUsd(overageEach)} each.
+      </>
+    ),
+  },
+  {
     question: "Does Medicare require prior authorization for physical therapy, and do you handle it?",
     answer: (
       <>
         Yes, we handle it wherever the plan requires it. Traditional Medicare doesn&apos;t use prior authorization for outpatient
         therapy, and its WISeR model leaves therapy out. Medicare Advantage is where the work is, since many plans review therapy,
-        including UnitedHealthcare&apos;s and most of Humana&apos;s. Prime Therapy Billing confirms each patient&apos;s Medicare
+        including UnitedHealthcare&apos;s and Humana&apos;s. Prime Therapy Billing confirms each patient&apos;s Medicare
         type before the first visit and files only where the plan needs a request.
       </>
     ),
@@ -33,10 +48,10 @@ const faqItems = [
     question: "Can you handle UnitedHealthcare Medicare Advantage prior authorization for therapy?",
     answer: (
       <>
-        Yes. In 2026, UnitedHealthcare Medicare Advantage reviews outpatient PT and OT through Optum, and Prime Therapy Billing
-        files those requests after the initial evaluation. For a new patient, the first six visits within eight weeks skip
-        clinical review, but the request is still due within 14 calendar days of starting care. Speech treatment codes came off
-        review on October 1, 2026. We check each plan&apos;s exceptions, since Dual Complete and some others are excluded.
+        Yes. UnitedHealthcare Medicare Advantage reviews outpatient therapy through its provider portal, managed in
+        Optum&apos;s systems, and Prime Therapy Billing files those requests after the initial evaluation. For a new patient, the
+        first six visits within eight weeks skip clinical review, but the request is still due within 14 calendar days of
+        starting care. We check each plan&apos;s exceptions, since Dual Complete and some others are excluded.
       </>
     ),
   },
@@ -126,8 +141,8 @@ const faqItems = [
     question: "Which payer portals and reviewers do you submit through?",
     answer: (
       <>
-        Whichever one the patient&apos;s plan names. In 2026 that includes the UnitedHealthcare Provider Portal for Optum&apos;s
-        therapy reviews, Cohere Health for most Humana Medicare Advantage plans, RadMD for Evolent programs, and state Medicaid
+        Whichever one the patient&apos;s plan names. That includes the UnitedHealthcare Provider Portal for Optum&apos;s
+        therapy reviews, Cohere Health for Humana Medicare Advantage therapy, RadMD for Evolent programs, and state Medicaid
         portals. Prime Therapy Billing submits on your practice&apos;s behalf and isn&apos;t affiliated with any reviewer. Our{" "}
         <Link href="/insurance-verification-for-therapists" className={LINK_CLASS}>
           insurance verification

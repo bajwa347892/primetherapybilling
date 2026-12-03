@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ChevronSteps, { type ChevronStep } from "@/components/services/ChevronSteps";
-import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
+import CtaBanner, { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
 
 // Step labels in place of day counts: switching timeframes are PENDING ops confirmation.
 // Mental-health-specific details (carve-outs, open authorizations, psychotherapy code payments) keep this distinct from
@@ -47,7 +47,7 @@ const TRANSITION_STEPS: ChevronStep[] = [
 // SECTION 8: SWITCHING OVER
 export default function SwitchingOver() {
   return (
-    <section className="w-full bg-[#fbf6fa] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative z-0">
+    <section className="w-full bg-white py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden relative z-0">
       <div className="max-w-[1320px] mx-auto">
         <div className="flex flex-col items-center text-center mb-4 sm:mb-6 max-w-4xl mx-auto">
           <div className="mb-3 sm:mb-4">
@@ -69,35 +69,21 @@ export default function SwitchingOver() {
         </div>
 
         <ChevronSteps steps={TRANSITION_STEPS} className="pt-1" />
-        <div className="relative overflow-hidden max-w-[1020px] mx-auto mt-8 sm:mt-10 rounded-[12px] bg-[#591e60] px-6 sm:px-14 py-6 sm:py-7 text-white shadow-lg flex flex-col items-center text-center">
-          {/* Decorative circles and rings on the left and right edges, behind the text */}
-          <svg aria-hidden="true" className="pointer-events-none absolute -left-[30px] top-1/2 h-[150px] w-[60px] -translate-y-1/2" viewBox="0 0 60 150" fill="none">
-            <circle cx="22" cy="28" r="20" stroke="#d95959" strokeWidth="2.5" opacity=".7" />
-            <circle cx="48" cy="62" r="5" fill="#d95959" opacity=".85" />
-            <circle cx="26" cy="108" r="14" stroke="#c79bcc" strokeWidth="2" opacity=".6" />
-            <circle cx="47" cy="136" r="4" fill="#c79bcc" opacity=".8" />
-          </svg>
-          <svg aria-hidden="true" className="pointer-events-none absolute -right-[30px] top-1/2 h-[150px] w-[60px] -translate-y-1/2" viewBox="0 0 60 150" fill="none">
-            <circle cx="34" cy="30" r="14" stroke="#c79bcc" strokeWidth="2" opacity=".6" />
-            <circle cx="13" cy="14" r="4" fill="#c79bcc" opacity=".8" />
-            <circle cx="38" cy="120" r="20" stroke="#d95959" strokeWidth="2.5" opacity=".7" />
-            <circle cx="12" cy="86" r="5" fill="#d95959" opacity=".85" />
-          </svg>
-
-          <h3 className="relative font-heading text-[20px] sm:text-[22px] font-extrabold leading-tight mb-2">
-            Already Have Claims Sitting Unpaid?
-          </h3>
-          <p className="relative max-w-[760px] text-[16px] leading-[1.6] text-white/90 text-balance">
-            Older unpaid claims from your previous biller get sorted by each payer&apos;s timely filing deadline, so the ones
-            closest to expiring get worked first. You approve every write-off before it happens.
-          </p>
-          {/* Confirmed by Hamza on 2026-11-25: older claims from a previous biller are worked under the same billing rate */}
-          <div className="relative font-body mt-4 w-full max-w-[320px]">
+        {/* The site's mid-page CTA banner (thick corner arcs, white heading with coral words); same text and link as before.
+            Confirmed by Hamza on 2026-11-25: older claims from a previous biller are worked under the same billing rate */}
+        <CtaBanner
+          className="mt-8 sm:mt-10 font-body"
+          eyebrow=""
+          highlight="Claims Sitting Unpaid"
+          description="Older unpaid claims from your previous biller get sorted by each payer's timely filing deadline, so the ones closest to expiring get worked first. You approve every write-off before it happens."
+          button={
             <Link href="/therapy-accounts-receivable-management" className={CTA_BUTTON_CLASS}>
               Get My Old Claims Reviewed
             </Link>
-          </div>
-        </div>
+          }
+        >
+          Already Have Claims Sitting Unpaid?
+        </CtaBanner>
       </div>
     </section>
   );

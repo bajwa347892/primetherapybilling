@@ -1,3 +1,4 @@
+import DarkSectionBg from "@/components/DarkSectionBg";
 // SECTION 6: THE PT BILLING DIFFERENCE (8-MINUTE RULE & MEDICARE MODIFIERS)
 export default function BillingDifference() {
   // --- [DATA: SECTION 6 - 8-MINUTE RULE DATA] ---
@@ -10,7 +11,9 @@ export default function BillingDifference() {
   ];
 
   return (
-    <section className="font-body w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 text-white relative overflow-hidden">
+    <section className="font-body w-full bg-[#591e60] py-[60px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 text-white relative overflow-hidden isolate">
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <div className="max-w-[1320px] mx-auto flex flex-col items-center">
         <div className="mb-4 sm:mb-5">
           <span className="font-heading bg-white text-[#591e60] border border-[#591e60] px-[14px] py-[5px] text-[13px] font-semibold tracking-wide rounded-full inline-block shadow-sm">

@@ -25,7 +25,7 @@ const CARDS: { title: string; text: string }[] = [
 // the top and centred text; then the policy as a full-width card in the same style in coral, and a text link to the hero form.
 export default function BeforeApproval() {
   return (
-    <section id={BEFORE_APPROVAL_ID} className={`scroll-mt-24 font-body w-full bg-[#fbf6fa] ${SECTION_PADDING} overflow-hidden`}>
+    <section id={BEFORE_APPROVAL_ID} className={`scroll-mt-24 font-body w-full bg-white ${SECTION_PADDING} overflow-hidden`}>
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
           onWhite={false}
@@ -53,7 +53,7 @@ export default function BeforeApproval() {
         </ul>
 
         {/* Policy card: same style as the cards above, in coral, full width with its text on the left */}
-        <div className="relative mt-6 overflow-hidden rounded-[12px] border-2 border-[#d95959] bg-white px-6 pb-6 pt-8 sm:px-10">
+        <div className="relative mx-auto mt-6 max-w-[1040px] overflow-hidden rounded-[12px] border-2 border-[#d95959] bg-white px-6 pb-6 pt-8 sm:px-10">
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-3 bg-[#d95959]" />
           <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]">One Rule Prime Won&apos;t Bend</h3>
           <p className="mt-2 text-[16px] leading-[1.6] text-[lab(27.1134_-0.956401_-12.3224)]">

@@ -2,18 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import RateChart from "@/components/services/occupational-therapy/RateChart";
 import { SECTION_PADDING, SectionHeader, Accent } from "@/components/services/occupational-therapy/ui";
+import { BILLING_RATE_MIN, formatPct } from "@/config/pricing";
 
 const COMPARISON = [
   {
     factor: "Cost",
     inHouse: "Salary, benefits, software, and clearinghouse fees, paid whether claims pay or not",
-    prime: "$399 flat under $10,000 a month, then 3.99% to 2.99% of collections",
+    prime: `From ${formatPct(BILLING_RATE_MIN)} of collections, set by your volume, with no cost on a claim that never pays`,
   },
-  { factor: "SLP rules", inHouse: "One person keeping up with GN, KX, and the 2027 timed codes", prime: "A therapy-only team billing SLP claims every day" },
-  { factor: "Software", inHouse: "You buy and run billing software", prime: "We bill inside your current EHR, with no platform fee" },
+  { factor: "SLP rules", inHouse: "One person keeping up with GN, KX, the 2027 timed codes, and every payer update", prime: "A therapy-only team billing SLP claims every day" },
+  { factor: "Software", inHouse: "You buy and run billing software", prime: "Billing runs inside your current EHR, with no platform fee" },
   { factor: "Coverage", inHouse: "Billing stalls during PTO, sick days, or turnover", prime: "A dedicated specialist backed by a full team" },
-  { factor: "Denials and AR", inHouse: "Worked when time allows", prime: "Appeals within 24 hours; AR follow-up from day 15" },
-  { factor: "Start and exit", inHouse: "Weeks to hire and train", prime: "Live claims in 5 to 7 business days; cancel with 30 days' notice" },
+  { factor: "Denials and AR", inHouse: "Worked when time allows", prime: "Denials and AR worked on a set schedule, with the status in your monthly report" },
+  { factor: "Start and exit", inHouse: "Weeks to hire and train", prime: "No hiring or training, and you can cancel with 30 days' notice" },
 ];
 
 const H3 = "font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-[#591e60]";
@@ -44,15 +45,13 @@ export default function Pricing() {
           // Two lines on desktop (1280px and up): a 1100px-wide box, centred even though it is wider than the intro box; it wraps normally on smaller screens
           intro={
             <span className="xl:relative xl:left-1/2 xl:inline-block xl:w-[1100px] xl:-translate-x-1/2">
-              Prime Therapy Billing is a therapy-only billing and credentialing company serving PT, OT, SLP, ABA, and mental health
-              practices nationwide. With our speech therapy billing services, your fee comes from collected revenue, so we earn more
-              when you do.
+              {`Speech therapy billing costs a percentage of what you collect, starting at ${formatPct(BILLING_RATE_MIN)} and set by your monthly volume. Prime Therapy Billing bills therapy claims only, so the fee comes out of collected revenue and a claim that never pays costs you nothing.`}
             </span>
           }
         />
 
         {/* 1. In-house biller vs Prime Therapy Billing */}
-        <h3 className={`${H3} mb-6 text-center`}>In-House Biller vs Prime Therapy Billing</h3>
+        <h3 className={`${H3} mb-6 text-center`}>In-house billing vs Prime Therapy Billing</h3>
         {/* Laptops and up: a three-column table on one white panel with a soft shadow (no row stripes).
             Below 1024px each factor becomes its own "versus" card (factor, the in-house answer,
             then Prime's answer), two side by side on tablets, so the Prime column is never cut off. */}
@@ -122,15 +121,16 @@ export default function Pricing() {
             </div>
           </div>
           </div>
-        </div>
 
-        <div className="mt-10 flex justify-center">
-          <Link
-            href="/pricing"
-            className="btn-hover [--btn-hover-ring:transparent]! inline-flex items-center justify-center gap-3 rounded-lg border-2 border-[#591e60] bg-white px-6 min-h-[48px] font-semibold text-[16px] text-[#591e60] transition-colors"
-          >
-            Compare All Pricing Tiers <span aria-hidden="true">→</span>
-          </Link>
+          {/* Link to the full pricing page, inside the panel along its bottom */}
+          <div className="col-span-full mt-6 flex justify-center">
+            <Link
+              href="/pricing"
+              className="btn-hover [--btn-hover-ring:transparent]! inline-flex items-center justify-center gap-3 rounded-lg border-2 border-[#591e60] bg-white px-6 min-h-[48px] font-semibold text-[16px] text-[#591e60] transition-colors"
+            >
+              Compare All Pricing Tiers <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

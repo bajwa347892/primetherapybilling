@@ -1,14 +1,15 @@
 import Link from "next/link";
 import SectionImage from "@/components/SectionImage";
 import { SECTION_PADDING, Eyebrow, Accent } from "@/components/services/occupational-therapy/ui";
+import { CREDENTIALING, formatUsd } from "@/config/pricing";
 
 // Paste the section image link here; until then a dashed placeholder holds its place
-const SECTION_IMAGE = "/cards%20imgs/Speech%20Therapy%20Billing/From%20Approval%20to%20Payment/From%20Approval%20to%20Payment.webp";
+const SECTION_IMAGE = "/cards%20imgs/Speech%20Therapy%20Billing/From%20Approval%20to%20Payment/From%20Approval%20to%20Payment%20v2.webp";
 
 const STEPS = [
   "Load each payer's effective date, which can reach back before the approval letter",
   "Bill the held sessions that fall inside that effective date",
-  "Match ERA and EFT to your billing account, so payments post the same week",
+  "Match ERA and EFT to your billing account, so payments post electronically from the start",
   "Confirm taxonomy 235Z00000X and group reassignment on the first claim",
 ];
 
@@ -32,7 +33,7 @@ export default function ApprovalToPayment() {
               style={{ color: "lab(27.1134 -0.956401 -12.3224)" }}
             >
               Every week between a new SLP&apos;s start date and payer approval is revenue waiting to be collected. Once
-              approval lands, our billing team takes over the same day:
+              approval lands, the billing team handles four steps right away:
             </p>
 
             <ul className="mt-6 w-full space-y-4 rounded-[12px] bg-white p-6 text-left shadow-[0_4px_16px_rgba(89,30,96,0.07)] sm:p-8">
@@ -45,8 +46,9 @@ export default function ApprovalToPayment() {
             </ul>
           </div>
 
-          {/* Capped below 1024px, so on tablets the image doesn't run the full width and twice the height of the list */}
-          <div className="mx-auto w-full max-w-[560px] lg:max-w-none">
+          {/* Capped below 1024px, so on tablets the image doesn't run the full width and twice the height of the list.
+              Desktop: scaled up 20% with a transform, which enlarges the picture without making the section taller */}
+          <div className="mx-auto w-full max-w-[560px] lg:max-w-none lg:scale-[1.2]">
             <SectionImage src={SECTION_IMAGE} shape="aspect-[4/3]" fit="contain" />
           </div>
         </div>
@@ -59,7 +61,7 @@ export default function ApprovalToPayment() {
           >
             insurance credentialing for therapists
           </Link>{" "}
-          works.
+          works, from {formatUsd(CREDENTIALING.commercial)} per commercial payer.
         </p>
       </div>
     </section>

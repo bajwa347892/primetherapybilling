@@ -1,4 +1,5 @@
 import Hero from "@/components/services/physical-therapy/Hero";
+import type { CtaStat } from "@/components/FinalCtaCard";
 import Stats from "@/components/services/physical-therapy/Stats";
 import Services from "@/components/services/physical-therapy/Services";
 import SpecialistCase from "@/components/services/physical-therapy/SpecialistCase";
@@ -24,6 +25,14 @@ const PAGE = {
 };
 
 export const metadata = pageMetadata(PAGE);
+
+// Closing CTA stats (same text as the correct-content site)
+const CLOSING_STATS: CtaStat[] = [
+  { value: "8-Minute Rule", label: "Every timed unit counted", icon: "/icons/cta/days-to-first-claim.webp" },
+  { value: "KX Balance", label: "Tracked for each Medicare patient", icon: "/icons/cta/first-pass-rate.webp" },
+  { value: "CQ Checked", label: "On every PT and PTA split visit", icon: "/icons/cta/hipaa-baa.webp" },
+  { value: "24 Hours", label: "To file a new PT once paperwork is complete", icon: "/icons/cta/therapy-practices.webp" },
+];
 
 export default function PtHeroAndServices() {
   return (
@@ -111,8 +120,8 @@ export default function PtHeroAndServices() {
       <FAQ />
       {/* Final CTA: homepage form CTA. Heading closes on the H1's promise; shape differs from the mental health and ABA
           "Hand Off the ___" headings. Rate from config/pricing.ts */}
-      <FinalCTA
-        eyebrow="Your PT Billing Rate"
+      <FinalCTA stats={CLOSING_STATS} illustration="man"
+        eyebrow="Clinic Quote"
         heading={
           <>
             Get Paid for <span className="text-[#f08585]">Every Unit Your PTs Document</span>

@@ -1,5 +1,6 @@
 import { SECTION_PADDING, SectionHeader, Accent } from "@/components/services/occupational-therapy/ui";
 import ZigzagSteps from "@/components/services/ZigzagSteps";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 type Step = {
   title: string;
@@ -13,7 +14,7 @@ const STEPS: Step[] = [
     title: "Pull Open Denials",
     icon: "",
     description:
-      "We pull denials from your ERA files and payer portals. On day one, that includes the open denials already sitting in your accounts receivable.",
+      "Denials come in from your ERA files and payer portals, plus the open ones already sitting in your accounts receivable. Each gets logged with its reason codes and appeal deadline.",
   },
   {
     title: "File the Right Fix",
@@ -25,7 +26,7 @@ const STEPS: Step[] = [
     title: "Track Payer Answers",
     icon: "",
     description:
-      "We check status with the payer until the claim pays or a decision comes back. If the plan upholds the denial, we move it to the next appeal level.",
+      "Each claim stays on follow-up with the payer until it pays or a decision comes back. If the plan upholds the denial, we move it to the next appeal level.",
   },
   {
     title: "Check the Payment",
@@ -40,8 +41,10 @@ const STEPS: Step[] = [
 export default function DenialProcess() {
   return (
     <section
-      className={`font-body relative w-full ${SECTION_PADDING} overflow-hidden text-white bg-[linear-gradient(115deg,#2d123c_0%,#3c1a47_35%,#4d1e5e_68%,#631f7f_100%)]`}
+      className={`font-body relative w-full ${SECTION_PADDING} overflow-hidden text-white bg-[linear-gradient(115deg,#2d123c_0%,#3c1a47_35%,#4d1e5e_68%,#631f7f_100%)] isolate`}
     >
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       {/* Soft rings in the top-left and bottom-right corners */}
       <span
         aria-hidden="true"

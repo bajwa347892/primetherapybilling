@@ -59,174 +59,37 @@ export default function PracticeSizes() {
         {/* Main Content Area (Cards Grid on Left + Blob on Right) */}
         <div className="grid grid-cols-1 min-[1070px]:grid-cols-12 gap-8 min-[1070px]:gap-12 items-center max-w-6xl mx-auto">
 
-          {/* Left Column: 2x2 Grid with Exact Inward Symmetrical SVGs */}
-          <div className="min-[1070px]:col-span-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 justify-items-center">
+          {/* Left Column: the four cards in one column, in the same style as the ABA page's Practice Types cards: white, no shadow,
+              a purple border on the top, left and bottom that fades out towards the right, the title on the left with
+              the icon on its right, then the description */}
+          <div className="min-[1070px]:col-span-7">
+            <div className="grid grid-cols-1 gap-6">
               {practiceSizesData.map((item, idx) => {
                 return (
-                  <div
-                    key={idx}
-                    className={`relative w-full max-w-[340px] sm:max-w-[360px] ${idx % 2 === 0 ? "sm:justify-self-end" : "sm:justify-self-start"} transition-transform duration-300 hover:-translate-y-1 ${
-                      idx === 0
-                        ? "aspect-[360.5/291.33]"
-                        : idx === 1
-                        ? "aspect-[360.5/291.33]"
-                        : idx === 2
-                        ? "aspect-[360.5/283.83]"
-                        : "aspect-[360.5/283.83]"
-                    }`}
-                  >
-                    {/* 1st Card SVG (Top Left) */}
-                    {idx === 0 && (
-                      <svg
-                        id="Layer_card_1"
-                        viewBox="0 0 360.5 291.33"
-                        className="absolute inset-0 w-full h-full pointer-events-none drop-shadow-sm"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <rect
-                          x="12.5"
-                          y="16"
-                          width="340"
-                          height="265.33"
-                          rx="25.33"
-                          ry="25.33"
-                          fill="#d95959"
-                        />
-                        <rect
-                          x="0.5"
-                          y="0.5"
-                          width="340"
-                          height="265.33"
-                          rx="25.33"
-                          ry="25.33"
-                          fill="#fff"
-                          stroke="#d95959"
-                          strokeMiterlimit="10"
-                        />
-                      </svg>
-                    )}
+                  <div key={idx} className="relative w-full h-full transition-transform duration-300 hover:-translate-y-1">
+                    <div className="relative h-full flex flex-col rounded-[12px] bg-white px-5 py-3 sm:px-6 sm:py-3">
+                      {/* Purple border on the top, left and bottom; it fades out towards the right so the right corners blur away */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-[12px] border-[3px] border-r-0 border-[#591e60]"
+                        style={{
+                          maskImage: "linear-gradient(to right, black 70%, transparent 100%)",
+                          WebkitMaskImage: "linear-gradient(to right, black 70%, transparent 100%)",
+                        }}
+                      />
 
-                    {/* 2nd Card SVG (Top Right) */}
-                    {idx === 1 && (
-                      <svg
-                        id="Layer_card_2"
-                        viewBox="0 0 360.5 291.33"
-                        className="absolute inset-0 w-full h-full pointer-events-none drop-shadow-sm"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <rect
-                          x="8"
-                          y="16"
-                          width="340"
-                          height="265.33"
-                          rx="25.33"
-                          ry="25.33"
-                          fill="#591e60"
-                        />
-                        <rect
-                          x="20"
-                          y="0.5"
-                          width="340"
-                          height="265.33"
-                          rx="25.33"
-                          ry="25.33"
-                          fill="#fff"
-                          stroke="#d95959"
-                          strokeMiterlimit="10"
-                        />
-                      </svg>
-                    )}
-
-                    {/* 3rd Card SVG (Bottom Left) */}
-                    {idx === 2 && (
-                      <svg
-                        id="Layer_card_3"
-                        viewBox="0 0 360.5 283.83"
-                        className="absolute inset-0 w-full h-full pointer-events-none drop-shadow-sm"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <rect
-                          x="12.5"
-                          y="7"
-                          width="340"
-                          height="265.33"
-                          rx="25.33"
-                          ry="25.33"
-                          fill="#591e60"
-                        />
-                        <rect
-                          x="0.5"
-                          y="18"
-                          width="340"
-                          height="265.33"
-                          rx="25.33"
-                          ry="25.33"
-                          fill="#fff"
-                          stroke="#d95959"
-                          strokeMiterlimit="10"
-                        />
-                      </svg>
-                    )}
-
-                    {/* 4th Card SVG (Bottom Right) */}
-                    {idx === 3 && (
-                      <svg
-                        id="Layer_card_4"
-                        viewBox="0 0 360.5 283.83"
-                        className="absolute inset-0 w-full h-full pointer-events-none drop-shadow-sm"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <rect
-                          x="8"
-                          y="7"
-                          width="340"
-                          height="265.33"
-                          rx="25.33"
-                          ry="25.33"
-                          fill="#d95959"
-                        />
-                        <rect
-                          x="20"
-                          y="18"
-                          width="340"
-                          height="265.33"
-                          rx="25.33"
-                          ry="25.33"
-                          fill="#fff"
-                          stroke="#d95959"
-                          strokeMiterlimit="10"
-                        />
-                      </svg>
-                    )}
-
-                    {/* Card Content */}
-                    <div
-                      className={`relative z-10 p-3 sm:px-5 sm:py-3 flex flex-col items-center justify-between ${
-                        idx === 0
-                          ? "w-[94.45%] h-[91.25%] top-0 left-0"
-                          : idx === 1
-                          ? "w-[94.45%] h-[91.25%] top-0 left-[5.55%]"
-                          : idx === 2
-                          ? "w-[94.45%] h-[93.48%] top-[6.34%] left-0"
-                          : "w-[94.45%] h-[93.48%] top-[6.34%] left-[5.55%]"
-                      }`}
-                    >
-                      {/* Icon */}
-                      <div className="flex justify-center items-center mt-1">
-                        <CardIcon src={item.icon} className="w-10 h-10 sm:w-12 sm:h-12 origin-bottom scale-[1.35] translate-y-2.5 min-[640px]:translate-y-0 min-[768px]:translate-y-1 min-[1024px]:translate-y-2.5 drop-shadow-[0_4px_6px_rgba(89,30,96,0.38)]" />
+                      {/* Title on the left, icon on the right of it */}
+                      <div className="flex items-center justify-between gap-4">
+                        <h3 className="font-heading text-[22px] text-[#591e60] font-extrabold leading-[1.25] tracking-tight text-left">
+                          {item.title}
+                        </h3>
+                        <div className="-my-3 shrink-0">
+                          <CardIcon src={item.icon} className="w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] drop-shadow-[0_4px_6px_rgba(89,30,96,0.38)]" />
+                        </div>
                       </div>
 
-                      {/* Title */}
-                      <h3 className="text-[22px] text-[#591e60] font-extrabold leading-[1.25] tracking-tight text-center mt-1">
-                        {item.title}
-                      </h3>
-
-                      {/* Divider Line */}
-                      <div className="w-full h-[1px] bg-[#e8a39e]/70 my-0.5 sm:my-1" />
-
                       {/* Description */}
-                      <p className="text-[16px] leading-[1.6] text-gray-700 text-left">
+                      <p className="mt-1 w-full text-[16px] leading-[1.6] text-gray-700 text-left">
                         {item.desc}
                       </p>
                     </div>
@@ -237,13 +100,13 @@ export default function PracticeSizes() {
           </div>
 
           {/* Right Column: Practice sizes illustration */}
-          <div className="hidden min-[1070px]:flex order-first min-[1070px]:order-none min-[1070px]:col-span-4 justify-center min-[1070px]:justify-end items-center relative select-none">
+          <div className="hidden min-[1070px]:flex order-first min-[1070px]:order-none min-[1070px]:col-span-5 justify-center min-[1070px]:justify-end items-center relative select-none">
             <img
-              src="/imgs/About-us-page/Practices%20sizes%20image.webp"
+              src="/imgs/About-us-page/Practices%20sizes%20image%20v2.webp"
               alt="Practice sizes illustration"
               loading="lazy"
               decoding="async"
-              className="relative z-10 w-[130%] max-w-[600px] h-auto translate-x-12 drop-shadow-[0_8px_16px_rgba(89,30,96,0.22)] transition-transform duration-700 hover:scale-[1.01]"
+              className="relative z-10 w-[120%] max-w-[590px] h-auto translate-x-[72px] drop-shadow-[0_8px_16px_rgba(89,30,96,0.22)] transition-transform duration-700 hover:scale-[1.01]"
             />
           </div>
 

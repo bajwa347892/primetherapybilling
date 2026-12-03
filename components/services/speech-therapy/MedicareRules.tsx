@@ -62,10 +62,10 @@ const CARDS: { icon: string; figure: ReactNode; figureNote: string; title: strin
   },
 ];
 
-// Medicare rule card: white card with soft lilac circles top left, a four-step progress line (the filled dot marks
+// Medicare rule card: white card with a four-step progress line (the filled dot marks
 // this card's place in the row), the icon, coral title, the key figure as an outlined pill, the rule text, and a
 // purple swoosh rising up the bottom-right corner with a white arrow circle on it.
-// Hovering or clicking the arrow (desktop) makes a purple circle grow from the top right corner and fill the card, the
+// Hovering the card (desktop) makes a purple circle grow from the top right corner and fill the card, the
 // front fades away and the title and description show in white; the arrow stays on top and turns to point back.
 // Leaving the card flips it back (same effect as the Who We Serve cards). Phones and tablets show the
 // description on the front all the time.
@@ -73,18 +73,13 @@ function MedicareCard({ card, step }: { card: (typeof CARDS)[number]; step: numb
   const [open, setOpen] = useState(false);
   return (
     <article
+      // Hovering anywhere on the card flips it to its description; leaving the card flips it back
+      onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
-      className={`relative flex flex-col overflow-hidden rounded-[6px] bg-white md:min-h-[330px] shadow-[0_10px_28px_-14px_rgba(89,30,96,0.35)] ${
+      className={`relative flex flex-col overflow-hidden rounded-[12px] border-2 border-[#591e60] bg-white md:min-h-[330px] shadow-[0_14px_34px_-12px_rgba(89,30,96,0.5)] ${
         step % 2 === 1 ? "xl:translate-y-24" : ""
       }`}
     >
-      {/* Soft circles */}
-      <span aria-hidden="true" className="pointer-events-none absolute -left-[18%] -top-[12%] aspect-square w-[58%] rounded-full bg-[#591e60]/[0.12]" />
-      <span aria-hidden="true" className="pointer-events-none absolute left-[9%] top-[30%] aspect-square w-[14%] rounded-full bg-[#591e60]/[0.12]" />
-      <span aria-hidden="true" className="pointer-events-none absolute left-[3%] top-[40%] aspect-square w-[6%] rounded-full bg-[#591e60]/[0.12]" />
-      <span aria-hidden="true" className="pointer-events-none absolute right-[3%] top-[22%] aspect-square w-[20%] rounded-full bg-[#591e60]/[0.12]" />
-      <span aria-hidden="true" className="pointer-events-none absolute right-[4%] top-[15%] aspect-square w-[6%] rounded-full bg-[#591e60]/[0.12]" />
-
       {/* Purple swoosh: a band along the bottom that curves up the right edge */}
       <svg aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-[84px] mouse:h-[42%] w-full" viewBox="0 0 240 200" preserveAspectRatio="none">
         <path d="M14 200 C14 158 40 140 84 136 C150 130 192 116 210 82 C226 52 234 26 240 0 L240 200 Z" fill="#591e60" />
@@ -122,19 +117,20 @@ function MedicareCard({ card, step }: { card: (typeof CARDS)[number]; step: numb
         <p className="mt-4 pr-[12%] text-[16px] leading-[1.6] text-[#333333] mouse:hidden">{card.text}</p>
       </div>
 
-      {/* Arrow circle on the swoosh: hovering it (or clicking it) flips the card; it stays above the purple fill and
-          turns to point back while the description shows */}
+      {/* Arrow circle on the swoosh: clicking it flips the card; it stays above the purple fill and
+          the arrow turns to point back while the description shows */}
       <button
         type="button"
-        onMouseEnter={() => setOpen(true)}
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-label={open ? `Hide details for ${card.title}` : `Show details for ${card.title}`}
-        className="no-btn-effect !absolute bottom-4 right-4 z-40 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-[#591e60] bg-white text-[#591e60]"
+        className="no-btn-effect !absolute bottom-4 right-4 z-40 flex cursor-pointer items-center gap-2"
       >
-        <svg className={`h-5 w-5 transition-transform duration-300 ${open ? "mouse:rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M7 17 17 7M8 7h9v9" />
-        </svg>
+        <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#591e60] bg-white text-[#591e60]">
+          <svg className={`h-5 w-5 transition-transform duration-300 ${open ? "mouse:rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </span>
       </button>
 
       {/* Back (screens with a mouse, once the arrow is hovered or clicked): title and description in white; links turn white so they read on purple */}
@@ -171,7 +167,7 @@ export default function MedicareRules() {
         </div>
 
         {/* ICD-10 line */}
-        <div className="mt-6 flex flex-col items-start gap-5 rounded-[12px] bg-[#fbf6fa] p-7 sm:flex-row sm:items-center sm:p-8">
+        <div className="mx-auto mt-6 flex max-w-[1040px] flex-col items-start gap-5 rounded-[12px] border-2 border-[#591e60] p-7 sm:flex-row sm:items-center sm:p-8">
           <span className="font-heading shrink-0 rounded-xl bg-[#d95959] px-4 py-2 text-[16px] font-extrabold tracking-wide text-white" aria-hidden="true">
             ICD-10
           </span>

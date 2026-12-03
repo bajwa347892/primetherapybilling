@@ -94,7 +94,7 @@ export default function OrangeSelect({ children, options, value, placeholder, cl
       {open && (
         <ul
           role="listbox"
-          className="absolute left-0 right-0 top-full z-30 mt-1 max-h-64 overflow-auto rounded-lg border border-[#d9d5df] bg-white py-1 shadow-[0_12px_28px_rgba(40,10,48,0.14)]"
+          className="absolute left-0 right-0 top-full z-30 mt-1 max-h-64 overflow-auto rounded-[12px] border border-[#d9d5df] bg-white py-1 shadow-[0_12px_28px_rgba(40,10,48,0.14)]"
         >
           {options.map((option, i) => {
             const highlighted = i === active;

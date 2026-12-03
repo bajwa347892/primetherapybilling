@@ -3,12 +3,12 @@ import { SECTION_PADDING, SectionHeader, Accent } from "@/components/services/oc
 
 // Paste each card's icon image link into `icon`; until then a dashed slot holds its place
 const SIGNS = [
-  { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/Therapy-Only%20Team.webp", title: "Therapy-Only Team", text: "We bill therapy claims and nothing else, so SLP payer rules are routine work for us." },
-  { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/Published%20Pricing.webp", title: "Published Pricing", text: "Your rate is public before you call. No setup, per-verification, or platform fees." },
+  { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/Therapy-Only%20Team.webp", title: "Therapy-Only Team", text: "Therapy claims are the only claims we bill, so SLP payer rules are routine work here." },
+  { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/Published%20Pricing.webp", title: "Published Pricing", text: "Your rate is public before you call. No setup fee, no per-verification charge, no platform fee, and eligibility checks are included." },
   { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/No%20Long-Term%20Contract.webp", title: "No Long-Term Contract", text: "Cancel with 30 days' notice and no termination fee. You stay because the results hold up." },
-  { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/One%20Team%20From%20Approval%20to%20Payment.webp", title: "One Team From Approval to Payment", text: "The team that gets your new SLP approved bills their first claim the same day." },
+  { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/One%20Team%20From%20Approval%20to%20Payment.webp", title: "One Team From Approval to Payment", text: "The team that gets your new SLP approved also bills their first claim, so nothing is handed off mid-process." },
   { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/Dedicated%20SLP%20Billing%20Specialist.webp", title: "Dedicated SLP Billing Specialist", text: "Your named specialist replies within one business day and reviews your numbers with you on a monthly call." },
-  { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/Ahead%20of%20Rule%20Changes.webp", title: "Ahead of Rule Changes", text: "We update codes and payer setups before CMS changes take effect, starting with January 2027." },
+  { icon: "/cards%20imgs/Speech%20Therapy%20Billing/Why%20Prime/Ahead%20of%20Rule%20Changes.webp", title: "Ahead of Rule Changes", text: "Codes and payer setups get updated before CMS changes take effect, starting with January 2027." },
 ];
 
 // SECTION 10: WHY CHOOSE US
@@ -23,15 +23,10 @@ export default function WhyChooseUs() {
           eyebrow="Why Prime"
           heading={
             <>
-              Six Signs of the <Accent>Best Speech Therapy Billing Company</Accent>, and Proof Prime Meets Them
+              Six Signs of the <Accent>Best Speech Therapy Billing Company</Accent>
             </>
           }
-          // One line on desktop (1280px and up), centred even though it is wider than the intro box; it wraps normally on smaller screens
-          intro={
-            <span className="xl:relative xl:left-1/2 xl:inline-block xl:-translate-x-1/2 xl:whitespace-nowrap">
-              The best speech therapy billing company can prove six things before you sign. Prime Therapy Billing meets each one.
-            </span>
-          }
+          intro="The best speech therapy billing company can prove six things before you sign, from who owns your file to what happens when you leave. Prime Therapy Billing meets each one, and every claim here is checkable on this page."
         />
 
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

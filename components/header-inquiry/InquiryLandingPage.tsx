@@ -4,7 +4,9 @@ import type { HeaderInquiryPageContent } from "@/components/header-inquiry/conte
 
 const BUSINESS_EMAIL = "info@primetherapybilling.com";
 
-export default function InquiryLandingPage({ page }: { page: HeaderInquiryPageContent }) {
+// `ctaRings`: adds the two thick corner arcs from the mid-page CTA banners (components/group-practices/CtaBanner.tsx)
+// to the "We are here to talk" banner, in place of its scattered dots
+export default function InquiryLandingPage({ page, ctaRings = false }: { page: HeaderInquiryPageContent; ctaRings?: boolean }) {
   return (
     <div className="header-inquiry-page">
       {/* Same heading font as every other page: Montserrat for .font-heading (without this, headings here fell back to Inter) */}
@@ -41,13 +43,43 @@ export default function InquiryLandingPage({ page }: { page: HeaderInquiryPageCo
       </section>
 
       <section className="bg-[#f6eff6] px-4 pt-8 pb-[60px] sm:px-6 sm:pt-10 lg:px-8">
-        <div className="relative mx-auto w-full max-w-[1320px] overflow-hidden rounded-[16px] bg-[#591e60] px-5 py-10 text-center text-white sm:px-8 sm:py-11">
-          <span aria-hidden="true" className="absolute -left-3 top-2 h-8 w-8 rounded-full bg-[#d95959]" />
-          <span aria-hidden="true" className="absolute left-[6%] top-[15%] h-2.5 w-2.5 rounded-full bg-[#f6eff6]" />
-          <span aria-hidden="true" className="absolute right-[3%] top-[8%] h-5 w-5 rounded-full bg-[#f6eff6]" />
-          <span aria-hidden="true" className="absolute right-[-10px] top-[30%] h-8 w-8 rounded-full bg-[#d95959]" />
-          <span aria-hidden="true" className="absolute bottom-[14%] left-[6%] h-6 w-6 rounded-full bg-[#d95959]" />
-          <span aria-hidden="true" className="absolute bottom-[16%] right-[7%] h-2.5 w-2.5 rounded-full bg-[#f6eff6]" />
+        <div className={`relative mx-auto w-full ${ctaRings ? "max-w-[1100px]" : "max-w-[1320px]"} overflow-hidden rounded-[16px] bg-[#591e60] px-5 py-10 text-center text-white sm:px-8 sm:py-11`}>
+          {/* Scattered dots, swapped for the rings when `ctaRings` is on */}
+          {!ctaRings && (
+            <>
+              <span aria-hidden="true" className="absolute -left-3 top-2 h-8 w-8 rounded-full bg-[#d95959]" />
+              <span aria-hidden="true" className="absolute left-[6%] top-[15%] h-2.5 w-2.5 rounded-full bg-[#f6eff6]" />
+              <span aria-hidden="true" className="absolute right-[3%] top-[8%] h-5 w-5 rounded-full bg-[#f6eff6]" />
+              <span aria-hidden="true" className="absolute right-[-10px] top-[30%] h-8 w-8 rounded-full bg-[#d95959]" />
+              <span aria-hidden="true" className="absolute bottom-[14%] left-[6%] h-6 w-6 rounded-full bg-[#d95959]" />
+              <span aria-hidden="true" className="absolute bottom-[16%] right-[7%] h-2.5 w-2.5 rounded-full bg-[#f6eff6]" />
+            </>
+          )}
+          {ctaRings && (
+            <>
+              {/* Same arcs as the mid-page CTA banners: left one lower, right one upper. From 1024px, where there's room */}
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 240 240" className="pointer-events-none absolute -left-[110px] top-1/2 hidden h-[240px] w-[240px] -translate-y-[30%] lg:block">
+                <defs>
+                  <linearGradient id="inquiry-arc-left" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+                    <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.12" />
+                    <stop offset="1" stopColor="#ffffff" stopOpacity="0.3" />
+                  </linearGradient>
+                </defs>
+                <circle cx="120" cy="120" r="82" fill="none" stroke="url(#inquiry-arc-left)" strokeWidth="30" />
+              </svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 240 240" className="pointer-events-none absolute -right-[110px] top-1/2 hidden h-[240px] w-[240px] -translate-y-[75%] lg:block">
+                <defs>
+                  <linearGradient id="inquiry-arc-right" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+                    <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.12" />
+                    <stop offset="1" stopColor="#ffffff" stopOpacity="0.3" />
+                  </linearGradient>
+                </defs>
+                <circle cx="120" cy="120" r="82" fill="none" stroke="url(#inquiry-arc-right)" strokeWidth="30" />
+              </svg>
+            </>
+          )}
           <div className="relative z-10 mx-auto max-w-3xl">
             <span className="inline-flex rounded-full border border-white/40 bg-white text-[#591e60] px-4 py-1.5 text-[13px] font-semibold">
               Prefer to reach us directly?

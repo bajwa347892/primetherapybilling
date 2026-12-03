@@ -52,7 +52,7 @@ export default function Hero() {
           {/* The shadow sits on a wrapper: on the image itself the fade mask would trim it */}
           <div className="w-full max-w-[420px] xl:max-w-[460px] drop-shadow-[0_8px_16px_rgba(89,30,96,0.22)]">
             <img
-              src="/imgs/pricing-page/hero%20img%20(1).webp"
+              src="/imgs/pricing-page/hero%20img%20v2.webp"
               alt="Therapy billing specialist presenting the pricing"
               decoding="async"
               className="block w-full h-auto object-contain select-none pointer-events-none mask-[linear-gradient(to_bottom,black_90%,transparent)]"

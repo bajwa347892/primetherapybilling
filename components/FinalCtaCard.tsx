@@ -2,16 +2,21 @@ import type { ReactNode } from "react";
 import CardAction from "@/components/CardAction";
 import { BUSINESS_PHONE } from "@/config/contact";
 
-// The four stats every closing call-to-action shows (icons from /public/icons/cta)
-const STATS = [
+export type CtaStat = { value: string; label: string; icon: string };
+
+// The four stats every closing call-to-action shows unless a page passes its own (icons from /public/icons/cta)
+const STATS: CtaStat[] = [
   { value: "500+", label: "Therapy practices", icon: "/icons/cta/therapy-practices.webp" },
   { value: "98%", label: "First-pass rate", icon: "/icons/cta/first-pass-rate.webp" },
   { value: "5 to 7 days", label: "To first claim", icon: "/icons/cta/days-to-first-claim.webp" },
   { value: "HIPAA", label: "Compliant, BAA first", icon: "/icons/cta/hipaa-baa.webp" },
 ];
 
-// Illustration on the right of the card
-const ILLUSTRATION = "/imgs/final-cta/final-cta-illustration.png";
+// Illustration on the right of the card: a woman or a man holding a quote clipboard (each page picks one)
+const ILLUSTRATIONS = {
+  woman: "/imgs/final-cta/final-cta-woman.webp",
+  man: "/imgs/final-cta/final-cta-man.webp",
+};
 
 export type FinalCtaCardProps = {
   eyebrow?: string;
@@ -30,6 +35,10 @@ export type FinalCtaCardProps = {
   padTop?: boolean;
   // Deep purple card with light text, chips and buttons (the default on every page); false gives the old white card
   dark?: boolean;
+  // Which illustration stands on the right (desktop): the woman (default) or the man
+  illustration?: "woman" | "man";
+  // The page's own four stats in place of the default set
+  stats?: CtaStat[];
 };
 
 // Phone handset
@@ -46,7 +55,7 @@ function PhoneIcon() {
 // description, the four stats as small white chips (2 x 2) and the two buttons (coral main button, outlined call
 // button); on the right the illustration over a soft lilac circle. Below 1024px the illustration is left out and the
 // text block is centred. No form: the main button goes to the page's form or the Contact Us page.
-export default function FinalCtaCard({ eyebrow, heading, description, ctaLabel, ctaHref, note, background = "none", padTop = false, dark = true }: FinalCtaCardProps) {
+export default function FinalCtaCard({ eyebrow, heading, description, ctaLabel, ctaHref, note, background = "none", padTop = false, dark = true, illustration = "woman", stats = STATS }: FinalCtaCardProps) {
   const isLight = background !== "purple";
   const bandClass =
     background === "none" ? "bg-white" : background === "light" ? "bg-[#fbf6fa]" : "bg-[linear-gradient(115deg,#2d123c_0%,#3c1a47_35%,#4d1e5e_68%,#631f7f_100%)]";
@@ -100,7 +109,7 @@ export default function FinalCtaCard({ eyebrow, heading, description, ctaLabel, 
 
           {/* Stats: 2 x 2 chips with an edge stripe (white with a purple edge; translucent with a coral edge on the dark card) */}
           <ul className="mt-6 grid w-full max-w-[520px] grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-            {STATS.map((stat) => (
+            {stats.map((stat) => (
               <li
                 key={stat.value}
                 className={`flex items-center gap-3 rounded-[12px] border-l-4 px-3 py-2.5 text-left ${
@@ -150,7 +159,7 @@ export default function FinalCtaCard({ eyebrow, heading, description, ctaLabel, 
         {/* Illustration (desktop), standing in front of the background shapes */}
         <div aria-hidden="true" className="relative z-10 hidden min-h-[460px] lg:block">
           <img
-            src={ILLUSTRATION}
+            src={ILLUSTRATIONS[illustration]}
             alt=""
             loading="lazy"
             decoding="async"

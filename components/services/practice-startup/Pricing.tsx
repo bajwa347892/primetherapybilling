@@ -1,18 +1,27 @@
 import Link from "next/link";
 import CardIcon from "@/components/about-us/CardIcon";
 import { SECTION_PADDING, SectionHeader, Accent, ASSESSMENT_FORM_ID } from "@/components/services/occupational-therapy/ui";
+import { CREDENTIALING, formatUsd } from "@/config/pricing";
+
+// Credentialing rates from config/pricing.ts. Sample launch quote: Medicare and Medicaid plus four commercial plans.
+const COMMERCIAL = formatUsd(CREDENTIALING.commercial);
+const GOVERNMENT = formatUsd(CREDENTIALING.government);
+const SAMPLE = { government: 2, commercial: 4 };
+const SAMPLE_GOVERNMENT = SAMPLE.government * CREDENTIALING.government;
+const SAMPLE_COMMERCIAL = SAMPLE.commercial * CREDENTIALING.commercial;
+const SAMPLE_TOTAL = formatUsd(SAMPLE_GOVERNMENT + SAMPLE_COMMERCIAL);
 
 // Paste each rate's icon link into `icon`; until then a dashed slot holds its place
 const RATES = [
   {
-    price: "$99",
+    price: COMMERCIAL,
     unit: "per commercial payer application",
     title: "Commercial Plan Credentialing",
     text: "Each fee takes one plan from start to signed contract. It covers application prep, CAQH alignment, payer follow-up, and confirmation of your effective date and fee schedule.",
     icon: "/cards%20imgs/practice%20startup/Transparent%20Pricing/Commercial%20Plan%20Credentialing%20(2).webp",
   },
   {
-    price: "$150",
+    price: GOVERNMENT,
     unit: "per government payer application",
     title: "Medicare and Medicaid Enrollment",
     text: "It covers your PECOS or state portal filing, replies to every development request, effective-date tracking, and EFT setup so payments land in your practice account.",
@@ -21,8 +30,8 @@ const RATES = [
 ];
 
 const QUOTE_LINES = [
-  { label: "Medicare and Medicaid at $150 each", amount: "$300" },
-  { label: "Four commercial plans at $99 each", amount: "$396" },
+  { label: `Medicare and Medicaid at ${GOVERNMENT} each`, amount: formatUsd(SAMPLE_GOVERNMENT) },
+  { label: `Four commercial plans at ${COMMERCIAL} each`, amount: formatUsd(SAMPLE_COMMERCIAL) },
   { label: "Billing setup carries no extra fee.", amount: "$0", muted: true },
 ];
 
@@ -35,7 +44,7 @@ const BUTTON_BASE =
 // Right: the sample launch quote as white line rows with raised amount chips, a purple total bar, then the two buttons.
 export default function Pricing() {
   return (
-    <section className={`font-body w-full bg-[#fbf6fa] ${SECTION_PADDING} overflow-hidden`}>
+    <section className={`font-body w-full bg-white ${SECTION_PADDING} overflow-hidden`}>
       <div className="max-w-[1320px] mx-auto">
         <SectionHeader
           onWhite={false}
@@ -104,7 +113,7 @@ export default function Pricing() {
               <div className="mt-auto pt-5">
                 <dl className="flex items-center justify-between gap-4 rounded-[16px] bg-[#591e60] px-6 py-5 shadow-[0_14px_30px_-14px_rgba(40,10,48,0.6)]">
                   <dt className="font-heading text-[clamp(18px,1.6vw,21px)] font-extrabold text-white">Credentialing total</dt>
-                  <dd className="font-heading text-[clamp(36px,3.4vw,46px)] font-extrabold leading-none tracking-tight text-[#e86b6b]">$696</dd>
+                  <dd className="font-heading text-[clamp(36px,3.4vw,46px)] font-extrabold leading-none tracking-tight text-[#e86b6b]">{SAMPLE_TOTAL}</dd>
                 </dl>
               </div>
             </div>

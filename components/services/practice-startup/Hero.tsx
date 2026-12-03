@@ -7,6 +7,7 @@ import { ValidatedForm } from "@/components/ValidatedForm";
 import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { ASSESSMENT_FORM_ID } from "@/components/services/occupational-therapy/ui";
 import { CTA_LABEL, DISCIPLINE_LAUNCH_ID, STARTUP_FORM_SOURCE } from "./constants";
+import { FORM_PRIVACY_NOTE } from "@/components/FormPrivacyNote";
 
 const DISCIPLINES = ["PT", "OT", "SLP", "ABA", "Mental health"];
 
@@ -94,6 +95,9 @@ export default function Hero() {
 
           {/* Buttons size to their labels (as on the Prior Authorization hero) so each label stays on one line;
               between 1024px and 1279px, where the column is narrow, they stack instead, both as wide as the longer label */}
+          {/* Buttons and the byline under them share one width: the box fits the buttons, and the byline (w-0 min-w-full)
+              wraps to that width instead of widening it. Centred up to 1024px, like the rest of the hero */}
+          <div className="w-full sm:w-fit sm:max-[1024px]:mx-auto">
           <div className="w-full sm:[&>.hero-button-group]:w-auto sm:[&>.hero-button-group]:grid-cols-[auto_auto]! min-[1025px]:[&>.hero-button-group]:justify-start lg:max-xl:w-fit lg:max-xl:[&>.hero-button-group]:w-full lg:max-xl:[&>.hero-button-group]:grid-cols-1! [&_.hero-call-button]:whitespace-nowrap">
             <HeroActions>
               {/* Secondary link from the content: jumps to the discipline table */}
@@ -104,6 +108,11 @@ export default function Hero() {
                 See What We Set Up for Each Discipline
               </a>
             </HeroActions>
+          </div>
+          {/* The date range behind the clean claim rate goes into this line once it's confirmed */}
+          <p className="mt-3 w-0 min-w-full font-body text-[12px] italic text-[#591e60] tracking-tight font-normal">
+            Clean claim rate from Prime Therapy Billing client claims. EHR count from systems Prime currently bills in.
+          </p>
           </div>
         </div>
 
@@ -258,7 +267,7 @@ export default function Hero() {
                     id="ps-message"
                     name="message"
                     rows={3}
-                    placeholder="Tell us your state, license, and the insurance plans you want to accept. Please leave out any patient information."
+                    placeholder="Tell us your state, license, and the insurance plans you want to accept."
                     value={formData.message}
                     onChange={handleInputChange}
                     className={`${FIELD_CLASS} resize-none`}
@@ -280,8 +289,7 @@ export default function Hero() {
                     </span>
                   )}
                   <p className="text-[13px] text-gray-600 text-center mt-3 leading-snug">
-                    Practice details only, no patient information. A therapy billing specialist replies within one business day.
-                    Credentialing from $99 per application, with no billing setup fee and no long-term contract.
+                    {FORM_PRIVACY_NOTE}
                   </p>
                 </div>
               </ValidatedForm>

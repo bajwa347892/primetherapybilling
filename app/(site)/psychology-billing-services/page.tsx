@@ -4,6 +4,7 @@ import { ProofStats, ProblemsWeSolve, Services, Payers, PracticesWeServe, WhyPri
 import FAQ from "@/components/services/psychology/FAQ";
 import ClosingCta from "@/components/services/psychology/ClosingCta";
 import { PageSchema, pageMetadata, serviceSchema } from "@/libs/seo";
+import { BILLING_TIERS, formatPct, formatUsd } from "@/config/pricing";
 
 const PAGE = {
   title: "Outsourced Psychology Billing Services, Handled End to End",
@@ -16,10 +17,10 @@ const PAGE = {
 // Service with its offers. FAQPage comes from the FAQ section. No Review or AggregateRating markup.
 const SERVICE_NAME = "Psychology Billing Services";
 
-const percentOffer = (name: string, rate: number, minPrice: number, maxPrice?: number) => ({
+const percentOffer = (name: string, rate: number, minPrice: number, maxPrice?: number, minimum?: number) => ({
   "@type": "Offer",
   name,
-  description: `${rate}% of collections. No setup fee and no long-term contract.`,
+  description: `${formatPct(rate)} of collections${minimum ? `, with a ${formatUsd(minimum)} monthly minimum` : ""}. No setup fee and no long-term contract.`,
   priceSpecification: {
     "@type": "UnitPriceSpecification",
     price: rate,
@@ -28,6 +29,17 @@ const percentOffer = (name: string, rate: number, minPrice: number, maxPrice?: n
     eligibleTransactionVolume: { "@type": "PriceSpecification", minPrice, ...(maxPrice ? { maxPrice } : {}), priceCurrency: "USD" },
   },
 });
+
+// One offer per billing tier in config/pricing.ts, so the structured data always matches the page
+const TIER_OFFERS = BILLING_TIERS.map((tier) =>
+  percentOffer(
+    `Monthly collections ${tier.range.replace("/mo", " a month").replace(/^./, (c) => c.toLowerCase())}`,
+    tier.ratePct,
+    "minCollections" in tier ? tier.minCollections : 0,
+    "maxCollections" in tier ? tier.maxCollections : undefined,
+    "monthlyMinimum" in tier ? tier.monthlyMinimum : undefined,
+  ),
+);
 
 const SERVICE_SCHEMA = {
   ...serviceSchema({
@@ -64,24 +76,7 @@ const SERVICE_SCHEMA = {
       price: 0,
       priceCurrency: "USD",
     },
-    {
-      "@type": "Offer",
-      name: "Monthly collections under $10,000",
-      description: "$399 flat per month. No setup fee and no long-term contract.",
-      price: 399,
-      priceCurrency: "USD",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: 399,
-        priceCurrency: "USD",
-        unitCode: "MON",
-        unitText: "per month",
-        eligibleTransactionVolume: { "@type": "PriceSpecification", maxPrice: 10000, priceCurrency: "USD" },
-      },
-    },
-    percentOffer("Monthly collections $10,000 to $50,000", 3.99, 10000, 50000),
-    percentOffer("Monthly collections $50,000 to $150,000", 3.49, 50000, 150000),
-    percentOffer("Monthly collections over $150,000", 2.99, 150000),
+    ...TIER_OFFERS,
   ],
 };
 

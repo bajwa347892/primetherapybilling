@@ -8,15 +8,11 @@ const STATS: StatItem[] = [
 ];
 
 // SECTION 2: TRUST STRIP
-// The shared stats panel used under every service-page hero, then its source line.
+// The shared stats panel used under every service-page hero (its source line now sits under the hero buttons).
 export default function TrustStrip() {
   return (
     <section className="font-body w-full bg-white pb-[60px]">
       <StatsPanel items={STATS} animated className="font-body" />
-      {/* The date range behind the clean claim rate goes into this line once it's confirmed */}
-      <p className="mx-auto mt-4 max-w-[1320px] px-4 text-center text-[13px] leading-[1.5] text-[#591e60]">
-        Clean claim rate from Prime Therapy Billing client claims. EHR count from systems Prime currently bills in.
-      </p>
     </section>
   );
 }

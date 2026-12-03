@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ValidatedForm } from "@/components/ValidatedForm";
 import { Container, FluidSection } from "@/components/FluidLayout";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import DarkSectionBg from "@/components/DarkSectionBg";
 
 const checklistItems = [
   "Claims go out days after the session, not the same week",
@@ -27,7 +28,9 @@ export default function GapChecklist() {
   };
 
   return (
-    <FluidSection className="bg-[#591e60] text-white">
+    <FluidSection className="bg-[#591e60] text-white relative isolate overflow-hidden">
+      {/* Dark section background art (rings and wave), shared with the other dark sections */}
+      <DarkSectionBg />
       <Container>
         {/* Eyebrow: 14px Desktop / 12px Mobile */}
         <Reveal preset="blurUp" className="font-heading w-fit max-[861px]:mx-auto bg-white border border-[#591e60] mb-3 text-[#591e60] px-[14px] py-[5px] text-[13px] font-semibold tracking-wide rounded-full shadow-sm">
