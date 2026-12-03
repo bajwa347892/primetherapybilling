@@ -214,7 +214,7 @@ export default function Footer() {
 
       {/* ── Bottom Bar ───────────────────────────────── */}
       <div className="bg-[#57205f]">
-        <div className="w-[92%] max-w-[1320px] mx-auto py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="w-[92%] max-w-[1320px] mx-auto py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-white/75 text-sm text-center sm:text-left">
             © {currentYear} Prime Therapy Billing. All rights reserved.
           </p>

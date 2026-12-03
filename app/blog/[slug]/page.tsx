@@ -41,6 +41,8 @@ export async function generateMetadata({
           equals: slug,
           mode: "insensitive",
         },
+        // Drafts are only visible in the blog admin
+        status: { not: "draft" },
       },
     })
     .catch(() => null);
@@ -81,6 +83,8 @@ export default async function Page({
           equals: slug,
           mode: "insensitive",
         },
+        // Drafts are only visible in the blog admin
+        status: { not: "draft" },
       },
     });
   } catch (error) {

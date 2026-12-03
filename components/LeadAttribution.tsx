@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 // Saves where a visitor first landed (page, referrer, UTM tags) in a session cookie, once per visit.
-// The contact forms read it (app/api/contact/route.ts, components/header-inquiry/InquiryForm.tsx)
+// app/api/contact/route.ts reads it with every form sent (and InquiryForm passes it too),
 // so each lead email shows where the lead came from. Mounted once in app/layout.tsx.
 const ATTRIBUTION_COOKIE = "ptb_lead_attribution";
 
@@ -16,7 +16,8 @@ export default function LeadAttribution() {
 
     const landingUrl = new URL(window.location.href);
     const attribution = {
-      landingPage: landingUrl.pathname,
+      // Path with its query string (e.g. ?utm_source=...), as the visitor first opened it
+      landingPage: landingUrl.pathname + landingUrl.search,
       referrer: document.referrer,
       utmSource: landingUrl.searchParams.get("utm_source") || "",
       utmMedium: landingUrl.searchParams.get("utm_medium") || "",

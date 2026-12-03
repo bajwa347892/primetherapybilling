@@ -41,3 +41,6 @@ next-env.d.ts
 config.bat
 temp_auto_push.bat
 temp_interactive_push.bat
+
+# Local-only secrets (blog admin password); never committed
+.env.development.local

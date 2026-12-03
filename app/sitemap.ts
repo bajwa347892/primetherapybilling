@@ -22,8 +22,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Published blog posts; the rest of the sitemap still works if the database can't be reached
   let posts: Entry[] = []
   try {
-    // Every stored post is public (the Blog table has no draft status)
+    // Published posts only: drafts are only visible in the blog admin
     const blogs = await prisma.blog.findMany({
+      where: { status: { not: 'draft' } },
       select: { slug: true, createdAt: true },
     })
     posts = blogs.map((blog) => ({

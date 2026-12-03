@@ -21,6 +21,8 @@ export default async function BlogPage() {
 
   try {
     blogs = await prisma.blog.findMany({
+      // Drafts are only visible in the blog admin
+      where: { status: { not: "draft" } },
       orderBy: { createdAt: "desc" },
     });
 

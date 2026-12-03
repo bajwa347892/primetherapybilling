@@ -19,4 +19,19 @@ model Blog {
   author          String?
   category        String?
   createdAt       DateTime @default(now())
+
+  // Author details and dates (columns already in the live database; authorBio is not used by the admin yet)
+  authorImage     String?
+  authorLinkedin  String?
+  authorEmail     String?
+  authorPhone     String?
+  authorBio       String?
+  publishedAt     DateTime?
+  lastModifiedAt  DateTime?
+  // "draft" posts are only visible in the admin; existing posts count as published
+  status          String    @default("published")
+  // Blog admin (app/admin/blog/create): `content` stays the HTML the article page shows,
+  // `contentMarkdown` is what the editor edits; updatedAt guards against overwriting newer edits
+  contentMarkdown String?
+  updatedAt       DateTime  @default(now()) @updatedAt
 }
