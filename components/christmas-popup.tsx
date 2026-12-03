@@ -10,10 +10,11 @@ import { hasSubmittedLead } from "@/utils/leadSubmitted";
 const ChristmasOfferForm = dynamic(() => import("@/components/christmas-offer-form"));
 
 // Christmas offer popup. Schedule, restarted on every full load or refresh:
-// it opens 3 seconds after the site opens (so the page itself shows first); once closed it comes back after 15 seconds,
-// and after that every 30 seconds after each close. It stops for good once the visitor sends a form.
-const FIRST_OPEN_MS = 3000;
-// The banner image is fetched quietly before the popup opens, so it shows at once
+// it opens on the visitor's first scroll, tap, click, key press or mouse move (so the page itself shows
+// first and loads fast); once closed it comes back after 15 seconds, and after that every 30 seconds after
+// each close. It stops for good once the visitor sends a form.
+const FIRST_OPEN_EVENTS = ["scroll", "wheel", "pointerdown", "pointermove", "touchstart", "keydown"] as const;
+// The banner image is fetched quietly once the page has loaded, so it shows at once when the popup opens
 const PREFETCH_MS = 1500;
 const POPUP_IMAGE = "/imgs/prime%20ad%20(1).webp";
 const FIRST_REOPEN_MS = 15000;
@@ -51,9 +52,15 @@ export default function ChristmasPopup() {
     const prefetch = setTimeout(() => {
       new window.Image().src = POPUP_IMAGE;
     }, PREFETCH_MS);
-    timer.current = setTimeout(show, FIRST_OPEN_MS);
+    const opts = { passive: true, capture: true } as const;
+    const firstOpen = () => {
+      FIRST_OPEN_EVENTS.forEach((type) => window.removeEventListener(type, firstOpen, opts));
+      show();
+    };
+    FIRST_OPEN_EVENTS.forEach((type) => window.addEventListener(type, firstOpen, opts));
     return () => {
       clearTimeout(prefetch);
+      FIRST_OPEN_EVENTS.forEach((type) => window.removeEventListener(type, firstOpen, opts));
       clearTimer();
     };
   }, [hidden, show]);

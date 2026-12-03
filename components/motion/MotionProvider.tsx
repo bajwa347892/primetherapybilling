@@ -1,6 +1,8 @@
 "use client";
 
 import { MotionConfig } from "motion/react";
+// Records the landing page as soon as the site starts (see ./landing.ts)
+import "./landing";
 
 // ── Motion setup ────────────────────────────────────────────────
 // Wraps the whole site once (in app/layout.tsx) so every animation shares the

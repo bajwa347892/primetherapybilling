@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { animate, motion, useInView, type Variants } from "motion/react";
+import { usePathname } from "next/navigation";
+import { isLandingPage } from "./landing";
 
 // ── Reveal animations ───────────────────────────────────────────
 // Shared scroll-in animations for the site, usable from server components too.
@@ -11,6 +13,9 @@ import { animate, motion, useInView, type Variants } from "motion/react";
 //   <Reveal index={i} columns={...}>   a card in a grid: cards in the same row follow left to right
 //   <RevealGroup> + <RevealItem>       a list whose children play one after another
 // Every animation plays once and settles with no transform left, so text stays sharp.
+// On the first page a visitor opens, everything on the first screen is in the page's HTML already
+// shown (so it paints at once, without waiting for scripts); only blocks below the screen are hidden
+// and play as they scroll in. Pages opened later through site links animate as before.
 // Flip presets need a parent with CSS perspective (e.g. [perspective:1400px]) for their 3D depth.
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -42,9 +47,10 @@ const SHOWN: Record<RevealPreset, Record<string, number | string>> = {
 type Timing = { delay?: number; duration?: number };
 
 // Delay is only set when given, so a RevealGroup's stagger can time the children.
+// Hiding is instant: it only happens to blocks below the screen, before they scroll in.
 function presetVariants(preset: RevealPreset): Variants {
   return {
-    hidden: HIDDEN[preset],
+    hidden: { ...HIDDEN[preset], transition: { duration: 0 } },
     show: (timing: Timing = {}) => ({
       ...SHOWN[preset],
       transition: {
@@ -72,6 +78,29 @@ function usePerRow(columns?: Columns) {
     return () => queries.forEach((query) => query.removeEventListener("change", update));
   }, [key]);
   return perRow;
+}
+
+// Pages opened after the landing page through site links animate from hidden; on the server every page starts shown.
+
+// How a Reveal or RevealGroup starts. On the first page load it renders shown (matching the server's
+// HTML), then, before the screen paints, hides itself again if it sits below the screen so it can
+// still play on scroll. Later pages start hidden as before.
+function useStart(onMount: boolean, amount: number) {
+  const ref = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const [startShown] = useState(() => isLandingPage(pathname));
+  const [below, setBelow] = useState(false);
+  useLayoutEffect(() => {
+    if (!startShown || onMount || !ref.current) return;
+    if (ref.current.getBoundingClientRect().top >= window.innerHeight) setBelow(true);
+  }, [startShown, onMount]);
+  const viewport = { once: true, amount };
+  const props = !startShown
+    ? { initial: "hidden", ...(onMount ? { animate: "show" } : { whileInView: "show", viewport }) }
+    : below
+      ? { initial: false as const, animate: "hidden", whileInView: "show", viewport }
+      : { initial: false as const, animate: "show" };
+  return { ref, props: { ...props, "data-reveal": "" } };
 }
 
 type Tag = "div" | "span" | "p" | "h1" | "h2" | "h3" | "h4" | "ul" | "li" | "article" | "label" | "form";
@@ -105,12 +134,13 @@ export function Reveal({
   const perRow = usePerRow(index === undefined ? undefined : columns);
   const Component = motion[as] as typeof motion.div;
   const totalDelay = delay + (index === undefined ? 0 : (index % perRow) * stagger);
+  const start = useStart(onMount, amount);
   return (
     <Component
+      ref={start.ref as never}
       variants={presetVariants(preset)}
       custom={{ delay: totalDelay, duration }}
-      initial="hidden"
-      {...(onMount ? { animate: "show" } : { whileInView: "show", viewport: { once: true, amount } })}
+      {...start.props}
       style={style as never}
       {...rest}
     >
@@ -131,11 +161,12 @@ export function RevealGroup({
   as = "div", stagger = 0.1, delay = 0, amount = 0.2, onMount = false, children, style, ...rest
 }: GroupProps) {
   const Component = motion[as] as typeof motion.div;
+  const start = useStart(onMount, amount);
   return (
     <Component
+      ref={start.ref as never}
       variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
-      initial="hidden"
-      {...(onMount ? { animate: "show" } : { whileInView: "show", viewport: { once: true, amount } })}
+      {...start.props}
       style={style as never}
       {...rest}
     >
@@ -149,7 +180,7 @@ export function RevealItem({
 }: BaseProps & { preset?: RevealPreset; duration?: number }) {
   const Component = motion[as] as typeof motion.div;
   return (
-    <Component variants={presetVariants(preset)} custom={{ duration }} style={style as never} {...rest}>
+    <Component variants={presetVariants(preset)} custom={{ duration }} data-reveal="" style={style as never} {...rest}>
       {children}
     </Component>
   );

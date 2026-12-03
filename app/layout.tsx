@@ -86,7 +86,7 @@ gtag('js', new Date());`,
           <LeadAttribution />
           {/* Back from the thank-you page shows empty forms, not the details just sent */}
           <ClearFormsOnBack />
-          {/* Christmas offer popup: on load, 15s after closing, then every 30s, until a form is sent */}
+          {/* Christmas offer popup: on the first scroll/tap/mouse move, 15s after closing, then every 30s, until a form is sent */}
           <ChristmasPopup />
           {/* "Add as a preferred source on Google" badge on the right edge */}
           <GooglePreferredSource />
