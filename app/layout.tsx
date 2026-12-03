@@ -11,6 +11,7 @@ import Footer from "@/components/footer";
 import ButtonHoverEffect from "@/components/ButtonHoverEffect";
 import LeadAttribution from "@/components/LeadAttribution";
 import ClearFormsOnBack from "@/components/ClearFormsOnBack";
+import ChristmasPopup from "@/components/christmas-popup";
 import SelectMenu from "@/components/SelectMenu";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { JsonLd, SITE, organizationSchema, websiteSchema } from "@/libs/seo";
@@ -81,6 +82,8 @@ gtag('js', new Date());`,
           <LeadAttribution />
           {/* Back from the thank-you page shows empty forms, not the details just sent */}
           <ClearFormsOnBack />
+          {/* Christmas offer popup: on load, 15s after closing, then every 30s, until a form is sent */}
+          <ChristmasPopup />
           {/* Form dropdown lists in the site orange with 12px corners (see components/SelectMenu.tsx) */}
           <SelectMenu />
         </MotionProvider>

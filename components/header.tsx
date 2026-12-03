@@ -155,6 +155,20 @@ const BILLING_SERVICES = [
   },
 ];
 
+// ─── Christmas ticker stars: position, size and animation timing (seconds) ────
+const XMAS_STARS = [
+  { top: "12%", left: "4%", size: 10, drift: 9, twinkle: 1.8, delay: 0 },
+  { top: "55%", left: "13%", size: 7, drift: 12, twinkle: 2.4, delay: 0.6 },
+  { top: "20%", left: "24%", size: 9, drift: 10, twinkle: 2, delay: 1.2 },
+  { top: "60%", left: "35%", size: 6, drift: 14, twinkle: 1.6, delay: 0.3 },
+  { top: "8%", left: "46%", size: 11, drift: 11, twinkle: 2.6, delay: 0.9 },
+  { top: "58%", left: "57%", size: 8, drift: 9, twinkle: 1.9, delay: 1.5 },
+  { top: "15%", left: "68%", size: 7, drift: 13, twinkle: 2.2, delay: 0.4 },
+  { top: "52%", left: "78%", size: 10, drift: 10, twinkle: 1.7, delay: 1.1 },
+  { top: "10%", left: "88%", size: 8, drift: 12, twinkle: 2.5, delay: 0.7 },
+  { top: "56%", left: "96%", size: 9, drift: 11, twinkle: 2.1, delay: 1.8 },
+];
+
 const SOCIAL_LINKS = [
   {
     href: "https://www.linkedin.com/company/prime-therapy-billing",
@@ -883,6 +897,124 @@ export default function Header() {
           </div>
         </div>
       </div>
+
+      {/* CHRISTMAS PROMO TICKER: its own rounded bar just below the navbar card, matching the card's width */}
+      <div
+        className="pointer-events-auto relative transition-all duration-[350ms] ease-in-out"
+        style={{ margin: scrolled ? "0" : "0 12px" }}
+      >
+        <Link
+          href="/contact-us"
+          aria-label="Christmas special: therapy medical billing at just 1.99%. Claim your Christmas deal today. T&Cs apply."
+          className="xmas-ticker relative block overflow-hidden text-white text-[13px] sm:text-sm font-semibold py-1.5 transition-all duration-[350ms] ease-in-out"
+          style={{
+            borderRadius: scrolled ? 0 : 8,
+            background: "linear-gradient(90deg, #0a2416 0%, #0f3a22 50%, #0a2416 100%)",
+            boxShadow: "rgba(50,50,93,0.25) 0px 6px 12px -2px, rgba(0,0,0,0.3) 0px 3px 7px -3px",
+          }}
+        >
+          {/* Stars drifting and twinkling behind the text */}
+          <span className="pointer-events-none absolute inset-0" aria-hidden="true">
+            {XMAS_STARS.map((star, i) => (
+              <span
+                key={i}
+                className="xmas-star absolute text-[#ffd76a]"
+                style={{
+                  top: star.top,
+                  left: star.left,
+                  fontSize: star.size,
+                  animationDuration: `${star.drift}s, ${star.twinkle}s`,
+                  animationDelay: `${star.delay}s, ${star.delay}s`,
+                }}
+              >
+                ★
+              </span>
+            ))}
+          </span>
+          {/* The text fades out at both ends */}
+          <span
+            className="relative block [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]"
+            aria-hidden="true"
+          >
+            <span className="xmas-ticker-track flex w-max items-center whitespace-nowrap">
+              {[0, 1].map((copy) => (
+                <span key={copy} className="flex items-center">
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} className="flex items-center">
+                      <span>
+                        🎄 CHRISTMAS SPECIAL! Get Therapy Medical Billing at Just{" "}
+                        <strong className="mx-0.5 inline-block rounded-full border border-[#ff6b6b]/60 bg-gradient-to-b from-[#e0323d] to-[#a3121c] px-2.5 py-px font-extrabold text-white shadow-[0_0_8px_rgba(230,57,70,0.6)]">
+                          1.99%
+                        </strong>
+                        . Save More &amp; Grow Your Practice with Prime Therapy Billing!
+                      </span>
+                      <span className="xmas-sparkle px-4 text-[#ff4d5a]">✦</span>
+                      <span className="underline decoration-[#e63946] decoration-2 underline-offset-4">
+                        Claim Your Christmas Deal Today!
+                      </span>
+                      <span className="px-1.5">|</span>
+                      <span>T&amp;Cs Apply.</span>
+                      <span className="xmas-sparkle px-10 text-[#ff4d5a]">✦</span>
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </span>
+          </span>
+        </Link>
+        {/* Santa Claus badge over the right end of the bar */}
+        <svg
+          className="pointer-events-none absolute -top-4 right-2 h-[46px] w-[40px] drop-shadow-[0_3px_4px_rgba(0,0,0,0.45)] sm:right-3"
+          viewBox="0 0 40 46"
+          aria-hidden="true"
+        >
+          {/* Hat */}
+          <path d="M8 17 C9 7 17 2 26 4 C31 5 34 9 35 13 L33 17 Z" fill="#d42a35" />
+          <path d="M26 4 C31 5 34 9 35 13" fill="none" stroke="#a3121c" strokeWidth="1" />
+          <circle cx="35" cy="14" r="3.2" fill="#ffffff" />
+          {/* Beard and hair, a round white face plate */}
+          <circle cx="20" cy="29" r="15" fill="#ffffff" />
+          <circle cx="20" cy="29" r="15" fill="none" stroke="#e6e6e6" strokeWidth="0.8" />
+          {/* Face */}
+          <ellipse cx="20" cy="24.5" rx="8" ry="6.5" fill="#f6c9a8" />
+          <circle cx="16.8" cy="23.5" r="1.1" fill="#2b2b2b" />
+          <circle cx="23.2" cy="23.5" r="1.1" fill="#2b2b2b" />
+          <circle cx="14.5" cy="26.5" r="1.6" fill="#f29a9a" opacity="0.7" />
+          <circle cx="25.5" cy="26.5" r="1.6" fill="#f29a9a" opacity="0.7" />
+          <circle cx="20" cy="26.3" r="1.5" fill="#e0505a" />
+          {/* Moustache */}
+          <path d="M20 28.6 C17.5 27.4 14.5 28 13.5 30 C16 31 18.5 30.4 20 29.4 C21.5 30.4 24 31 26.5 30 C25.5 28 22.5 27.4 20 28.6 Z" fill="#ffffff" stroke="#e6e6e6" strokeWidth="0.5" />
+          {/* Hat brim */}
+          <rect x="6.5" y="15.5" width="27" height="5.5" rx="2.75" fill="#ffffff" stroke="#e6e6e6" strokeWidth="0.5" />
+        </svg>
+      </div>
+      <style>{`
+        .xmas-ticker-track { animation: xmas-ticker-scroll 60s linear infinite; }
+        .xmas-ticker:hover .xmas-ticker-track { animation-play-state: paused; }
+        @keyframes xmas-ticker-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .xmas-star {
+          line-height: 1;
+          animation-name: xmas-star-drift, xmas-star-twinkle;
+          animation-timing-function: linear, ease-in-out;
+          animation-iteration-count: infinite, infinite;
+        }
+        @keyframes xmas-star-drift {
+          from { transform: translate(0, 0) rotate(0deg); }
+          50% { transform: translate(-40px, 3px) rotate(180deg); }
+          to { transform: translate(-80px, 0) rotate(360deg); }
+        }
+        @keyframes xmas-star-twinkle {
+          0%, 100% { opacity: 0.25; }
+          50% { opacity: 1; }
+        }
+        .xmas-sparkle { display: inline-block; animation: xmas-star-twinkle 1.6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .xmas-ticker-track, .xmas-star, .xmas-sparkle { animation: none; }
+        }
+      `}</style>
 
       {/* MOBILE MENU OVERLAY + DRAWER */}
       {mobileOpen && (
