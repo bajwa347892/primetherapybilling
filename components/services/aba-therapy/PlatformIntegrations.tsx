@@ -13,7 +13,7 @@ const ABA_PLATFORMS: { name: string; logo?: string }[] = [
   { name: "Catalyst", logo: "/logos/platforms/Catalyst_Logo_Text_RGB_Original%20file.svg" },
   { name: "Hi Rasmus", logo: "/logos/platforms/hi-rasmus.webp" },
   { name: "Theralytics", logo: "/logos/platforms/theralytics.webp" },
-  { name: "AccuPoint", logo: "/logos/platforms/AP%20Logo%20-%20Color%402x.png" },
+  { name: "AccuPoint", logo: "/logos/platforms/AP%20Logo%20-%20Color%402x.webp" },
 ];
 
 export default function PlatformIntegrations() {

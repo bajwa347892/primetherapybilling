@@ -6,35 +6,35 @@ const secondaryCardsData: { id: number; title: string; description: string; icon
   {
     id: 1,
     title: "Signed BAA Before Access",
-    icon: "/icons/Home-page/patient_data_icons_individual_png/01_signed_baa_before_access.png",
+    icon: "/icons/Home-page/patient_data_icons_individual_png/01_signed_baa_before_access.webp",
     description:
       "A Business Associate Agreement gets signed before anyone touches your system. It defines what we can access, what we can do with it, and what happens to the data if you leave.",
   },
   {
     id: 2,
     title: "Minimum Necessary Access",
-    icon: "/icons/Home-page/patient_data_icons_individual_png/02_minimum_necessary_access.png",
+    icon: "/icons/Home-page/patient_data_icons_individual_png/02_minimum_necessary_access.webp",
     description:
       "Billing staff see what a claim requires and nothing beyond it. Psychotherapy notes carry a separate HIPAA protection level from the rest of the record, and billing access stays inside that limit.",
   },
   {
     id: 3,
     title: "Encrypted End to End",
-    icon: "/icons/Home-page/patient_data_icons_individual_png/03_encrypted_end_to_end.png",
+    icon: "/icons/Home-page/patient_data_icons_individual_png/03_encrypted_end_to_end.webp",
     description:
       "Data in transit and at rest is encrypted. Claim files, remittances, and patient statements move through secure channels, never email attachments or shared drives.",
   },
   {
     id: 4,
     title: "Access Logged and Reviewed",
-    icon: "/icons/Home-page/patient_data_icons_individual_png/04_access_logged_and_reviewed.png",
+    icon: "/icons/Home-page/patient_data_icons_individual_png/04_access_logged_and_reviewed.webp",
     description:
       "Every login and record view is logged. Access is role-based and removed the day someone leaves the account, whether that is our team member or yours.",
   },
   {
     id: 5,
     title: "Your Data Leaves With You",
-    icon: "/icons/Home-page/patient_data_icons_individual_png/05_your_data_leaves_with_you.png",
+    icon: "/icons/Home-page/patient_data_icons_individual_png/05_your_data_leaves_with_you.webp",
     description:
       "Cancel and your records, reports, and claim history come with you. No export fee, no retention hold, no waiting period.",
   },

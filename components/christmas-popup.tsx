@@ -91,7 +91,7 @@ export default function ChristmasPopup() {
         onClick={(e) => e.stopPropagation()}
       >
         <Image
-          src="/imgs/image%20(8).png"
+          src="/imgs/image%20(8).webp"
           alt="Prime Therapy Billing - Merry Christmas. Get complete therapy billing services at just 1.99% (was 3.99%). Limited time offer. Free Billing Audit. Free Practice Audit. Benefits Verification, Authorization & Follow-Up, Claims & Posting, EFT & Contracts. Terms and Conditions Applied."
           width={1116}
           height={628}

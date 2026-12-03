@@ -7,9 +7,9 @@ export default function SoftwareEcosystem() {
   const platforms: { title: string; logo?: string; alt?: string }[] = [
     { title: "WebPT", logo: "/logos/platforms/webpt.svg" },
     { title: "Prompt", logo: "/logos/platforms/prompt.svg" },
-    { title: "Raintree", logo: "/logos/platforms/raintree.png" },
+    { title: "Raintree", logo: "/logos/platforms/raintree.webp" },
     { title: "Clinicient", logo: "/logos/platforms/clinicient.svg" },
-    { title: "SimplePractice", logo: "/logos/platforms/simplepractice.png" },
+    { title: "SimplePractice", logo: "/logos/platforms/simplepractice.webp" },
     { title: "TherapyNotes", logo: "/logos/platforms/therapynotes.webp" },
     { title: "Valant", logo: "/logos/platforms/valant.svg" },
     { title: "TheraNest", logo: "/logos/platforms/theranest-logo.svg", alt: "TheraNest by Ensora Health logo" },

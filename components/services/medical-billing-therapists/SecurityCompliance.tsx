@@ -3,14 +3,14 @@ import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
 import { COMPANY_STATS } from "@/config/stats";
 
 const PLATFORMS = [
-  { name: "SimplePractice", logo: "/logos/platforms/simplepractice.png" },
+  { name: "SimplePractice", logo: "/logos/platforms/simplepractice.webp" },
   { name: "TherapyNotes", logo: "/logos/platforms/therapynotes.webp" },
   { name: "WebPT", logo: "/logos/platforms/webpt.svg" },
   { name: "CentralReach", logo: "/logos/platforms/centralreach.svg" },
   { name: "TheraNest", logo: "/logos/platforms/theranest-logo.svg" },
   { name: "Prompt", logo: "/logos/platforms/prompt.svg" },
   { name: "Tebra", logo: "/logos/platforms/tebra.svg" },
-  { name: "Fusion", logo: "/logos/platforms/FusionLogo.png" },
+  { name: "Fusion", logo: "/logos/platforms/FusionLogo.webp" },
   { name: "Rethink", logo: "/logos/platforms/rethink.svg" },
   { name: "eClinicalWorks", logo: "/logos/platforms/main-logo.png.webp" },
   { name: "DrChrono", logo: "/logos/platforms/DrChrono_FullColor_Default.webp" },

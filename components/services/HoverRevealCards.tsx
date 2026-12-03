@@ -37,7 +37,7 @@ const PLACEHOLDER_IMAGES = [
   "/imgs/mental-health-billing-page/behavioural%20health%20difference/Prior%20Authorization%20Volume%20Runs%20Higher%20in%20Behavioral%20Health.webp",
   "/imgs/physical-therapy-page/Practices%20type.webp",
   "/imgs/About-us-page/specilazition%20means%20here.webp",
-  "/imgs/Compassionate%20Occupational%20Therapy%20Care.png",
+  "/imgs/Compassionate%20Occupational%20Therapy%20Care.webp",
   "/imgs/mental-health-billing-page/behavioural%20health%20difference/Parity%20Denials%20Need%20a%20Different%20Appeal%20Than%20Medical%20Necessity%20Denial.webp",
   "/imgs/mental-health-billing-page/behavioural%20health%20difference/Psychotherapy%20Notes%20Carry%20a%20Separate%20HIPAA%20Protection%20Level.webp",
 ];

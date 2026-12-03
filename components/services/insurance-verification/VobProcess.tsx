@@ -35,12 +35,12 @@ const STEPS: VobStep[] = [
 const DENIAL_ICONS = "/imgs/insurance-verification-for-therapists/how%20VOB%20works/";
 
 const DENIALS = [
-  { code: "CARC 27", title: "Coverage Ended", icon: `${DENIAL_ICONS}Coverage%20Ended.png`, text: "Active coverage confirmed on every date of service." },
-  { code: "CARC 31", title: "Patient Not Found", icon: `${DENIAL_ICONS}Patient%20Not%20Found.png`, text: "Name, birth date, and member ID matched to the payer's records." },
-  { code: "CARC 109 or 22", title: "Wrong Payer", icon: `${DENIAL_ICONS}Wrong%20Payer.png`, text: "Payer order, the current Medicaid plan, and any carve-out entity confirmed." },
-  { code: "CARC 197", title: "Missing Authorization", icon: `${DENIAL_ICONS}Missing%20Authorization.png`, text: "Every auth trigger flagged at intake." },
-  { code: "CARC 119", title: "Visit Limit Reached", icon: `${DENIAL_ICONS}Visit%20Limit%20Reached.png`, text: "Visits left tracked for each discipline." },
-  { code: "CARC 242", title: "Out of Network", icon: `${DENIAL_ICONS}Out%20of%20Network.png`, text: "Network status confirmed for each clinician." },
+  { code: "CARC 27", title: "Coverage Ended", icon: `${DENIAL_ICONS}Coverage%20Ended.webp`, text: "Active coverage confirmed on every date of service." },
+  { code: "CARC 31", title: "Patient Not Found", icon: `${DENIAL_ICONS}Patient%20Not%20Found.webp`, text: "Name, birth date, and member ID matched to the payer's records." },
+  { code: "CARC 109 or 22", title: "Wrong Payer", icon: `${DENIAL_ICONS}Wrong%20Payer.webp`, text: "Payer order, the current Medicaid plan, and any carve-out entity confirmed." },
+  { code: "CARC 197", title: "Missing Authorization", icon: `${DENIAL_ICONS}Missing%20Authorization.webp`, text: "Every auth trigger flagged at intake." },
+  { code: "CARC 119", title: "Visit Limit Reached", icon: `${DENIAL_ICONS}Visit%20Limit%20Reached.webp`, text: "Visits left tracked for each discipline." },
+  { code: "CARC 242", title: "Out of Network", icon: `${DENIAL_ICONS}Out%20of%20Network.webp`, text: "Network status confirmed for each clinician." },
 ];
 
 // SECTION 4: VOB PROCESS

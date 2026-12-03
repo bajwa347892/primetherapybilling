@@ -49,7 +49,7 @@ export default function StatesMap() {
       style={{ backgroundColor: "#f3e8f7" }}
     >
       <img
-        src="/map4x.png"
+        src="/map4x.webp"
         alt="US Map Background"
         loading="lazy"
         decoding="async"

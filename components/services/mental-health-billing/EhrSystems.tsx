@@ -6,7 +6,7 @@ import { COMPANY_STATS } from "@/config/stats";
 // Every platform listed here is already shown as supported elsewhere on the site (homepage, medical billing, ABA pages).
 // Mental health EHRs come first; the rest show the breadth behind the 50+ figure.
 const PLATFORMS: { title: string; logo: string; alt?: string }[] = [
-  { title: "SimplePractice", logo: "/logos/platforms/simplepractice.png" },
+  { title: "SimplePractice", logo: "/logos/platforms/simplepractice.webp" },
   { title: "TherapyNotes", logo: "/logos/platforms/therapynotes.webp" },
   { title: "Valant", logo: "/logos/platforms/valant.svg" },
   { title: "TheraNest", logo: "/logos/platforms/theranest-logo.svg", alt: "TheraNest by Ensora Health logo" },

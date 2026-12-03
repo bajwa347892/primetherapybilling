@@ -11,7 +11,7 @@ import { BILLING_RATE_MIN, CREDENTIALING, formatPct, formatUsd } from "@/config/
 
 // Hero photo inside the arch. Put the file in /public (e.g. "/imgs/home/hero-therapist.webp") and set its path
 // and alt text here. Until then the arch shows its background only.
-const HERO_IMAGE = { src: "/imgs/home/hero-billing-specialist.png", alt: "Therapy billing specialist reviewing a completed claim checklist on a tablet" };
+const HERO_IMAGE = { src: "/imgs/home/hero-billing-specialist.webp", alt: "Therapy billing specialist reviewing a completed claim checklist on a tablet" };
 
 type PriceBadge = {
   label: string;

@@ -6,12 +6,12 @@ import { COMPANY_STATS } from "@/config/stats";
 const PT_PLATFORMS: { name: string; logo?: string; alt?: string }[] = [
   { name: "WebPT", logo: "/logos/platforms/webpt.svg" },
   { name: "Prompt", logo: "/logos/platforms/prompt.svg" },
-  { name: "Raintree", logo: "/logos/platforms/raintree.png" },
+  { name: "Raintree", logo: "/logos/platforms/raintree.webp" },
   { name: "Clinicient", logo: "/logos/platforms/clinicient.svg" },
   { name: "Net Health", logo: "/logos/platforms/net-health.svg" },
   { name: "TheraOffice", logo: "/logos/platforms/logo-netsmart.svg", alt: "TheraOffice by Netsmart logo" },
-  { name: "Practice Perfect", logo: "/logos/platforms/practice-perfect.png" },
-  { name: "BestPT", logo: "/logos/platforms/1767112719_k3zfyu6hx9oel7bcpptoxttl75q5.png" },
+  { name: "Practice Perfect", logo: "/logos/platforms/practice-perfect.webp" },
+  { name: "BestPT", logo: "/logos/platforms/1767112719_k3zfyu6hx9oel7bcpptoxttl75q5.webp" },
   { name: "SPRY", logo: "/logos/platforms/spry.webp" },
 ];
 
