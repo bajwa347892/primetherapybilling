@@ -209,7 +209,7 @@ export default function ThanksgivingOfferForm({ onClose }: { onClose: () => void
                     <option key={s} value={s} style={{ color: "#1f2937" }}>{s}</option>
                   ))}
                 </select>
-                <textarea className="tg-field resize-none" rows={2} placeholder="Anything we should know? (optional)" value={form.message} onChange={set("message")} aria-label="Message" />
+                <textarea required className="tg-field resize-none" rows={2} placeholder="Anything we should know?" value={form.message} onChange={set("message")} aria-label="Message" />
 
                 {error && (
                   <p role="alert" className="text-sm font-medium" style={{ color: "#d93a3a" }}>

@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import type { ReactNode } from "react";
 
 export type PracticeGridCard = { key: string; title: ReactNode; image: string; description: ReactNode };
@@ -19,7 +20,7 @@ export default function PracticeGrid({ cards }: { cards: PracticeGridCard[] }) {
               <div className="flex w-full flex-col rounded-[12px] bg-[#591e60] px-[18px] pb-[14px] pt-[14px]">
                 <div className="flex items-center justify-between gap-4">
                   <h3 className="font-heading text-[22px] font-extrabold leading-[1.25] tracking-tight text-white">{card.title}</h3>
-                  <img src={card.image} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-16 w-16 shrink-0 object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.3)]" />
+                  <img src={card.image} alt={altFromSrc(card.image)} aria-hidden="true" loading="lazy" decoding="async" className="h-16 w-16 shrink-0 object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.3)]" />
                 </div>
                 {/* Links inside a description (the OT page has some) show in white on the dark card */}
                 <p className="mt-3 text-[15px] leading-[1.6] text-white/85 [&_a]:text-white">{card.description}</p>

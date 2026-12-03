@@ -54,6 +54,7 @@ export default function Hero() {
             <img
               src="/imgs/pricing-page/hero%20img%20v2.webp"
               alt="Therapy billing specialist presenting the pricing"
+              loading="lazy"
               decoding="async"
               className="block w-full h-auto object-contain select-none pointer-events-none mask-[linear-gradient(to_bottom,black_90%,transparent)]"
             />

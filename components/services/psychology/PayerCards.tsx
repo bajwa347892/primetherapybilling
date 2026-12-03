@@ -88,7 +88,7 @@ function Card({ payer }: { payer: PayerCard }) {
           className={`flex flex-col transition-[opacity,transform] duration-500 [grid-area:1/1] ${open ? "translate-y-0 opacity-100 delay-[500ms]" : "pointer-events-none translate-y-3 opacity-0"}`}
         >
           <div className="flex items-center gap-4 text-left">
-            <CardIcon src={payer.icon} alt="" className="h-16 w-16 shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.3)]" />
+            <CardIcon src={payer.icon} className="h-16 w-16 shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.3)]" />
             <p className="font-heading text-[20px] font-extrabold leading-[1.25] tracking-tight text-[#f07a7a]">{payer.title}</p>
           </div>
           <p className="mt-5 text-[15px] leading-[1.6] text-white/95 [&_a]:text-white [&_a]:underline">{payer.text}</p>

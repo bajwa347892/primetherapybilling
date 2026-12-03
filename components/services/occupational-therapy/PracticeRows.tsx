@@ -1,5 +1,6 @@
 "use client";
 
+import { altFromSrc } from "@/utils/altFromSrc";
 import { useState, type ReactNode } from "react";
 
 export type PracticeIcon = "solo" | "group" | "pediatric" | "hand" | "multi" | "ota" | "brain" | "screen" | "new";
@@ -141,7 +142,7 @@ function Row({ cards, defaultOpen, reveal, heightClass }: { cards: PracticeCard[
               </div>
               {/* An image icon (when given) in place of the drawn one, same size and motion */}
               {card.image ? (
-                <img src={card.image} alt="" aria-hidden="true" loading="lazy" decoding="async" className={`object-contain hidden h-24 w-24 shrink-0 sm:block md:h-14 md:w-14 lg:h-36 lg:w-36 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                <img src={card.image} alt={altFromSrc(card.image)} aria-hidden="true" loading="lazy" decoding="async" className={`object-contain hidden h-24 w-24 shrink-0 sm:block md:h-14 md:w-14 lg:h-36 lg:w-36 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   open ? "lg:scale-100 lg:rotate-0" : "lg:scale-75 lg:-rotate-12"
                 }`} />
               ) : (

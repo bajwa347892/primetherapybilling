@@ -21,7 +21,7 @@ import { PageSchema, pageMetadata, serviceSchema } from "@/libs/seo";
 const PAGE = {
   title: `Precise Physical Therapy Billing Services | From ${formatPct(BILLING_RATE_MIN)}`,
   description: `Get paid for every unit your PTs document. Affordable physical therapy billing services from ${formatPct(BILLING_RATE_MIN)}, with 8-minute units and KX/CQ modifiers run by experts.`,
-  path: "/physical-therapy-billing",
+  path: "/specialities/physical-therapy-billing",
 };
 
 export const metadata = pageMetadata(PAGE);

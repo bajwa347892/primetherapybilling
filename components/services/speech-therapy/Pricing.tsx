@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import Image from "next/image";
 import Link from "next/link";
 import RateChart from "@/components/services/occupational-therapy/RateChart";
@@ -101,7 +102,7 @@ export default function Pricing() {
           {/* 3. Included and never charged */}
           <div className="mt-4 lg:mt-0 flex flex-col gap-8">
           <div className="flex items-start gap-4">
-            <Image src="/icons/faq/included.webp" alt="" aria-hidden="true" width={72} height={72} className="h-[72px] w-[72px] shrink-0 object-contain" />
+            <Image src="/icons/faq/included.webp" alt={altFromSrc("/icons/faq/included.webp")} aria-hidden="true" width={72} height={72} className="h-[72px] w-[72px] shrink-0 object-contain" />
             <div>
               <h3 className={H3}>Included at Every Tier</h3>
               <p className="mt-2 text-[16px] leading-[1.6] text-[#333333]">
@@ -111,7 +112,7 @@ export default function Pricing() {
             </div>
           </div>
           <div className="flex items-start gap-4">
-            <Image src="/icons/pricing-page/no%20hidden%20costs/1%20Setup%20Fees.webp" alt="" aria-hidden="true" width={72} height={72} className="h-[72px] w-[72px] shrink-0 object-contain" />
+            <Image src="/icons/pricing-page/no%20hidden%20costs/1%20Setup%20Fees.webp" alt={altFromSrc("/icons/pricing-page/no%20hidden%20costs/1%20Setup%20Fees.webp")} aria-hidden="true" width={72} height={72} className="h-[72px] w-[72px] shrink-0 object-contain" />
             <div>
               <h3 className={H3}>Never on Your Invoice</h3>
               <p className="mt-2 text-[16px] leading-[1.6] text-[#333333]">

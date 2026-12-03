@@ -74,7 +74,7 @@ const faqItems = [
         come next, tracked per code, and many plans approve them in six-month periods. Each renewal goes in with a revised
         treatment plan inside the payer&apos;s window. Every state has taken some action to require autism coverage in
         state-regulated plans, though self-funded employer plans aren&apos;t bound by those rules. More on our{" "}
-        <Link href="/aba-therapy-billing" className={LINK_CLASS}>
+        <Link href="/specialities/aba-therapy-billing" className={LINK_CLASS}>
           ABA billing services
         </Link>
         .
@@ -89,7 +89,7 @@ const faqItems = [
         some states route Medicaid behavioral health to a separate plan. Prime Therapy Billing reviews every client&apos;s plan
         before the first session and files with the right one. If a plan seems to limit mental health care more than comparable
         medical care, we request its medical necessity criteria, which parity law lets in-network providers ask for. More on our{" "}
-        <Link href="/mental-health-billing-services" className={LINK_CLASS}>
+        <Link href="/specialities/mental-health-billing-services" className={LINK_CLASS}>
           mental health billing services
         </Link>
         .

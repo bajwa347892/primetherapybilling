@@ -139,7 +139,7 @@ const faqItems = [
         Yes. Solo clinicians often fall behind because sessions come before billing. Prime Therapy
         Billing works inside your current system, such as SimplePractice or TherapyNotes, and lists sessions still waiting on a
         note. If a plan sends{" "}
-        <Link href="/mental-health-billing-services" className={LINK_CLASS}>
+        <Link href="/specialities/mental-health-billing-services" className={LINK_CLASS}>
           mental health claims
         </Link>{" "}
         to a separate company, we bill that company directly.
@@ -150,7 +150,7 @@ const faqItems = [
     question: "How do you work physical therapy AR over 90 days, including Medicare?",
     answer: (
       <>
-        <Link href="/physical-therapy-billing" className={LINK_CLASS}>
+        <Link href="/specialities/physical-therapy-billing" className={LINK_CLASS}>
           Physical therapy AR
         </Link>{" "}
         over 90 days usually mixes comp and auto cases, visits over plan limits, Medicare claims, and open denials. A

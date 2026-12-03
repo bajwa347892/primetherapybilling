@@ -58,7 +58,7 @@ const BILLING_SERVICES = [
     ],
   },
   {
-    href: "/aba-therapy-billing",
+    href: "/specialities/aba-therapy-billing",
     label: "ABA Therapy Billing",
     desc: "15-minute units, modifiers, and authorizations",
     iconPaths: [
@@ -82,7 +82,7 @@ const BILLING_SERVICES = [
     ],
   },
   {
-    href: "/mental-health-billing-services",
+    href: "/specialities/mental-health-billing-services",
     label: "Mental Health Billing",
     desc: "Session codes, telehealth, and carve-outs",
     iconPaths: [
@@ -90,7 +90,7 @@ const BILLING_SERVICES = [
     ],
   },
   {
-    href: "/physical-therapy-billing",
+    href: "/specialities/physical-therapy-billing",
     label: "Physical Therapy",
     desc: "Timed codes, the 8-minute rule, KX and CQ",
     iconPaths: [
@@ -98,7 +98,7 @@ const BILLING_SERVICES = [
     ],
   },
   {
-    href: "/occupational-therapy-billing-services",
+    href: "/specialities/occupational-therapy-billing-services",
     label: "Occupational Therapy Billing",
     desc: "OT evaluations, timed codes, CO modifiers, and authorizations",
     iconPaths: [
@@ -106,7 +106,7 @@ const BILLING_SERVICES = [
     ],
   },
   {
-    href: "/speech-therapy-billing-services",
+    href: "/specialities/speech-therapy-billing-services",
     label: "Speech Therapy Billing",
     desc: "GN on every line and the 2027 timed codes",
     iconPaths: [
@@ -114,7 +114,7 @@ const BILLING_SERVICES = [
     ],
   },
   {
-    href: "/psychology-billing-services",
+    href: "/specialities/psychology-billing-services",
     label: "Psychology Billing",
     desc: "Testing codes, authorizations, and therapy claims",
     iconPaths: [
@@ -195,12 +195,12 @@ const MEGA_MENU_COLUMNS: { title: string; hrefs: string[]; wide?: boolean; full?
 ];
 // Specialty billing pages: listed in the Specialties dropdown (and its mobile menu) instead of Services
 const SPECIALTY_BILLING_HREFS = [
-  "/mental-health-billing-services",
-  "/psychology-billing-services",
-  "/aba-therapy-billing",
-  "/physical-therapy-billing",
-  "/occupational-therapy-billing-services",
-  "/speech-therapy-billing-services",
+  "/specialities/mental-health-billing-services",
+  "/specialities/psychology-billing-services",
+  "/specialities/aba-therapy-billing",
+  "/specialities/physical-therapy-billing",
+  "/specialities/occupational-therapy-billing-services",
+  "/specialities/speech-therapy-billing-services",
 ];
 // Practice Startup has its own top-level link in the menu bar, like Pricing and About Us
 const PRACTICE_STARTUP_HREF = "/therapy-practice-startup-services";
@@ -233,13 +233,13 @@ const SERVICE_ICON_TONES = [
 // service falls back to the drawn icon below.
 const SERVICE_ICON_IMAGES: Record<string, string> = {
   "/services/medical-billing-therapists": "/icons/header/webp/1%20-%20Medical%20Billing%20Therapists.webp",
-  "/aba-therapy-billing": "/icons/header/webp/2%20-%20ABA%20Therapy%20Billing.webp",
+  "/specialities/aba-therapy-billing": "/icons/header/webp/2%20-%20ABA%20Therapy%20Billing.webp",
   "/insurance-credentialing-for-therapists": "/icons/header/webp/3%20-%20Insurance%20Credentialing%20Therapists.webp",
-  "/mental-health-billing-services": "/icons/header/webp/4%20-%20Mental%20Health%20Billing.webp",
-  "/physical-therapy-billing": "/icons/header/webp/5%20-%20Physical%20Therapy.webp",
-  "/psychology-billing-services": "/icons/Psychology%20Billing%20header%20icon.webp",
-  "/occupational-therapy-billing-services": "/icons/Occupational%20Therapy%20Billing%20header%20icon.webp",
-  "/speech-therapy-billing-services": "/icons/Speech%20Therapy%20Billing%20header%20icon.webp",
+  "/specialities/mental-health-billing-services": "/icons/header/webp/4%20-%20Mental%20Health%20Billing.webp",
+  "/specialities/physical-therapy-billing": "/icons/header/webp/5%20-%20Physical%20Therapy.webp",
+  "/specialities/psychology-billing-services": "/icons/Psychology%20Billing%20header%20icon.webp",
+  "/specialities/occupational-therapy-billing-services": "/icons/Occupational%20Therapy%20Billing%20header%20icon.webp",
+  "/specialities/speech-therapy-billing-services": "/icons/Speech%20Therapy%20Billing%20header%20icon.webp",
   // Services (public/cards imgs/header-service)
   "/insurance-verification-for-therapists": "/cards%20imgs/header-service/Insurance%20Verification.webp",
   "/therapy-prior-authorization": "/cards%20imgs/header-service/Prior%20Authorization.webp",
@@ -399,12 +399,12 @@ const SPECIALTIES_MENU: MegaMenuData = {
         title: "",
         full: true,
         items: serviceItems([
-          "/mental-health-billing-services",
-          "/psychology-billing-services",
-          "/aba-therapy-billing",
-          "/physical-therapy-billing",
-          "/occupational-therapy-billing-services",
-          "/speech-therapy-billing-services",
+          "/specialities/mental-health-billing-services",
+          "/specialities/psychology-billing-services",
+          "/specialities/aba-therapy-billing",
+          "/specialities/physical-therapy-billing",
+          "/specialities/occupational-therapy-billing-services",
+          "/specialities/speech-therapy-billing-services",
         ]),
       },
     ],
@@ -472,7 +472,7 @@ function MegaMenu({ eyebrow, heading, text, pills, cta, hideImage, image, hidePa
         <div className={`relative mt-auto -mb-2 ${image ? "h-[245px]" : "h-[235px]"} pt-4`}>
           <img
             src={image ?? "/imgs/header-dropdown/Dropdown%20Specialist.webp"}
-            alt=""
+            alt={altFromSrc(image ?? "/imgs/header-dropdown/Dropdown%20Specialist.webp")}
             aria-hidden="true"
             decoding="async"
             className={`absolute left-1/2 ${image ? "bottom-4 h-[225px]" : "bottom-2 h-[360px] translate-y-[35%]"} w-auto max-w-none -translate-x-1/2 object-contain object-top drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)]`}
@@ -913,7 +913,7 @@ export default function Header() {
               alt="Prime Therapy Billing"
               width={360}
               height={118}
-              loading="eager"
+              loading="lazy"
               className="object-contain h-8 w-auto"
             />
           </Link>

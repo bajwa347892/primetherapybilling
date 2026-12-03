@@ -209,9 +209,9 @@ export default function Hero() {
                   </div>
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <label htmlFor="vob-phone" className={LABEL_CLASS}>
-                      Phone <span className="text-gray-400">(optional)</span>
+                      Phone
                     </label>
-                    <input
+                    <input required
                       id="vob-phone"
                       type="tel"
                       name="phone"
@@ -257,9 +257,9 @@ export default function Hero() {
 
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="vob-message" className={LABEL_CLASS}>
-                    Message <span className="text-gray-400">(optional)</span>
+                    Message
                   </label>
-                  <textarea
+                  <textarea required
                     id="vob-message"
                     name="message"
                     rows={3}

@@ -11,9 +11,18 @@ const PUBLIC_ASSET_CACHE = "public, max-age=86400, stale-while-revalidate=604800
 const MOVED: [from: string, to: string][] = [
   // Redesign project: page files kept under /services, canonical URL at the top level
   ["/services/insurance-credentialing-therapists", "/insurance-credentialing-for-therapists"],
-  ["/services/mental-health-billing", "/mental-health-billing-services"],
-  ["/services/aba-therapy", "/aba-therapy-billing"],
-  ["/services/physical-therapy", "/physical-therapy-billing"],
+  ["/services/mental-health-billing", "/specialities/mental-health-billing-services"],
+  ["/services/aba-therapy", "/specialities/aba-therapy-billing"],
+  ["/services/physical-therapy", "/specialities/physical-therapy-billing"],
+
+  // Specialty billing pages moved under /specialities
+  ["/mental-health-billing-services", "/specialities/mental-health-billing-services"],
+  ["/psychology-billing-services", "/specialities/psychology-billing-services"],
+  ["/aba-therapy-billing", "/specialities/aba-therapy-billing"],
+  ["/physical-therapy-billing", "/specialities/physical-therapy-billing"],
+  ["/occupational-therapy-billing-services", "/specialities/occupational-therapy-billing-services"],
+  ["/speech-therapy-billing-services", "/specialities/speech-therapy-billing-services"],
+  ["/specialities", "/therapy-specialties"],
 
   // Pages of the previous site, replaced by the redesign
   ["/services", "/services/medical-billing-therapists"],

@@ -1,5 +1,6 @@
 "use client";
 
+import { altFromSrc } from "@/utils/altFromSrc";
 import { useEffect, useState } from "react";
 import { SECTION_PADDING, SectionHeader, Accent } from "@/components/services/occupational-therapy/ui";
 
@@ -108,7 +109,7 @@ export default function AgingFollowUp() {
                   <div className="flex h-[88px] w-[88px] shrink-0 items-center justify-center">
                     {bucket.icon ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={bucket.icon} alt="" loading="lazy" decoding="async" className="h-full w-full scale-[1.2] object-contain" />
+                      <img src={bucket.icon} alt={altFromSrc(bucket.icon)} loading="lazy" decoding="async" className="h-full w-full scale-[1.2] object-contain" />
                     ) : (
                       <span
                         aria-hidden="true"

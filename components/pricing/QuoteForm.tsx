@@ -133,7 +133,7 @@ export default function QuoteForm() {
             <label htmlFor="speciality" className="font-body text-[#591e60] text-[14px] font-medium mb-1 pl-1">
                   Specialty:
                 </label>
-                <select
+                <select required
                   id="speciality"
                   name="speciality"
                   value={formData.speciality}
@@ -156,7 +156,7 @@ export default function QuoteForm() {
                 <label htmlFor="monthlyCollection" className="font-body text-[#591e60] text-[14px] font-medium mb-1 pl-1">
                   Monthly collections:
                 </label>
-                <select
+                <select required
                   id="monthlyCollection"
                   name="monthlyCollection"
                   value={formData.monthlyCollection}
@@ -174,7 +174,7 @@ export default function QuoteForm() {
                 <label htmlFor="whatWeNeed" className="font-body text-[#591e60] text-[14px] font-medium mb-1 pl-1">
                   What do you need?
                 </label>
-                <select
+                <select required
                   id="whatWeNeed"
                   name="whatWeNeed"
                   value={formData.whatWeNeed}
@@ -195,7 +195,7 @@ export default function QuoteForm() {
               <label htmlFor="message" className="font-body text-[#591e60] text-[14px] font-medium mb-1 pl-1">
                 Message (Optional):
               </label>
-              <textarea
+              <textarea required
                 id="message"
                 name="message"
                 rows={2}

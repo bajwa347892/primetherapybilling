@@ -1,5 +1,6 @@
 "use client";
 
+import { altFromSrc } from "@/utils/altFromSrc";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -36,7 +37,7 @@ const BADGES: PriceBadge[] = [
     value: formatPct(BILLING_RATE_MIN),
     accent: true,
     caption: "Set by monthly collections",
-    icon: <img src="/cards%20imgs/Hero%20Cards/Therapy%20Billing.webp" alt="" aria-hidden="true" width={52} height={52} className={ICON_CLASS} />,
+    icon: <img src="/cards%20imgs/Hero%20Cards/Therapy%20Billing.webp" alt={altFromSrc("/cards%20imgs/Hero%20Cards/Therapy%20Billing.webp")} aria-hidden="true" width={52} height={52} decoding="async" className={ICON_CLASS} />,
     // The lowest rate is tier-dependent, so this badge opens the tier table
     href: "/pricing",
     position: "min-[1025px]:left-0 min-[1025px]:top-[11%]",
@@ -45,7 +46,7 @@ const BADGES: PriceBadge[] = [
     label: "HIPAA Protected",
     value: "BAA Signed",
     caption: "Before any access",
-    icon: <img src="/cards%20imgs/Hero%20Cards/HIPAA%20Protected.webp" alt="" aria-hidden="true" width={52} height={52} className={ICON_CLASS} />,
+    icon: <img src="/cards%20imgs/Hero%20Cards/HIPAA%20Protected.webp" alt={altFromSrc("/cards%20imgs/Hero%20Cards/HIPAA%20Protected.webp")} aria-hidden="true" width={52} height={52} decoding="async" className={ICON_CLASS} />,
     position: "min-[1025px]:right-0 min-[1025px]:top-[43%]",
   },
   {
@@ -54,7 +55,7 @@ const BADGES: PriceBadge[] = [
     value: formatUsd(CREDENTIALING.commercial),
     accent: true,
     caption: "Per payer",
-    icon: <img src="/cards%20imgs/Hero%20Cards/Credentialing.webp" alt="" aria-hidden="true" width={52} height={52} className={ICON_CLASS} />,
+    icon: <img src="/cards%20imgs/Hero%20Cards/Credentialing.webp" alt={altFromSrc("/cards%20imgs/Hero%20Cards/Credentialing.webp")} aria-hidden="true" width={52} height={52} decoding="async" className={ICON_CLASS} />,
     href: "/insurance-credentialing-for-therapists",
     position: "min-[1025px]:left-[2%] min-[1025px]:bottom-[9%]",
   },
@@ -173,7 +174,7 @@ export default function Hero() {
                   src={HERO_IMAGE.src}
                   alt={HERO_IMAGE.alt}
                   fill
-                  priority
+                  loading="lazy"
                   sizes="(min-width: 1025px) 540px, 1px"
                   className="object-contain object-bottom"
                 />

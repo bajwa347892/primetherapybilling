@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Eyebrow, H2 } from "./shared";
@@ -144,7 +145,7 @@ export default function JoinsExits() {
                       className={`flex items-start gap-4 sm:gap-5 py-5 first:pt-0 last:pb-0 ${j > 0 ? `border-t ${t.rowLine}` : ""}`}
                     >
                       <span className="shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] text-[#591e60] flex items-center justify-center">
-                        <img src={block.images[j]} alt="" aria-hidden="true" width={64} height={64} className="h-14 w-14 object-contain sm:h-16 sm:w-16" />
+                        <img src={block.images[j]} alt={altFromSrc(block.images[j])} aria-hidden="true" width={64} height={64} loading="lazy" decoding="async" className="h-14 w-14 object-contain sm:h-16 sm:w-16" />
                       </span>
                       <span className={`shrink-0 self-stretch w-[2px] rounded-full ${t.divider}`} aria-hidden="true" />
                       <p className="text-[16px] leading-[1.6] text-[#333333]">{p}</p>

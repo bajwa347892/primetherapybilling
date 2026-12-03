@@ -160,9 +160,9 @@ export default function Footer() {
               {/* The site's service pages (same as the header's Services menu) */}
               <FooterLink href="/services/medical-billing-therapists" label="Medical Billing for Therapists" />
               <FooterLink href="/insurance-credentialing-for-therapists" label="Insurance Credentialing" />
-              <FooterLink href="/aba-therapy-billing" label="ABA Therapy Billing" />
-              <FooterLink href="/mental-health-billing-services" label="Mental Health Billing" />
-              <FooterLink href="/physical-therapy-billing" label="Physical Therapy Billing" />
+              <FooterLink href="/specialities/aba-therapy-billing" label="ABA Therapy Billing" />
+              <FooterLink href="/specialities/mental-health-billing-services" label="Mental Health Billing" />
+              <FooterLink href="/specialities/physical-therapy-billing" label="Physical Therapy Billing" />
             </ul>
           </div>
 

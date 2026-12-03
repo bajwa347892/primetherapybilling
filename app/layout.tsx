@@ -10,6 +10,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ButtonHoverEffect from "@/components/ButtonHoverEffect";
 import LeadAttribution from "@/components/LeadAttribution";
+import ClearFormsOnBack from "@/components/ClearFormsOnBack";
 import SelectMenu from "@/components/SelectMenu";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { JsonLd, SITE, organizationSchema, websiteSchema } from "@/libs/seo";
@@ -45,6 +46,24 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MSCWW9N4"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+        {/* Clarity tracking code for https://primetherapybilling.com/ */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znc1w5s1m2");`,
+          }}
+        />
       </head>
       <body className={inter.className}>
         {/* The organization and website, referenced by every page's own structured data */}
@@ -60,6 +79,8 @@ export default function RootLayout({
           </div>
           <ButtonHoverEffect />
           <LeadAttribution />
+          {/* Back from the thank-you page shows empty forms, not the details just sent */}
+          <ClearFormsOnBack />
           {/* Form dropdown lists in the site orange with 12px corners (see components/SelectMenu.tsx) */}
           <SelectMenu />
         </MotionProvider>

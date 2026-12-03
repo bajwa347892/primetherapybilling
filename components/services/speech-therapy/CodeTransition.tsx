@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import { SECTION_PADDING, SectionHeader, Accent } from "@/components/services/occupational-therapy/ui";
 
 // Paste each phase's badge icon image link into `icon`; until then a dashed slot holds its place
@@ -72,7 +73,7 @@ function PhaseCard({ icon, when, text }: { icon: string; when: string; text: str
         style={{ width: BADGE, height: BADGE }}
       >
         {icon ? (
-          <img src={icon} alt="" loading="lazy" decoding="async" className="h-16 w-16 object-contain" />
+          <img src={icon} alt={altFromSrc(icon)} loading="lazy" decoding="async" className="h-16 w-16 object-contain" />
         ) : (
           <span aria-hidden="true" className="h-10 w-10 rounded-full border-2 border-dashed border-white/60" />
         )}

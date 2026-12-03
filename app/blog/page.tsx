@@ -65,6 +65,8 @@ export default async function BlogPage() {
                   <img
                     src={blog.featuredImg}
                     alt={blog.imgAlt || blog.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-48 object-cover cursor-pointer"
                   />
                 </Link>

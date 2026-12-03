@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import Link from "next/link";
 import SectionImage from "@/components/SectionImage";
 import RateChart from "./RateChart";
@@ -63,7 +64,7 @@ export default function Pricing() {
                   } shadow-[0_0_0_6px_#ffffff]`}
                 >
                   {detail.icon ? (
-                    <img src={detail.icon} alt="" loading="lazy" decoding="async" className="h-12 w-12 object-contain" />
+                    <img src={detail.icon} alt={altFromSrc(detail.icon)} loading="lazy" decoding="async" className="h-12 w-12 object-contain" />
                   ) : (
                     <span className="h-7 w-7 rounded-full border-2 border-dashed border-current opacity-40" />
                   )}

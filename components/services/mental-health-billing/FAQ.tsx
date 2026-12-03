@@ -46,7 +46,7 @@ const FAQS: Faq[] = [
     rich: (
       <>
         Yes. Prime Therapy Billing bills for LCSWs, LPCs, LMFTs, LMHCs, psychologists, and PMHNPs, each under its own code and Medicare rules. LMFTs and counselors can bill Medicare since January 2024, and psychologists have a dedicated{" "}
-        <Link href="/psychology-billing-services" className={LINK_CLASS}>psychology billing service</Link>.
+        <Link href="/specialities/psychology-billing-services" className={LINK_CLASS}>psychology billing service</Link>.
       </>
     ),
   },

@@ -6,7 +6,7 @@ const CREDENTIALING_DISCIPLINES: CredentialingDiscipline[] = [
     icon: "/icons/insurance-credentialing-page/by%20disipline/Behavioral%20Health%20and%20Mental%20Health%20Credentialing%20Services.webp",
     title: "Behavioral Health and Mental Health Credentialing Services",
     linkText: "Mental health billing →",
-    href: "/mental-health-billing-services",
+    href: "/specialities/mental-health-billing-services",
     description:
       "LCSW, LPC, LMFT, LMHC, psychologist, and PMHNP licenses each enroll differently, from supervised-hours records to collaborative practice agreements. Since January 2024, marriage and family therapists and mental health counselors can also enroll in Medicare. Each application is built for its license type, so it clears review without a correction request.",
   },
@@ -15,7 +15,7 @@ const CREDENTIALING_DISCIPLINES: CredentialingDiscipline[] = [
     icon: "/icons/insurance-credentialing-page/by%20disipline/Applied%20Behavior%20Analysis%20(ABA).webp",
     title: "Applied Behavior Analysis (ABA) Credentialing Services",
     linkText: "ABA billing →",
-    href: "/aba-therapy-billing",
+    href: "/specialities/aba-therapy-billing",
     description:
       "Payers credential the BCBA first, then want the RBT and BCaBA roster before approving the full team. Certification verification and supervised fieldwork records go in with the first application. Medicaid managed care often takes longest for ABA practices, so it gets filed alongside your commercial payers from the start.",
   },
@@ -24,7 +24,7 @@ const CREDENTIALING_DISCIPLINES: CredentialingDiscipline[] = [
     icon: "/icons/insurance-credentialing-page/by%20disipline/Physical%20Therapy%20(PT).webp",
     title: "Physical Therapy (PT) Credentialing Services",
     linkText: "Physical therapy billing →",
-    href: "/physical-therapy-billing",
+    href: "/specialities/physical-therapy-billing",
     description:
       "Credentialing for physical therapists runs through license verification and Medicare enrollment through PECOS. Each payer checks your service address against your NPI record, so a mismatch can send the file back. Every detail gets matched before filing, which keeps your physical therapy panels on schedule.",
   },

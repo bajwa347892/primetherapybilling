@@ -180,6 +180,8 @@ export default async function Page({
             <img
               src={blog.featuredImg}
               alt={blog.imgAlt || blog.title}
+              fetchPriority="high"
+              decoding="async"
               style={{
                 width: "100%",
                 borderRadius: "12px",

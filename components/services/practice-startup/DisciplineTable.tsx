@@ -7,28 +7,28 @@ const HEADERS = ["Discipline", "Taxonomy Codes", "Medicare Status", "Launch Deta
 const DISCIPLINES = [
   {
     name: "Physical Therapy",
-    href: "/physical-therapy-billing",
+    href: "/specialities/physical-therapy-billing",
     taxonomy: "PT 225100000X; PTA 225200000X",
     medicare: "Eligible. New PT practices get a Medicare site visit.",
     details: "GP and CQ modifiers, KX threshold tracking ($2,540 shared with SLP in 2027), and office readiness for the site visit",
   },
   {
     name: "Occupational Therapy",
-    href: "/occupational-therapy-billing-services",
+    href: "/specialities/occupational-therapy-billing-services",
     taxonomy: "OT 225X00000X; OTA 224Z00000X",
     medicare: "Eligible",
     details: "GO modifier, CO modifier for OTA services, and a separate KX threshold ($2,540 in 2027)",
   },
   {
     name: "Speech-Language Pathology",
-    href: "/speech-therapy-billing-services",
+    href: "/specialities/speech-therapy-billing-services",
     taxonomy: "SLP 235Z00000X",
     medicare: "Eligible",
     details: "GN modifier and the new treatment codes 92654 to 92663 loaded for 2027, since 92507 retires January 1, 2027",
   },
   {
     name: "ABA Therapy",
-    href: "/aba-therapy-billing",
+    href: "/specialities/aba-therapy-billing",
     taxonomy: "BCBA 103K00000X; BCaBA 106E00000X; RBT 106S00000X",
     medicare: "Not a Medicare benefit. Launch runs through Medicaid and commercial plans.",
     details:
@@ -36,7 +36,7 @@ const DISCIPLINES = [
   },
   {
     name: "Mental Health",
-    href: "/mental-health-billing-services",
+    href: "/specialities/mental-health-billing-services",
     taxonomy: "LCSW 1041C0700X; LPC 101YP2500X; MHC 101YM0800X; LMFT 106H00000X; Psychologist 103TC0700X; PMHNP 363LP0808X",
     medicare: "LCSW, psychologist, and PMHNP eligible. LMFTs and MHCs, including LPCs, since January 1, 2024.",
     details:

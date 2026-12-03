@@ -10,7 +10,7 @@ const PAGE = {
   title: "Outsourced Psychology Billing Services, Handled End to End",
   description:
     "Expert medical billing for psychologists. One team bills your testing and therapy and tracks every authorization, so more of your work turns into revenue.",
-  path: "/psychology-billing-services",
+  path: "/specialities/psychology-billing-services",
 };
 
 // Structured data: Organization (site-wide, from app/layout.tsx), WebPage + BreadcrumbList (PageSchema) and this

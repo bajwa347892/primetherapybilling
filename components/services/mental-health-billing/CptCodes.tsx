@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import Link from "next/link";
 import { CTA_BUTTON_CLASS } from "@/components/group-practices/CtaBanner";
 
@@ -75,7 +76,7 @@ export default function CptCodes() {
                 {/* Same 48px slot as the old round icon, so the cards keep their exact size; the picture overflows it a little
                     since the icon files have empty margins */}
                 <span className="relative h-12 w-12 shrink-0">
-                  <img src={icon} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute -inset-3 h-[72px] w-[72px] max-w-none object-contain" />
+                  <img src={icon} alt={altFromSrc(icon)} aria-hidden="true" loading="lazy" decoding="async" className="absolute -inset-3 h-[72px] w-[72px] max-w-none object-contain" />
                 </span>
               </div>
 

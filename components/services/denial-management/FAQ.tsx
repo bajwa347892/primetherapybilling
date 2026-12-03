@@ -117,7 +117,7 @@ const faqItems = [
       <>
         Physical therapy claims usually deny over visit limits, authorizations, missing GP modifiers, or Medicare&apos;s KX
         threshold. In Prime Therapy Billing&apos;s{" "}
-        <Link href="/physical-therapy-billing" className={LINK_CLASS}>
+        <Link href="/specialities/physical-therapy-billing" className={LINK_CLASS}>
           physical therapy denial management
         </Link>
         , a missing modifier gets a corrected claim, and a missing KX on a Medicare claim gets a reopening or redetermination.
@@ -128,7 +128,7 @@ const faqItems = [
     question: "Why do occupational therapy claims get denied?",
     answer: (
       <>
-        <Link href="/occupational-therapy-billing-services" className={LINK_CLASS}>
+        <Link href="/specialities/occupational-therapy-billing-services" className={LINK_CLASS}>
           Occupational therapy claims
         </Link>{" "}
         often deny over a missing GO modifier, the separate OT threshold, CO modifiers not paired with GO, or habilitative visits
@@ -141,7 +141,7 @@ const faqItems = [
     question: "Why do speech therapy claims get denied?",
     answer: (
       <>
-        <Link href="/speech-therapy-billing-services" className={LINK_CLASS}>
+        <Link href="/specialities/speech-therapy-billing-services" className={LINK_CLASS}>
           Speech therapy denials
         </Link>{" "}
         tend to come from a missing GN modifier or thin documentation for dysphagia care. Some plans also exclude developmental
@@ -155,7 +155,7 @@ const faqItems = [
     answer: (
       <>
         Prime Therapy Billing&apos;s{" "}
-        <Link href="/aba-therapy-billing" className={LINK_CLASS}>
+        <Link href="/specialities/aba-therapy-billing" className={LINK_CLASS}>
           ABA denial management
         </Link>{" "}
         starts by matching the claim to the authorization&apos;s units and dates. Credential modifiers and RBT rendering rules
@@ -169,7 +169,7 @@ const faqItems = [
     answer: (
       <>
         Prime Therapy Billing appeals{" "}
-        <Link href="/mental-health-billing-services" className={LINK_CLASS}>
+        <Link href="/specialities/mental-health-billing-services" className={LINK_CLASS}>
           mental health claim denials
         </Link>{" "}
         by matching the clinician&apos;s notes to the plan&apos;s medical necessity criteria. Federal parity law requires plans

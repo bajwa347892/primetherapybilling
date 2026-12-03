@@ -42,7 +42,7 @@ const PRACTICE_CARDS: PracticeCard[] = [
       <>
         PT, OT, and SLP each need their own modifier (GP, GO, GN), and Medicare tracks OT&apos;s KX threshold separately. Every
         discipline&apos;s claims stay separate. See the{" "}
-        <Link href="/physical-therapy-billing" className={LINK_CLASS}>
+        <Link href="/specialities/physical-therapy-billing" className={LINK_CLASS}>
           physical therapy billing
         </Link>{" "}
         and{" "}

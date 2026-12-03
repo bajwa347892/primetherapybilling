@@ -1,5 +1,6 @@
 "use client";
 
+import { altFromSrc } from "@/utils/altFromSrc";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export type VobStep = {
@@ -410,7 +411,7 @@ export default function VobStepsPin({ header, steps }: { header: ReactNode; step
                   )}
                   <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-white/85 bg-[#4a1a58] md:h-28 md:w-28">
                     {step.icon ? (
-                      <img src={step.icon} alt="" loading="lazy" decoding="async" className="h-1/2 w-1/2 object-contain" />
+                      <img src={step.icon} alt={altFromSrc(step.icon)} loading="lazy" decoding="async" className="h-1/2 w-1/2 object-contain" />
                     ) : (
                       <ShieldCheck className="h-8 w-8 text-white md:h-14 md:w-14" />
                     )}

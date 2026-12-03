@@ -20,7 +20,7 @@ const PAGE = {
   title: `Affordable Mental Health Billing Services From ${formatPct(BILLING_RATE_MIN)}`,
   description:
     "End-to-end mental health billing services for LCSWs, LPCs, LMFTs, psychologists, and PMHNPs: eligibility, coding, claims, prior auths, denials, and AR.",
-  path: "/mental-health-billing-services",
+  path: "/specialities/mental-health-billing-services",
 };
 
 export const metadata = pageMetadata(PAGE);

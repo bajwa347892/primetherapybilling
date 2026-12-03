@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import { COMPANY_STATS } from "@/config/stats";
 import { BILLING_RATE_MIN, BILLING_TERMS, formatPct, formatUsd } from "@/config/pricing";
 
@@ -98,7 +99,7 @@ export default function WhyPrime() {
                   <img loading="lazy" decoding="async"
                     src={card.icon}
                     // Decorative: the card title beside it says the same thing
-                    alt=""
+                    alt={altFromSrc(card.icon)}
                     aria-hidden="true"
                     className="h-14 w-14 shrink-0 object-contain drop-shadow-[0_4px_6px_rgba(89,30,96,0.38)] sm:h-16 sm:w-16"
                   />

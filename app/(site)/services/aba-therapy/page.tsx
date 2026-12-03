@@ -21,7 +21,7 @@ const { perBcbaPerMonth } = BILLING_TERMS.abaPriorAuthFairUse;
 const PAGE = {
   title: `Affordable ABA Therapy Billing Services From ${formatPct(BILLING_RATE_MIN)}`,
   description: `Expert ABA therapy billing services built around units and authorizations. BCBA and RBT time coded right, Medicaid EVV matched, and ${perBcbaPerMonth} free auths per BCBA.`,
-  path: "/aba-therapy-billing",
+  path: "/specialities/aba-therapy-billing",
 };
 
 export const metadata = pageMetadata(PAGE);

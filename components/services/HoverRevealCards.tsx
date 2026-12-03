@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import type { ReactNode } from "react";
 import CardAction from "@/components/CardAction";
 import SwipeRow from "@/components/services/SwipeRow";
@@ -64,7 +65,7 @@ function Card({ card, image, radius, alwaysOpen = false }: { card: HoverRevealCa
           {image && (
             <img
               src={image}
-              alt=""
+              alt={altFromSrc(image)}
               loading="lazy"
               decoding="async"
               className="absolute inset-0 -z-20 h-full w-full object-cover object-top"

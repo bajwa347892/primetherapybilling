@@ -117,7 +117,7 @@ export default function ConsultForm() {
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3.5 sm:gap-4">
             <div className="flex min-w-0 flex-col">
               <label htmlFor="mkt-phone" className={labelClass}>Phone</label>
-              <input id="mkt-phone" type="tel" name="phone" maxLength={17} placeholder="(555) 123-4567" value={formData.phone} onChange={handleInputChange} className={fieldClass} />
+              <input required id="mkt-phone" type="tel" name="phone" maxLength={17} placeholder="(555) 123-4567" value={formData.phone} onChange={handleInputChange} className={fieldClass} />
             </div>
             <div className="flex min-w-0 flex-col">
               <label htmlFor="mkt-discipline" className={labelClass}>Your discipline</label>
@@ -159,7 +159,7 @@ export default function ConsultForm() {
           {hasWebsite === "Yes" && (
             <div className="flex flex-col">
               <label htmlFor="mkt-website" className={labelClass}>Website address</label>
-              <input id="mkt-website" type="text" inputMode="url" name="website" placeholder="yourpractice.com" value={formData.website} onChange={handleInputChange} className={fieldClass} />
+              <input required id="mkt-website" type="text" inputMode="url" name="website" placeholder="yourpractice.com" value={formData.website} onChange={handleInputChange} className={fieldClass} />
             </div>
           )}
 

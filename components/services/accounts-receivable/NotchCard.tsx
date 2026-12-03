@@ -1,5 +1,6 @@
 "use client";
 
+import { altFromSrc } from "@/utils/altFromSrc";
 import { useEffect, useRef, useState } from "react";
 
 // Card for the Backlog Cleanup section with a circular notch cut out of its top-right corner, where the before/after
@@ -104,7 +105,7 @@ export default function NotchCard({ title, text, color, icon }: { title: string;
           right: NOTCH_INSET - GAUGE_SIZE / 2,
         }}
       >
-        {icon ? <img src={icon} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain" /> : <Gauge />}
+        {icon ? <img src={icon} alt={altFromSrc(icon)} loading="lazy" decoding="async" className="h-full w-full object-contain" /> : <Gauge />}
       </div>
     </div>
   );

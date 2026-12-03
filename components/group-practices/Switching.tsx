@@ -1,5 +1,6 @@
 "use client";
 
+import { altFromSrc } from "@/utils/altFromSrc";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Eyebrow, H2, H3 } from "./shared";
@@ -26,7 +27,7 @@ const STEPS: Step[] = [
     title: "Review and written rate",
     description: "We look at your clinicians, payers, offices, and open AR, then put your rate in writing within one business day.",
     dayLabel: "Step 1",
-    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Review%20and%20written%20rate.webp" alt="" aria-hidden="true" className="object-contain" />,
+    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Review%20and%20written%20rate.webp" alt={altFromSrc("/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Review%20and%20written%20rate.webp")} aria-hidden="true" loading="lazy" decoding="async" className="object-contain" />,
   },
   {
     id: 2,
@@ -34,28 +35,28 @@ const STEPS: Step[] = [
     description:
       "You sign a BAA and give us EHR and clearinghouse access. We confirm every clinician’s payer enrollment and NPI link to your tax ID, office by office.",
     dayLabel: "Step 2",
-    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Access%20and%20roster%20check.webp" alt="" aria-hidden="true" className="object-contain" />,
+    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Access%20and%20roster%20check.webp" alt={altFromSrc("/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Access%20and%20roster%20check.webp")} aria-hidden="true" loading="lazy" decoding="async" className="object-contain" />,
   },
   {
     id: 3,
     title: "Payer setup",
     description: "We start ERA and EFT enrollment, load your fee schedules, and set the billing rules for each discipline in your group.",
     dayLabel: "Step 3",
-    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Payer%20setup.webp" alt="" aria-hidden="true" className="object-contain" />,
+    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Payer%20setup.webp" alt={altFromSrc("/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Payer%20setup.webp")} aria-hidden="true" loading="lazy" decoding="async" className="object-contain" />,
   },
   {
     id: 4,
     title: "Live claims",
     description: "Your first claims go out under Prime, and follow-up on any open AR starts the same week.",
     dayLabel: "Step 4",
-    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Live%20claims.webp" alt="" aria-hidden="true" className="object-contain" />,
+    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Live%20claims.webp" alt={altFromSrc("/cards%20imgs/Group%20Practices/Switching%20to%20Prime/Live%20claims.webp")} aria-hidden="true" loading="lazy" decoding="async" className="object-contain" />,
   },
   {
     id: 5,
     title: "First clinician report",
     description: "Your first monthly report arrives, and a specialist walks you through it on a call.",
     dayLabel: "Step 5",
-    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/First%20clinician%20report.webp" alt="" aria-hidden="true" className="object-contain" />,
+    icon: <img src="/cards%20imgs/Group%20Practices/Switching%20to%20Prime/First%20clinician%20report.webp" alt={altFromSrc("/cards%20imgs/Group%20Practices/Switching%20to%20Prime/First%20clinician%20report.webp")} aria-hidden="true" loading="lazy" decoding="async" className="object-contain" />,
   },
 ];
 
@@ -133,7 +134,7 @@ export default function Switching() {
           {["What Happens to Your Old AR", "Your EHR Stays the Same"].map((title, index) => (
             <article key={title} className="flex min-h-[145px] items-center gap-4 rounded-[12px] border-2 border-[#e98585] bg-white p-4 shadow-[3px_4px_4px_rgba(0,0,0,0.2)] sm:p-5">
               <div className="shrink-0 text-[#591e60]">
-                <img src={`/cards%20imgs/Group%20Practices/Switching%20to%20Prime/${encodeURIComponent(title)}.webp`} alt="" aria-hidden="true" width={44} height={44} className="h-11 w-11 scale-[1.4] object-contain" />
+                <img src={`/cards%20imgs/Group%20Practices/Switching%20to%20Prime/${encodeURIComponent(title)}.webp`} alt={altFromSrc(`/cards%20imgs/Group%20Practices/Switching%20to%20Prime/${encodeURIComponent(title)}.webp`)} aria-hidden="true" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 scale-[1.4] object-contain" />
               </div>
               <div><H3 className="mb-2 text-[16px] text-[#d95959]">{title}</H3><p className="text-[14px] leading-[1.5] text-[#222]">{index === 0 ? "We take over the open claims your previous biller left behind, at the same percentage as new claims. Claims closest to their timely filing limit get worked first, because those are the ones about to turn into write-offs. If your old contract includes a runout period, we coordinate the handoff so no claim falls between the two billers." : `We work inside the system you already use, including ${EHRS}. Your clinicians keep their logins and workflows, and nothing gets migrated. We bill for groups in all 50 states.`}</p></div>
             </article>

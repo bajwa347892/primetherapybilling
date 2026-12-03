@@ -168,7 +168,7 @@ export default function QuoteForm() {
           {showDetails && (
             <div className="flex flex-col">
               <label htmlFor="gp-details" className={labelClass}>Anything we should know?</label>
-              <textarea
+              <textarea required
                 id="gp-details"
                 name="details"
                 rows={3}

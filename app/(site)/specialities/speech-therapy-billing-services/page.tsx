@@ -22,7 +22,7 @@ import { BILLING_RATE_MIN, formatPct } from "@/config/pricing";
 const PAGE = {
   title: `2027-Ready Speech Therapy Billing Services From ${formatPct(BILLING_RATE_MIN)}`,
   description: `Affordable speech therapy billing services from ${formatPct(BILLING_RATE_MIN)} that maximize SLP reimbursement: 2027 code transition, GN and KX handled, 98.7% clean claims, no setup fee.`,
-  path: "/speech-therapy-billing-services",
+  path: "/specialities/speech-therapy-billing-services",
 };
 
 const OG = {

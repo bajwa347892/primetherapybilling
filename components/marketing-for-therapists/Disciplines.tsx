@@ -15,17 +15,17 @@ const DISCIPLINES: { title: string; body: ReactNode; link: { href: string; label
         <ExtLink href="https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/complete-pt/index.html">one PT practice paid $25,000</ExtLink> to settle over this.
       </>
     ),
-    link: { href: "/physical-therapy-billing", label: "PT billing services" },
+    link: { href: "/specialities/physical-therapy-billing", label: "PT billing services" },
   },
   {
     title: "Occupational Therapy",
     body: <>Occupational therapy referrals come from pediatricians, neurologists, case managers, and school or early intervention teams, so referral partner pages matter. Medicare patients need a certified plan of care, and therapy above $2,480 in 2026 ($2,540 in 2027) needs the KX modifier. AOTA&apos;s 2025 code bars misleading claims and posting patient details on social media.</>,
-    link: { href: "/occupational-therapy-billing-services", label: "OT billing services" },
+    link: { href: "/specialities/occupational-therapy-billing-services", label: "OT billing services" },
   },
   {
     title: "Speech Therapy",
     body: <>Speech therapy marketing usually starts with the people who notice delays first: pediatricians, teachers, and ENTs. School outreach, local SEO, and parent-facing Meta ads reach families before a referral happens. ASHA&apos;s ethics guidance says to use a client&apos;s comments only with explicit permission, and never to pressure clients for praise.</>,
-    link: { href: "/speech-therapy-billing-services", label: "Speech therapy billing" },
+    link: { href: "/specialities/speech-therapy-billing-services", label: "Speech therapy billing" },
   },
   {
     title: "ABA Therapy",
@@ -35,12 +35,12 @@ const DISCIPLINES: { title: string; body: ReactNode; link: { href: string; label
         <ExtLink href="https://bacb.com/wp-content/ethics-code-for-behavior-analysts/">BACB 5.07</ExtLink> bars ad testimonials from current clients or their parents and caregivers.
       </>
     ),
-    link: { href: "/aba-therapy-billing", label: "ABA billing" },
+    link: { href: "/specialities/aba-therapy-billing", label: "ABA billing" },
   },
   {
     title: "Mental Health",
     body: <>Mental health marketing leans on Psychology Today and payer directories, because clients often search by insurance first. Medicare has covered marriage and family therapists and mental health counselors since 2024, so practices with those licenses can now market to Medicare patients once enrolled. APA, ACA, and AAMFT codes bar soliciting testimonials from current clients.</>,
-    link: { href: "/mental-health-billing-services", label: "Mental health billing" },
+    link: { href: "/specialities/mental-health-billing-services", label: "Mental health billing" },
   },
 ];
 

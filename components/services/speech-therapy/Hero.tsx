@@ -224,9 +224,9 @@ export default function Hero() {
                   </div>
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <label htmlFor="slp-phone" className={LABEL_CLASS}>
-                      Phone <span className="text-gray-400">(optional)</span>
+                      Phone
                     </label>
-                    <input
+                    <input required
                       id="slp-phone"
                       type="tel"
                       name="phone"
@@ -265,9 +265,9 @@ export default function Hero() {
 
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="slp-problem" className={LABEL_CLASS}>
-                    Biggest billing problem <span className="text-gray-400">(optional)</span>
+                    Biggest billing problem
                   </label>
-                  <select id="slp-problem" name="problem" value={formData.problem} onChange={handleInputChange} className={selectClass(formData.problem)}>
+                  <select required id="slp-problem" name="problem" value={formData.problem} onChange={handleInputChange} className={selectClass(formData.problem)}>
                     <option value="">Select your biggest billing problem</option>
                     {BILLING_PROBLEMS.map((problem) => (
                       <option key={problem} value={problem} className="text-gray-800">

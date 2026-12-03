@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import type { ReactNode } from "react";
 import CardAction from "@/components/CardAction";
 import { BUSINESS_PHONE } from "@/config/contact";
@@ -120,7 +121,7 @@ export default function FinalCtaCard({ eyebrow, heading, description, ctaLabel, 
               >
                 <img
                   src={stat.icon}
-                  alt=""
+                  alt={altFromSrc(stat.icon)}
                   loading="lazy"
                   decoding="async"
                   className={`h-11 w-11 shrink-0 object-contain ${dark ? "rounded-[10px] bg-white p-1" : "drop-shadow-[0_3px_5px_rgba(89,30,96,0.3)]"}`}
@@ -160,7 +161,7 @@ export default function FinalCtaCard({ eyebrow, heading, description, ctaLabel, 
         <div aria-hidden="true" className="relative z-10 hidden min-h-[460px] lg:block">
           <img
             src={ILLUSTRATIONS[illustration]}
-            alt=""
+            alt={altFromSrc(ILLUSTRATIONS[illustration])}
             loading="lazy"
             decoding="async"
             className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"

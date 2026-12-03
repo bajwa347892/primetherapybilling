@@ -138,7 +138,7 @@ const SERVICES: { title: ReactNode; label?: string; codes: string; text: ReactNo
       <>
         Prime bills 90791 intakes, psychotherapy under 90832, 90834, or 90837, family sessions under 90846 or 90847, 90853 groups,
         and 90785 interactive complexity. Therapy-only clinicians use our{" "}
-        <Link href="/mental-health-billing-services" className={LINK}>
+        <Link href="/specialities/mental-health-billing-services" className={LINK}>
           mental health billing services
         </Link>
         .
@@ -365,11 +365,11 @@ const REASONS: { title: string; text: ReactNode }[] = [
     text: (
       <>
         Every claim Prime bills is a therapy claim, so your billers know 96130 to 96139 and NCCI edits. Add{" "}
-        <Link href="/aba-therapy-billing" className={LINK}>
+        <Link href="/specialities/aba-therapy-billing" className={LINK}>
           ABA
         </Link>
         ,{" "}
-        <Link href="/speech-therapy-billing-services" className={LINK}>
+        <Link href="/specialities/speech-therapy-billing-services" className={LINK}>
           speech
         </Link>
         , OT, or counseling, and those services join your account.

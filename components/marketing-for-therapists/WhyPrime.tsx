@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import type { ReactNode } from "react";
 import { Eyebrow, H2, H3, Section, TextLink } from "./shared";
 
@@ -69,7 +70,7 @@ export default function WhyPrime() {
           >
             {/* Same 56px slot as before, so the cards keep their size; the icon is drawn 64px and spills 4px past it */}
             <span className="relative shrink-0 w-14 h-14">
-              <img src={reason.image} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute -inset-1 w-16 h-16 max-w-none object-contain drop-shadow-[0_4px_6px_rgba(89,30,96,0.3)]" />
+              <img src={reason.image} alt={altFromSrc(reason.image)} aria-hidden="true" loading="lazy" decoding="async" className="absolute -inset-1 w-16 h-16 max-w-none object-contain drop-shadow-[0_4px_6px_rgba(89,30,96,0.3)]" />
             </span>
             <div>
               <H3 className="mb-3">{reason.title}</H3>

@@ -1,3 +1,4 @@
+import { altFromSrc } from "@/utils/altFromSrc";
 import { SECTION_PADDING, SectionHeader, Accent } from "@/components/services/occupational-therapy/ui";
 import ZigzagSteps from "@/components/services/ZigzagSteps";
 import type { VobStep } from "./VobStepsPin";
@@ -103,7 +104,7 @@ export default function VobProcess() {
               <div className="mt-3 flex flex-1 items-center justify-between gap-4">
                 <p className="text-[16px] leading-[1.6] text-[#333333]">{denial.text}</p>
                 {/* Decorative: the card title names the same denial */}
-                <img src={denial.icon} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-12 w-12 shrink-0 object-contain" />
+                <img src={denial.icon} alt={altFromSrc(denial.icon)} aria-hidden="true" loading="lazy" decoding="async" className="h-12 w-12 shrink-0 object-contain" />
               </div>
             </li>
           ))}

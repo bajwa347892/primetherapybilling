@@ -20,7 +20,7 @@ const SPECIALTY_CARDS: SpecialtyCard[] = [
     id: 1,
     icon: `${ICONS}Physical%20Therapy.webp`,
     title: "Physical Therapy Billing",
-    href: "/physical-therapy-billing",
+    href: "/specialities/physical-therapy-billing",
     description:
       "Timed codes are counted under each payer's unit rule, with the GP modifier on every line. Medicare claims past the annual threshold, shared with speech, need the KX modifier. Prime Therapy Billing tracks each patient's running total, so the KX modifier goes on at the right visit.",
   },
@@ -28,7 +28,7 @@ const SPECIALTY_CARDS: SpecialtyCard[] = [
     id: 2,
     icon: `${ICONS}Occupational%20Therapy%20(OT).webp`,
     title: "Occupational Therapy Billing",
-    href: "/occupational-therapy-billing-services",
+    href: "/specialities/occupational-therapy-billing-services",
     description:
       "Evaluations bill at one of three complexity tiers, and the tier has to match the documentation. OT carries the GO modifier and its own Medicare threshold, separate from PT and speech. Prime Therapy Billing checks the tier against the note before the evaluation claim goes out.",
   },
@@ -36,7 +36,7 @@ const SPECIALTY_CARDS: SpecialtyCard[] = [
     id: 3,
     icon: `${ICONS}Speech-Language%20Pathology%20(SLP).webp`,
     title: "Speech Therapy Billing",
-    href: "/speech-therapy-billing-services",
+    href: "/specialities/speech-therapy-billing-services",
     description:
       "Speech treatment code 92507 bills once per session, with no timed units, and claims carry the GN modifier. Denials often trace back to medical necessity documentation. Prime Therapy Billing flags notes missing goals or progress before the claim goes out, so the payer sees why therapy continues.",
   },
@@ -44,7 +44,7 @@ const SPECIALTY_CARDS: SpecialtyCard[] = [
     id: 4,
     icon: `${ICONS}ABA%20Therapy.webp`,
     title: "ABA Therapy Billing",
-    href: "/aba-therapy-billing",
+    href: "/specialities/aba-therapy-billing",
     description:
       "ABA bills in 15-minute units under codes 97151 to 97158, often with provider-level modifiers for BCBAs and technicians. Authorizations cover a set number of hours. Prime Therapy Billing tracks hours used against each authorization and files renewals with the updated treatment plan before hours run out.",
   },

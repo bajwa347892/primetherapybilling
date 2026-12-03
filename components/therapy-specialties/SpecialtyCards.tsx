@@ -17,7 +17,7 @@ const SPECIALTIES: Specialty[] = [
     credentials: "PT and PTA",
     text: "Timed codes get billed from the exact minutes in your notes, never a default count. Medicare visits carry the correct KX and CQ modifiers, and workers' comp and auto claims run on their own dedicated follow-up schedule.",
     button: "See Physical Therapy Billing",
-    href: "/physical-therapy-billing",
+    href: "/specialities/physical-therapy-billing",
     icon: ["M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z", "M8 22l2-7 2 2v5", "M14 22v-6l-2-3 1-5 3 3h3", "M10 8l-3 3v3"],
   },
   {
@@ -25,7 +25,7 @@ const SPECIALTIES: Specialty[] = [
     credentials: "OT and COTA",
     text: "Every Medicare OT line goes out with GO, plus CO when a COTA delivers the service. Pediatric and hand therapy claims get precise diagnosis codes matched to the treatment goal before they're sent.",
     button: "See Occupational Therapy Billing",
-    href: "/occupational-therapy-billing-services",
+    href: "/specialities/occupational-therapy-billing-services",
     icon: [
       "M18 11V6a2 2 0 0 0-4 0v5",
       "M14 10V4a2 2 0 0 0-4 0v6",
@@ -38,7 +38,7 @@ const SPECIALTIES: Specialty[] = [
     credentials: "SLP practices, pediatric and adult",
     text: "January 2027 brings new timed codes in place of 92507, and your claims go out on the updated set with GN on every Medicare line. Dysphagia and AAC visits get a careful check against payer limits before the session.",
     button: "See Speech Therapy Billing",
-    href: "/speech-therapy-billing-services",
+    href: "/specialities/speech-therapy-billing-services",
     icon: ["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z", "M8 9h8", "M8 13h5"],
   },
   {
@@ -46,7 +46,7 @@ const SPECIALTIES: Specialty[] = [
     credentials: "BCBAs, BCaBAs, and RBTs",
     text: "Billed units stay inside the approved hours on each authorization, and timely reauthorization requests go in before the current approval runs out. Medicaid plans get the specific credential modifiers and EVV records their state requires.",
     button: "See ABA Therapy Billing",
-    href: "/aba-therapy-billing",
+    href: "/specialities/aba-therapy-billing",
     icon: ["M4 4h7v7H4Z", "M13 4h7v7h-7Z", "M4 13h7v7H4Z", "M16.5 13v7", "M13 16.5h7"],
   },
   {
@@ -54,7 +54,7 @@ const SPECIALTIES: Specialty[] = [
     credentials: "LCSWs, LPCs, LMHCs, and LMFTs",
     text: "Mental health benefits often sit with a separate behavioral health company, so each claim is matched to the plan that actually pays it. Telehealth sessions carry the correct place of service code for each payer.",
     button: "See Mental Health Billing",
-    href: "/mental-health-billing-services",
+    href: "/specialities/mental-health-billing-services",
     icon: ["M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"],
   },
   {
@@ -62,7 +62,7 @@ const SPECIALTIES: Specialty[] = [
     credentials: "PhD and PsyD psychologists",
     text: "Testing batteries get authorized before the first session, then billed accurately under 96130 through 96139 according to who performed each part. Psychotherapy sessions bill separately on their own time-based codes.",
     button: "See Psychology Billing",
-    href: "/psychology-billing-services",
+    href: "/specialities/psychology-billing-services",
     icon: ["M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2", "M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2Z", "M9 12h6", "M9 16h4"],
   },
   {

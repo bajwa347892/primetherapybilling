@@ -247,7 +247,7 @@ export default function Hero() {
                     <label htmlFor="psych-evaluations" className={LABEL_CLASS}>
                       Testing evaluations per month
                     </label>
-                    <input
+                    <input required
                       id="psych-evaluations"
                       type="number"
                       name="evaluations"

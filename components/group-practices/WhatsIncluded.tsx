@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 import { Eyebrow, H2, H3, TextLink } from "./shared";
 
 const SPECIALTIES: { label: string; href?: string }[] = [
-  { label: "Physical Therapy", href: "/physical-therapy-billing" },
+  { label: "Physical Therapy", href: "/specialities/physical-therapy-billing" },
   { label: "Occupational Therapy", href: "/specialties/occupational-therapist" },
   { label: "Speech Therapy", href: "/specialties/speech-language-pathologist" },
-  { label: "ABA Therapy", href: "/aba-therapy-billing" },
-  { label: "Mental Health", href: "/mental-health-billing-services" },
+  { label: "ABA Therapy", href: "/specialities/aba-therapy-billing" },
+  { label: "Mental Health", href: "/specialities/mental-health-billing-services" },
   { label: "Psychology", href: "/specialties/psychologist" },
   { label: "PMHNP", href: "/specialties/pmhnp" },
 ];

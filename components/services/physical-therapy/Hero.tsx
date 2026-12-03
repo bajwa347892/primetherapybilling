@@ -219,7 +219,7 @@ export default function Hero() {
                   <label className="text-[14px] font-normal text-gray-700 text-left">
                     Message
                   </label>
-                  <textarea
+                  <textarea required
                     rows={3}
                     name="message"
                     placeholder="Your number of PTs and monthly collections"

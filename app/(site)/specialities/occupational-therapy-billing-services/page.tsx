@@ -20,7 +20,7 @@ import { BILLING_RATE_MIN, BILLING_TERMS, formatPct, formatUsd } from "@/config/
 const PAGE = {
   title: `Occupational Therapy Billing Services Starting at ${formatPct(BILLING_RATE_MIN)}`,
   description: `Reliable occupational therapy billing services at affordable pricing from ${formatPct(BILLING_RATE_MIN)} of monthly collections, with GO, CO and KX modifiers checked on every claim.`,
-  path: "/occupational-therapy-billing-services",
+  path: "/specialities/occupational-therapy-billing-services",
 };
 
 const OG = {

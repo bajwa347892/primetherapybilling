@@ -214,7 +214,7 @@ export default function Hero() {
                   <label className="text-[14px] font-normal text-gray-700 text-left">
                     Message
                   </label>
-                  <textarea
+                  <textarea required
                     rows={3}
                     name="notes"
                     placeholder="Your license type and the payers you want to join"
