@@ -149,8 +149,25 @@ export default function Switching() {
             Groups leaving a platform have one extra step. Platform payer contracts don&apos;t transfer, so each clinician gets credentialed under your group&apos;s own tax ID before the move. Here&apos;s how the setups compare as of November 2026.
           </p>
 
-          <div className="w-full overflow-x-auto lg:overflow-x-hidden rounded-[12px] shadow-[0_4px_16px_rgba(89,30,96,0.07)]">
-            <table className="w-full min-w-[760px] border-collapse text-left bg-white">
+          {/* Phones (below 768px): each comparison row as its own card, so the whole comparison shows without sideways scrolling */}
+          <div className="flex flex-col gap-4 md:hidden">
+            {COMPARISON.map(({ row, values }) => (
+              <div key={row} className="overflow-hidden rounded-[12px] bg-white shadow-[0_4px_16px_rgba(89,30,96,0.07)]">
+                <p className="font-heading bg-[#591e60] px-4 py-2.5 text-[16px] font-bold text-white">{row}</p>
+                <dl className="flex flex-col">
+                  {values.map((v, i) => (
+                    <div key={PLATFORMS[i]} className="flex gap-3 px-4 py-3">
+                      <dt className={`font-heading w-[96px] shrink-0 text-[14px] font-extrabold ${i === 3 ? "text-[#d95959]" : "text-[#591e60]"}`}>{PLATFORMS[i]}</dt>
+                      <dd className={`text-[14px] leading-[1.5] ${i === 3 ? "font-bold text-[#591e60]" : "text-[#333333]"}`}>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block w-full overflow-x-auto lg:overflow-x-hidden rounded-[12px] shadow-[0_4px_16px_rgba(89,30,96,0.07)]">
+            <table className="w-full border-collapse text-left bg-white">
               <thead>
                 <tr className="bg-[#591e60] text-white">
                   <th className="px-5 py-3" aria-label="Comparison" />
