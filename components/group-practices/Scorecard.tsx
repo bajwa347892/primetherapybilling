@@ -59,7 +59,7 @@ export default function Scorecard() {
         {/* Scorecard in the site-wide table design (DataTable): purple header with the last column in coral,
             white rows, bold purple first and last columns */}
         <div className="w-full">
-          <DataTable headers={["The Check", "Ask This", "A Good Answer Sounds Like"]} rows={CHECKS.map((row) => [row.check, row.ask, row.good])} lastColumnBold={false} />
+          <DataTable headers={["The Check", "Ask This", "A Good Answer Sounds Like"]} rows={CHECKS.map((row) => [row.check, row.ask, row.good])} lastColumnBold={false} fitOnMobile />
         </div>
 
         <CtaBanner

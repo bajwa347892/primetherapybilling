@@ -75,7 +75,7 @@ export default function Pricing() {
                   <span className="max-w-[160px] text-[16px] font-medium leading-[1.3] text-[#591e60]">{rate.unit}</span>
                 </p>
 
-                <p className="mt-5 flex gap-3 border-t border-[#591e60]/15 pt-5 text-[16px] leading-[1.6] text-[#591e60]">
+                <p className="mt-5 flex gap-3 border-t border-[#591e60]/15 pt-5 text-[16px] leading-[1.6] text-[lab(27.1134_-0.956401_-12.3224)]">
                   <span aria-hidden="true" className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#d95959]" />
                   {rate.text}
                 </p>

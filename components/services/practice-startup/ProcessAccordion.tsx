@@ -31,20 +31,20 @@ function OpenCard({ step, index }: { step: AccordionStep; index: number }) {
       </div>
       <h3 className="font-heading mt-5 text-[26px] font-extrabold uppercase leading-[1.15] tracking-tight text-[#591e60]">{step.title}</h3>
       {step.paragraphs.map((paragraph) => (
-        <p key={paragraph} className="mt-2 text-[14px] leading-[1.55] text-[#591e60]">
+        <p key={paragraph} className="mt-2 text-[14px] leading-[1.55] text-[lab(27.1134_-0.956401_-12.3224)]">
           {paragraph}
         </p>
       ))}
       <div className="mt-4 flex flex-col gap-2.5">
         <div>
           <span className="font-heading inline-block rounded-full bg-[#591e60] px-2.5 py-0.5 text-[11px] font-semibold text-white">You get</span>
-          <p className="mt-1 text-[13px] leading-[1.4] text-[#591e60]">{step.youGet}</p>
+          <p className="mt-1 text-[13px] leading-[1.4] text-[lab(27.1134_-0.956401_-12.3224)]">{step.youGet}</p>
         </div>
         <div>
           <span className="font-heading inline-block rounded-full bg-[#591e60] px-2.5 py-0.5 text-[11px] font-semibold text-white">
             Stall point we catch
           </span>
-          <p className="mt-1 text-[13px] leading-[1.4] text-[#591e60]">{step.stallPoint}</p>
+          <p className="mt-1 text-[13px] leading-[1.4] text-[lab(27.1134_-0.956401_-12.3224)]">{step.stallPoint}</p>
         </div>
       </div>
     </div>

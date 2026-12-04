@@ -197,20 +197,24 @@ export function BoxedCtaBanner({ statement, accent, line, button, soft = false, 
   );
 }
 
-// Brand-styled table used by the rules, CPT, diagnosis and pricing sections; scrolls sideways inside
-// its own box on narrow phones instead of widening the page.
+// Brand-styled table used by the rules, CPT, diagnosis and pricing sections; on phones it shrinks to fit the
+// screen (see fitOnMobile) so the whole table shows without sideways scrolling.
 // Site-wide table style: purple header row, then white rows with no outer border, no row dividers and no stripes.
 export function DataTable({
   headers,
   rows,
   firstColumnBold = true,
   lastColumnBold = true,
+  fitOnMobile = true,
 }: {
   headers: string[];
   rows: ReactNode[][];
   firstColumnBold?: boolean;
   // false sets the last column at normal weight in the section description grey
   lastColumnBold?: boolean;
+  // On by default: on phones (below 640px) the table fits the screen with smaller text and padding instead of scrolling sideways.
+  // Every current table is 2 or 3 columns; a wider table should get a stacked card view on phones instead (see group-practices/Switching.tsx)
+  fitOnMobile?: boolean;
   // Older options, kept so existing callers still compile: every table is now plain (white rows, no border or dividers)
   plain?: boolean;
   whiteRows?: boolean;
@@ -219,11 +223,11 @@ export function DataTable({
     // Same design as the Speech Therapy CPT code table: purple header with the last column in coral, white rows,
     // bold purple first and last columns
     <div className="w-full overflow-x-auto lg:overflow-x-hidden rounded-[12px] bg-white shadow-[0_4px_16px_rgba(89,30,96,0.07)]">
-      <table className="w-full min-w-[560px] border-collapse text-left">
+      <table className={`w-full ${fitOnMobile ? "sm:min-w-[560px]" : "min-w-[560px]"} border-collapse text-left`}>
         <thead>
           <tr>
             {headers.map((header, headerIndex) => (
-              <th key={header} scope="col" className={`font-heading px-5 py-3 text-[17px] font-bold text-white ${headerIndex === headers.length - 1 ? "bg-[#d95959]" : "bg-[#591e60]"}`}>
+              <th key={header} scope="col" className={`font-heading ${fitOnMobile ? "px-2.5 py-2.5 text-[14px] sm:px-5 sm:py-3 sm:text-[17px]" : "px-5 py-3 text-[17px]"} font-bold text-white ${headerIndex === headers.length - 1 ? "bg-[#d95959]" : "bg-[#591e60]"}`}>
                 {header}
               </th>
             ))}
@@ -235,9 +239,9 @@ export function DataTable({
               {row.map((cell, cellIndex) => (
                 <td
                   key={cellIndex}
-                  className={`text-[15px] leading-[1.5] px-5 py-4 align-top ${
+                  className={`${fitOnMobile ? "text-[13px] px-2.5 py-3 sm:text-[15px] sm:px-5 sm:py-4" : "text-[15px] px-5 py-4"} leading-[1.5] align-top ${
                     cellIndex === 0 && firstColumnBold
-                      ? "font-heading font-extrabold text-[#591e60] whitespace-nowrap transition-colors duration-300 group-hover:text-[#d95959]"
+                      ? `font-heading font-extrabold text-[#591e60] ${fitOnMobile ? "sm:whitespace-nowrap" : "whitespace-nowrap"} transition-colors duration-300 group-hover:text-[#d95959]`
                       : cellIndex === row.length - 1
                         ? lastColumnBold
                           ? "font-bold text-[#591e60]"
