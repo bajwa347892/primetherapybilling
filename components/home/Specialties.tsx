@@ -29,10 +29,8 @@ export default function Specialties() {
             <div className="[perspective:1400px] grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 auto-rows-fr gap-8 w-full md:[&>div]:col-span-2 md:max-lg:[&>div:nth-child(5)]:col-start-2 lg:[&>div:nth-child(4)]:col-start-2">
               {[
                 { title: "Physical Therapy", desc: "Timed and untimed codes, the 8-minute rule, KX and CQ modifiers, and the Medicare therapy threshold tracked per patient across the year.", buttonText: "See PT Billing", href: "/specialities/physical-therapy-billing" },
-                // Set href to /occupational-therapy-billing when that page is live.
-                { title: "Occupational Therapy", desc: "Evaluation complexity tiers, the CO modifier for COTA-delivered services, and the therapy threshold shared with PT.", buttonText: "Ask About OT Billing", href: null },
-                // Set href to /speech-therapy-billing when that page is live.
-                { title: "Speech-Language Pathology", desc: "Untimed treatment codes that pay per session rather than per unit, plus medical necessity documentation that decides which panels approve quickly.", buttonText: "Ask About Speech Billing", href: null },
+                { title: "Occupational Therapy", desc: "Evaluation complexity tiers, the CO modifier for COTA-delivered services, and the therapy threshold shared with PT.", buttonText: "Ask About OT Billing", href: "/specialities/occupational-therapy-billing-services" },
+                { title: "Speech-Language Pathology", desc: "Untimed treatment codes that pay per session rather than per unit, plus medical necessity documentation that decides which panels approve quickly.", buttonText: "Ask About Speech Billing", href: "/specialities/speech-therapy-billing-services" },
                 { title: "ABA Therapy", desc: "97151 through 97158 in 15-minute units, provider modifiers that vary by payer, Medicaid EVV, and authorization balances that expire.", buttonText: "See ABA Billing", href: "/specialities/aba-therapy-billing" },
                 { title: "Mental Health", desc: "Six license types, session-tier psychotherapy codes, telehealth place-of-service rules, and behavioral health carve-outs found before the first claim.", buttonText: "See Mental Health Billing", href: "/specialities/mental-health-billing-services" }
               ].map((step, item) => (

@@ -109,8 +109,9 @@ export function ProblemsWeSolve() {
 
 // ─── SECTION 4: SERVICES ────────────────────────────────────────────────────
 
-// `label` is the plain-text name for the card button, for a card whose title is a link
-const SERVICES: { title: ReactNode; label?: string; codes: string; text: ReactNode }[] = [
+// `label` is the plain-text name for the card button, for a card whose title is a link.
+// `href` is the related page the card's button opens; without one it goes to the Contact Us page
+const SERVICES: { title: ReactNode; label?: string; href?: string; codes: string; text: ReactNode }[] = [
   {
     title: "Testing Evaluation Billing",
     codes: "96130 and 96131",
@@ -133,6 +134,7 @@ const SERVICES: { title: ReactNode; label?: string; codes: string; text: ReactNo
   },
   {
     title: "Therapy and Intake Billing",
+    href: "/specialities/mental-health-billing-services",
     codes: "90791, 90832, 90834, 90837, 90846, 90847, 90853",
     text: (
       <>
@@ -147,6 +149,7 @@ const SERVICES: { title: ReactNode; label?: string; codes: string; text: ReactNo
   },
   {
     title: "Testing Prior Authorization",
+    href: "/therapy-prior-authorization",
     codes: "Commercial, Medicaid, and Medicare Advantage",
     text: (
       <>
@@ -163,6 +166,7 @@ const SERVICES: { title: ReactNode; label?: string; codes: string; text: ReactNo
       </Link>
     ),
     label: "Psychologist Credentialing",
+    href: "/insurance-credentialing-for-therapists",
     codes: "Medicare, Medicaid, and commercial panels",
     text: "Prime handles PECOS enrollment, commercial panel applications, CAQH upkeep, and revalidation for each psychologist. Some payers use a separate fee schedule for psychologists, so we check every panel assignment first.",
   },
@@ -195,6 +199,7 @@ export function Services() {
               key: index,
               title: service.title,
               label: name,
+              href: service.href,
               // Card image: public/cards imgs/psychology-billing-services/services/<card name>.webp
               image: `/cards%20imgs/psychology-billing-services/services/${encodeURIComponent(name)}.webp`,
               description: (

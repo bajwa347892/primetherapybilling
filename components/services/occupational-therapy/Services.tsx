@@ -77,6 +77,14 @@ const SERVICE_CARDS: ServiceCard[] = [
   },
 ];
 
+// Where each card's button goes: the related page on the site, or (titles not listed)
+// the Contact Us page. See components/CardAction.tsx
+const CARD_LINKS: Record<string, string | undefined> = {
+  "Eligibility and Benefits Verification": "/insurance-verification-for-therapists",
+  "Denial Management and Appeals": "/denial-management-for-therapists",
+  "AR Follow-Up and Patient Statements": "/therapy-accounts-receivable-management",
+};
+
 // SECTION 3: SERVICES (same card design as the Medical Billing for Therapists services grid)
 export default function Services() {
   return (
@@ -101,6 +109,7 @@ export default function Services() {
             label: card.title,
             description: card.description,
             icon: card.icon,
+            href: CARD_LINKS[card.title],
           }))}
         />
       </div>

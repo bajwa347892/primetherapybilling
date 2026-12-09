@@ -78,6 +78,14 @@ const SERVICE_CARDS: ServiceCard[] = [
   },
 ];
 
+// Where each card's button goes: the related page on the site, or (titles not listed)
+// the Contact Us page. See components/CardAction.tsx
+const CARD_LINKS: Record<string, string | undefined> = {
+  "Insurance Verification": "/insurance-verification-for-therapists",
+  "Denial Management": "/denial-management-for-therapists",
+  "AR Recovery": "/therapy-accounts-receivable-management",
+};
+
 // SECTION 3: SERVICES (same card design as the Occupational Therapy services grid, on the lilac band)
 export default function Services() {
   return (
@@ -102,6 +110,7 @@ export default function Services() {
             label: card.title,
             description: card.description,
             icon: card.icon,
+            href: CARD_LINKS[card.title],
             // Card image: public/cards imgs/speech-therapy-billing/SERVICES/<card title>.webp
             image: `/cards%20imgs/speech-therapy-billing/SERVICES/${encodeURIComponent(card.title)}.webp`,
           }))}

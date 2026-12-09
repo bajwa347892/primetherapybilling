@@ -70,8 +70,7 @@ const SPECIALTIES: Specialty[] = [
     credentials: "Psychiatric-mental health nurse practitioners",
     text: "Medication management visits get coded by medical decision making or total time, with the 90833 add-on included when the note supports separate psychotherapy minutes. Medicare claims go out under your own individual NPI.",
     button: "See PMHNP Billing",
-    // Points to /pmhnp-billing once that page is live
-    href: "/contact-us",
+    href: "/specialties/pmhnp",
     icon: ["M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z", "M8.5 8.5l7 7"],
   },
 ];
