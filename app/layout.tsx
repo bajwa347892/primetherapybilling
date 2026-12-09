@@ -67,9 +67,9 @@ gtag('js', new Date());`,
         <Script id="clarity" strategy="lazyOnload">
           {`(function(c,l,a,r,i,t,y){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "znc1w5s1m2");`}
+})(window, document, "clarity", "script", "zq51kcegud");`}
         </Script>
         <MotionProvider>
           {/* .site-fx turns on the redesign's button and field styling (globals.css); display: contents keeps the fixed header and footer laid out as before */}
